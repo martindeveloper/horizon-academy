@@ -1,0 +1,22 @@
+{
+  "seasons": [4, 10],
+  "note": "V této cvičné zkoušce má každá úloha jeden bod. Pro postup do druhého ročníku se hodnotí oba pololetní testy zvlášť. Úvodní prezentace (str. 2) uvádí „nad 50 %“, lektor ve videu (00:08:44) říká „nejméně 50 %“. V každém testu proto míř nad polovinu bodů.",
+  "sections": [
+    {
+      "mode": 0,
+      "count": 4,
+      "description": "Poznej obrazce, vyhledej souhvězdí na mapě a použij znalosti hvězd i jejich poloh."
+    },
+    {
+      "mode": 1,
+      "count": 4,
+      "description": "Zvol správný vztah, dosaď hodnoty a zkontroluj jednotky."
+    },
+    {
+      "mode": 2,
+      "count": 4,
+      "description": "Vybav si zpaměti pojmy ze čtyř různých kapitol."
+    }
+  ],
+  "intro": "Na výpočty si připrav papír a tužku. Výsledky i vysvětlení uvidíš po odevzdání celé zkoušky."
+}

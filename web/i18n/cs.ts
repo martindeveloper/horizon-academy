@@ -1,21 +1,27 @@
 const locale = "cs-CZ";
 const num = (n: number) => n.toLocaleString(locale, { maximumFractionDigits: 2 });
+const questionCount = (n: number) => `${n} ${n === 1 ? "úloha" : n < 5 ? "úlohy" : "úloh"}`;
 export const cs = {
+  errorPage: {
+    missing: {
+      title: "Stránka nenalezena",
+      detail: "Odkaz už nemusí platit. Zkontroluj adresu nebo si vyber kurz a pokračuj ve studiu.",
+    },
+    failure: {
+      title: "Stránku se nepodařilo načíst",
+      detail: "Při načítání došlo k chybě. Zkus to znovu za chvíli.",
+    },
+    retry: "Zkusit znovu",
+    home: "Přejít na kurzy",
+  },
   exam: {
     tab: "Zkouška",
     title: "Zkouška nanečisto",
-    overview: "3 části · 12 úloh · bez nápovědy",
+    overview: (count: number) => `${questionCount(count)} · bez nápovědy`,
     question: "Úloha",
     scoring: "Jak se zkouška hodnotí?",
-    intro:
-      "Na výpočty si připrav papír a tužku. Výsledky i vysvětlení uvidíš po odevzdání celé zkoušky.",
-    part: (n: number) => `Část ${n} · 4 úlohy`,
-    details: [
-      "Poznej obrazce, vyhledej souhvězdí na mapě a použij znalosti hvězd i jejich poloh.",
-      "Zvol správný vztah, dosaď hodnoty a zkontroluj jednotky.",
-      "Vybav si zpaměti pojmy ze čtyř různých kapitol.",
-    ],
-    note: "V této cvičné zkoušce má každá úloha jeden bod. Pro postup do druhého ročníku se hodnotí oba pololetní testy zvlášť. Úvodní prezentace (str. 2) uvádí „nad 50 %“, lektor ve videu (00:08:44) říká „nejméně 50 %“. V každém testu proto míř nad polovinu bodů.",
+    part: (n: number, count: number) => `Část ${n} · ${questionCount(count)}`,
+    intro: "Výsledky i vysvětlení uvidíš po odevzdání celé zkoušky.",
     start: "Začít zkoušku",
     restart: "Nové zadání",
     next: "Potvrdit a pokračovat",
@@ -140,28 +146,32 @@ export const cs = {
     review: "Další opakování",
   },
   home: {
-    brand: "Horizon Academy · Domů",
-    intro:
-      "Připrav se na zkoušku z astronomie. Poznej souhvězdí, procvič si výpočty a ověř si znalosti nanečisto.",
     begin: "Začít se učit",
     continue: "Pokračovat v učení",
     maps: "Najdi souhvězdí mezi hvězdami bez spojnic.",
     numbers: "Vyzkoušej si stejný postup s různými hodnotami.",
-    exam: "Tři okruhy, dvanáct úloh a žádná nápověda.",
+    exam: (n: number) => `${questionCount(n)} bez nápovědy. Výsledek uvidíš po odevzdání.`,
     resume: "Dokonči rozpracovaný test v této kartě.",
     results: "Výsledky zkoušky",
     review: "Projdi si odpovědi a vrať se k úlohám, které ti dělaly potíže.",
     progress: "Tvůj pokrok",
-    local: "Pokrok se ukládá v tomto prohlížeči.",
   },
   nav: {
     training: "Trénink",
     lessons: "Lekce",
     results: "Výsledky",
-    backup: "Záloha",
+    progress: "Progress",
     learn: "Učení",
   },
-  brand: { name: "Horizon Academy", code: "AK1", course: "Astronomický kurz · 2026/27" },
+  brand: { name: "Horizon Academy" },
+  directory: {
+    title: "Astronomické kurzy",
+    intro: "Vyber si kurz a pokračuj od výkladu přes trénink až ke zkoušce nanečisto.",
+    back: "Horizon Academy · Všechny kurzy",
+    open: "Otevřít kurz",
+    planned: "Připravujeme",
+    courses: "Kurzy",
+  },
   lessons: {
     selected: (number: number, title: string) => `← Lekce ${number} · ${title}`,
     source: (number: number, source: string) => `Lekce ${number} · ${source}`,
@@ -188,6 +198,7 @@ export const cs = {
     overview: "Chybí přehled výsledků.",
     grade: "Záloha obsahuje neplatný výsledek.",
     format: "Neznámý formát nebo verze zálohy.",
+    otherCourse: "Tato záloha patří jinému kurzu.",
     empty: "Chybí otázky.",
     duplicate: (id: string) => `Neplatné nebo duplicitní ID otázky: ${id}`,
     data: (id: string) => `Chybná data otázky: ${id}`,
@@ -255,6 +266,36 @@ export const cs = {
     back: "Zpět k výkladu",
     practice: "Trénovat lekci",
   },
+  profile: {
+    personal: "Místní profil",
+    back: "Všechny kurzy",
+    open: "Otevřít kurz",
+    practice: "Zopakovat teď",
+    start: "Začít se učit",
+    coverage: "Vyzkoušeno",
+    independent: "Bez pomoci",
+    retained: "Upevněno",
+    due: "K opakování",
+    modes: "Podle okruhu",
+    lessons: "Podle lekce",
+    all: "Všechny kurzy",
+    scope: "Rozsah zálohy a smazání",
+    choose: "Vyber kurz",
+    summary: (correct: number, total: number) => `Správně bez pomoci · ${correct} z ${total}`,
+    empty: "Po první odpovědi se tu zobrazí úspěšnost.",
+    detail:
+      "Pruhy ukazují poslední výsledek každé úlohy. Upevněná úloha má správnou odpověď bez pomoci i při opakování v termínu.",
+    remaining: "Bez pokusu",
+    other: "S pomocí nebo chybně",
+    ok: "Správně bez pomoci",
+    loading: "Načítám výsledky…",
+    invalid: "Záloha obsahuje neznámý kurz nebo nesprávná data.",
+    title: "Správa dat",
+    profile: "Celý profil",
+    only: (code: string) => `Jen ${code}`,
+    scopeLabel: (titles: string) => `Dotčené kurzy · ${titles}`,
+    percent: (n: number) => `${n.toLocaleString(locale, { maximumFractionDigits: 1 })} %`,
+  },
   backup: {
     tasks: "Úlohy",
     attempts: "Pokusy",
@@ -269,15 +310,14 @@ export const cs = {
     readError: "Místní výsledky se nepodařilo načíst.",
     confirm: "Smazat místní výsledky?",
     clearDetail:
-      "Smažou se všechny pokusy a termíny opakování v tomto prohlížeči. Stažené zálohy zůstanou beze změny.",
+      "Ve vybraných kurzech se smažou pokusy, termíny opakování i rozpracovaná zkouška v této kartě. Stažené zálohy zůstanou beze změny.",
     delete: "Smazat výsledky",
     cleared: "Výsledky smazány.",
     unchanged: " Výsledky se nezměnily.",
     description:
       "Pokrok se ukládá jen v tomto prohlížeči. Pokud chceš pokračovat na jiném zařízení, stáhni si zálohu a tam ji importuj.",
     warning:
-      "Import nahradí všechny místní výsledky i termíny opakování. Pro zachování obou sad nejdřív exportuj současný pokrok.",
-    title: "Záloha pokroku",
+      "Import nahradí výsledky a termíny opakování uvedených kurzů a ukončí jejich rozpracované zkoušky v této kartě. Pro zachování obou sad nejdřív exportuj současný pokrok.",
     local: "V tomto prohlížeči",
     download: "Exportovat JSON",
     upload: "Importovat JSON",
@@ -292,7 +332,10 @@ export const cs = {
     dark: "Tmavý",
     title: (label: string, next: string) => `Vzhled · ${label} → ${next}`,
   },
-  meta: { title: "Horizon Academy · AK1", description: "Příprava na zkoušku z astronomie" },
+  meta: {
+    title: "Horizon Academy · Astronomické kurzy",
+    description: "Příprava na zkoušku z astronomie",
+  },
   dates: {
     review: (time: number) =>
       new Date(time).toLocaleString(locale, {

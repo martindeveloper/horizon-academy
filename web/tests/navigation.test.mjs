@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { homeTab, questionCode, readView, viewUrl } from "../app/navigation.ts";
-import { deck } from "../content/deck.ts";
-import topics from "../content/learn.json" with { type: "json" };
+import topics from "../content/courses/ak1/learn.json" with { type: "json" };
+import { homeTab, questionCode, readView, viewUrl, deck } from "./ak1.mjs";
+
 const base = new URL("https://example.org/?ref=ak1#top");
-test("Domovská stránka nevybírá úlohu a logo vede zpět na kořen", () => {
+test("Úvod kurzu nevybírá úlohu a zachová adresu kurzu", () => {
   const home = { tab: homeTab };
   assert.deepEqual(readView(base), home);
   const practice = new URL("/practice/mixed/77", base);
   assert.equal(readView(practice).question.number, 77);
-  assert.equal(viewUrl(practice, home).pathname, "/");
+  assert.equal(viewUrl(practice, home).pathname, "/courses/ak1");
   assert.equal(readView(new URL("/practice", base)).tab, 0);
   assert.equal(readView(new URL("/?tab=trenink", base)).tab, 0);
 });

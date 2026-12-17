@@ -4,7 +4,8 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { ui } from "../i18n/index.ts";
 import Cinema from "./Cinema";
-import { anchors, projection } from "./skyGeometry";
+import { useCourse } from "./CourseContext";
+import { projection } from "./skyGeometry";
 import { starlight } from "./starlight";
 type Line = { id: string; geometry: { coordinates: number[][][] } };
 type Star = {
@@ -76,6 +77,7 @@ function SkyScene({
   controls: ReactNode;
 }) {
   const quiet = useReducedMotion();
+  const { anchors } = useCourse();
   const camera = useMotionValue(1);
   const [lines, setLines] = useState<number[][][]>([]);
   const ref = useRef<HTMLCanvasElement>(null);
@@ -183,7 +185,7 @@ function SkyScene({
       observer?.disconnect();
       unsubscribe?.();
     };
-  }, [code, angle, camera]);
+  }, [anchors, code, angle, camera]);
   return (
     <div className="sky">
       <canvas ref={ref} aria-label={showLines ? ui.sky.highlighted : ui.sky.plain} />

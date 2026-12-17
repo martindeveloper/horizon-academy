@@ -1,7 +1,8 @@
+import { legacyCourse } from "../content/catalog.ts";
 import { ui } from "../i18n/index.ts";
 import type { update } from "./review.mjs";
 export type Grades = Record<string, ReturnType<typeof update>>;
-export const storageKey = "ak1-demo-v1"; // Dosavadní výsledky zůstávají na stejném místě.
+
 const isObject = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
 const count = (n: unknown): n is number =>
@@ -39,30 +40,43 @@ export function validate(data: unknown): Grades {
   }
   return grades;
 }
-export function readProgress(): Grades {
-  return validate(JSON.parse(localStorage.getItem(storageKey) ?? "{}"));
-}
-export function encode(grades: Grades) {
-  return JSON.stringify(
-    {
-      format: "horizon-academy",
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      grades: validate(grades),
-    },
-    null,
-    2,
-  );
-}
-export function decode(text: string) {
-  const data = JSON.parse(text);
-  if (
-    !isObject(data) ||
-    (data.format !== "horizon-academy" && data.format !== "astro-ak1") ||
-    data.version !== 1 ||
-    typeof data.exportedAt !== "string" ||
-    !Number.isFinite(Date.parse(data.exportedAt))
-  )
-    throw new Error(ui.errors.format);
-  return { date: new Date(data.exportedAt), grades: validate(data.grades) };
+export function createProgress(course: string) {
+  const storageKey =
+    course === legacyCourse ? "ak1-demo-v1" : "horizon-academy:" + course + ":progress:v1";
+  function readProgress(): Grades {
+    return validate(JSON.parse(localStorage.getItem(storageKey) ?? "{}"));
+  }
+  function encode(grades: Grades) {
+    return JSON.stringify(
+      {
+        format: "horizon-academy",
+        course,
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        grades: validate(grades),
+      },
+      null,
+      2,
+    );
+  }
+  function decode(text: string) {
+    const data = JSON.parse(text);
+    if (
+      isObject(data) &&
+      (data.format === "horizon-academy" || data.format === "astro-ak1") &&
+      (data.course === undefined ? legacyCourse : data.course) !== course
+    )
+      throw new Error(ui.errors.otherCourse);
+    if (
+      !isObject(data) ||
+      (data.format !== "horizon-academy" && data.format !== "astro-ak1") ||
+      (data.format === "astro-ak1" && course !== legacyCourse) ||
+      data.version !== 1 ||
+      typeof data.exportedAt !== "string" ||
+      !Number.isFinite(Date.parse(data.exportedAt))
+    )
+      throw new Error(ui.errors.format);
+    return { date: new Date(data.exportedAt), grades: validate(data.grades) };
+  }
+  return { storageKey, readProgress, encode, decode };
 }

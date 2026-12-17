@@ -1,0 +1,20 @@
+[
+  {
+    "id": "ak1",
+    "code": "AK1",
+    "title": "Astro kurz 1",
+    "state": "open",
+    "year": "2026/27",
+    "illustration": 7,
+    "description": "Od měsíčních fází a planet až po orientaci na podzimní a zimní obloze.",
+    "intro": "Připrav se na zkoušku z astronomie. Poznej souhvězdí, procvič si výpočty a ověř si znalosti nanečisto."
+  },
+  {
+    "id": "ak2",
+    "code": "AK2",
+    "title": "Astro kurz 2",
+    "state": "planned",
+    "illustration": "galaxy",
+    "description": "Navazující kurz pro druhý ročník. Lekce a trénink zpřístupníme po doplnění materiálů."
+  }
+]

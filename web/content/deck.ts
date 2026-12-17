@@ -1,6 +1,4 @@
 import { ui } from "../i18n/index.ts";
-import records from "./questions.json" with { type: "json" };
-import skyQuestions from "./sky-skills.json" with { type: "json" };
 export const skills = ["bright", "between", "navigate", "locate", "connect"] as const;
 export type Skill = (typeof skills)[number];
 export type SkyTask = {
@@ -75,26 +73,27 @@ export function checkDeck(items: Q[]) {
   }
   return items;
 }
-export const deck = checkDeck([
-  ...records,
-  ...skyQuestions.map((q) => {
-    const kind = skills.find((k) => k === q.sky.kind);
-    if (!kind || !q.sky.pins.length || q.topic !== "sky-" + q.sky.code)
+export function createDeck(items: Q[]) {
+  const deck = checkDeck(items);
+  for (const q of deck)
+    if (
+      q.sky &&
+      (!skills.includes(q.sky.kind) || !q.sky.pins.length || q.topic !== "sky-" + q.sky.code)
+    )
       throw new Error(ui.errors.data(q.id));
-    return { ...q, sky: { ...q.sky, kind } };
-  }),
-]);
-export const atlas = deck.flatMap((question) =>
-  question.atlas ? [{ question, ...question.atlas }] : [],
-);
+  const atlas = deck.flatMap((question) =>
+    question.atlas ? [{ question, ...question.atlas }] : [],
+  );
 
-export function constellation(q: Q) {
-  const code = q.map ?? q.region ?? q.sky?.code;
-  return code ? atlas.find((entry) => entry.question.map === code) : undefined;
-}
-export function explanation(q: Q) {
-  const entry = constellation(q);
-  return entry
-    ? ui.sky.fullExplanation(q.explain, entry.latin, entry.genitive, entry.question.map!)
-    : q.explain;
+  function constellation(q: Q) {
+    const code = q.map ?? q.region ?? q.sky?.code;
+    return code ? atlas.find((entry) => entry.question.map === code) : undefined;
+  }
+  function explanation(q: Q) {
+    const entry = constellation(q);
+    return entry
+      ? ui.sky.fullExplanation(q.explain, entry.latin, entry.genitive, entry.question.map!)
+      : q.explain;
+  }
+  return { deck, atlas, constellation, explanation };
 }

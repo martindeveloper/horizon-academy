@@ -1,12 +1,20 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { topicIndex, units, variant } from "../app/course.ts";
-import { readView, viewUrl } from "../app/navigation.ts";
-import { letterPoints, project } from "../app/skyGeometry.ts";
-import { atlas, deck, skills } from "../content/deck.ts";
 import lines from "../public/constellations.lines.json" with { type: "json" };
 import stars from "../public/stars.6.json" with { type: "json" };
+import {
+  topicIndex,
+  units,
+  variant,
+  readView,
+  viewUrl,
+  letterPoints,
+  project,
+  atlas,
+  deck,
+  skills,
+} from "./ak1.mjs";
 
 const tasks = deck.filter((q) => q.sky);
 test("Každé souhvězdí má pět dovedností s vlastním odkazem a výkladem", () => {

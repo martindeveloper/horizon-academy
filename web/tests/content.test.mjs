@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { decode, encode } from "../app/progress.ts";
 import { fits, update } from "../app/review.mjs";
-import { checkDeck, deck } from "../content/deck.ts";
+import { decode, encode, checkDeck, deck } from "./ak1.mjs";
+
 test("Katalog, mapy a správné odpovědi", () => {
-  const lessons = JSON.parse(readFileSync("content/lessons.json"));
+  const lessons = JSON.parse(readFileSync("content/courses/ak1/lessons.json"));
   const lines = JSON.parse(readFileSync("public/constellations.lines.json"));
   assert.equal(new Set(deck.map((q) => q.id)).size, deck.length);
   for (const q of deck) {
@@ -39,7 +39,7 @@ test("Neplatné a duplicitní identifikátory se odmítnou", () => {
 });
 
 test("Učení používá stabilní úlohy a platné interaktivní kroky", () => {
-  const topics = JSON.parse(readFileSync("content/learn.json"));
+  const topics = JSON.parse(readFileSync("content/courses/ak1/learn.json"));
   assert.equal(new Set(topics.map((t) => t.question)).size, topics.length);
   for (const t of topics) {
     const q = deck.find((item) => item.id === t.question);

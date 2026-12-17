@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { update } from "../app/review.mjs";
 import { assignment } from "../app/schedule.ts";
-import { deck } from "../content/deck.ts";
+import { deck } from "./ak1.mjs";
 
 const sky = deck.filter((q) => q.mode === 0);
 const first = () => 0;

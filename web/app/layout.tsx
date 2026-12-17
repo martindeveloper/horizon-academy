@@ -1,12 +1,6 @@
 import { ui } from "../i18n/index.ts";
+import Footer from "./Footer";
 
-import "@fontsource-variable/ibm-plex-sans/wght.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource-variable/source-serif-4";
-
-import "@fontsource-variable/source-serif-4/wght-italic.css";
-import "@fontsource-variable/bodoni-moda/opsz.css";
-import "@fontsource-variable/bodoni-moda/opsz-italic.css";
 import "./style.css";
 export const metadata = {
   title: ui.meta.title,
@@ -26,7 +20,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

@@ -5,7 +5,7 @@ import { type ReactNode, useContext, useRef, useEffect, useState } from "react";
 import { type Q } from "../content/deck";
 import { ui } from "../i18n";
 import Cinema, { ReturnToTask } from "./Cinema";
-import { chart } from "./course";
+import { useCourse } from "./CourseContext";
 import { letterPoints, project, type Star, type Group, type Geometry } from "./skyGeometry";
 import { starlight } from "./starlight";
 let atlas: Promise<[{ features: Star[] }, { features: Group[] }]> | undefined;
@@ -23,6 +23,7 @@ export default function Field({
   guide?: boolean;
 }) {
   const quiet = useReducedMotion();
+  const { anchors, chart } = useCourse();
   const [field, set] = useState<Geometry>();
   const [failed, fail] = useState(false);
   useEffect(() => {
@@ -38,7 +39,13 @@ export default function Field({
           lines.features.find((g) => g.id === code)!,
         );
         return set(
-          project(stars.features, groups, q.sky ? 0 : (((q.seed ?? 0) % 5) - 2) * 0.18, q.sky),
+          project(
+            anchors,
+            stars.features,
+            groups,
+            q.sky ? 0 : (((q.seed ?? 0) % 5) - 2) * 0.18,
+            q.sky,
+          ),
         );
       })
       .catch(() => {
@@ -48,7 +55,7 @@ export default function Field({
     return () => {
       alive = false;
     };
-  }, [q]);
+  }, [q, anchors, chart]);
   const kind = q.sky?.kind;
   const route = kind === "between" || kind === "navigate";
   const locate = kind === "locate";

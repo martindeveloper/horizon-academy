@@ -70,7 +70,7 @@
       }
     },
     {
-      "files": ["app/layout.tsx"],
+      "files": ["app/layout.tsx", "app/global-error.tsx"],
       "rules": {
         "import/no-unassigned-import": "off"
       }

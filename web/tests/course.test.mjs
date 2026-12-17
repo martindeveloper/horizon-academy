@@ -1,12 +1,23 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { chart, units, status, topicIndex, variant, examSet } from "../app/course.ts";
-import { readView, viewUrl } from "../app/navigation.ts";
-import { decode, encode } from "../app/progress.ts";
 import { update, fits } from "../app/review.mjs";
-import { remember, recover } from "../app/session.ts";
-import { deck } from "../content/deck.ts";
+import {
+  chart,
+  units,
+  status,
+  topicIndex,
+  variant,
+  examSet,
+  readView,
+  viewUrl,
+  decode,
+  encode,
+  remember,
+  recover,
+  deck,
+} from "./ak1.mjs";
+
 const home = new URL("https://example.org/");
 test("Každá úloha má výklad a každé téma má další procvičení", () => {
   assert.equal(new Set(deck.map((q) => q.number)).size, deck.length);
@@ -43,11 +54,11 @@ test("Mapa, varianty výpočtů a jejich adresy", () => {
   assert.ok(fits("129,6", question.answers, question.tolerance));
   assert.equal(
     viewUrl(home, readView(new URL("/?tab=trenink&uloha=1fbl45v", home))).pathname,
-    "/practice/mixed/1",
+    "/courses/ak1/practice/mixed/1",
   );
   assert.equal(
     viewUrl(home, readView(new URL("/learn/moon/phases/explore", home))).pathname,
-    "/learn/moon/phases/explore",
+    "/courses/ak1/learn/moon/phases/explore",
   );
 });
 test("Zkouška má tři části, neopakuje téma a přežije obnovení", () => {
@@ -105,13 +116,14 @@ test("Při vybavování se převodní hodnoty ani názvy témat neukazují před
   }
   for (const topic of units.keys()) {
     const link = viewUrl(home, { tab: 4, topic, step: 2 });
-    assert.match(link.pathname, /^\/learn\/recall\/\d+$/);
+    assert.match(link.pathname, /^\/courses\/ak1\/learn\/recall\/\d+$/);
   }
 });
 
 test("Horizon Academy otevře i původní zálohy Astro AK1", () => {
   const data = JSON.parse(encode({ ly: update(undefined, "ok", 123) }));
   assert.equal(data.format, "horizon-academy");
+  delete data.course;
   const old = JSON.stringify({ ...data, format: "astro-ak1" });
   assert.deepEqual(decode(old), decode(JSON.stringify(data)));
 });

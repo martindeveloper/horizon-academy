@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { chart, variant } from "../app/course.ts";
-import { anchors, project, projection } from "../app/skyGeometry.ts";
-import { deck } from "../content/deck.ts";
-import fields from "../content/fields.json" with { type: "json" };
+import fields from "../content/courses/ak1/fields.json" with { type: "json" };
 import lines from "../public/constellations.lines.json" with { type: "json" };
 import stars from "../public/stars.6.json" with { type: "json" };
+import { chart, variant, anchors, project, projection, deck } from "./ak1.mjs";
 
 const figures = new Map(lines.features.map((g) => [g.id, g]));
 const codes = Object.keys(anchors).toSorted((a, b) => a.localeCompare(b));

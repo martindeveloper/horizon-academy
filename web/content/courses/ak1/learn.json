@@ -30,7 +30,8 @@
     "solution": "Ještě ji vidíme. Informace o zhasnutí dorazí až za 15 let.",
     "id": "light-years",
     "goal": "Rozlišit délku a čas a určit, jak dlouho k nám světlo letí.",
-    "choiceOrder": "fixed"
+    "choiceOrder": "fixed",
+    "model": "ly"
   },
   {
     "question": "parsec",
@@ -44,7 +45,8 @@
     "solution": "1 / 0,25 = 4 pc. Jeden parsek odpovídá asi 3,26 ly.",
     "id": "parsec",
     "goal": "Z roční paralaxy určit vzdálenost hvězdy a převést ji na světelné roky.",
-    "choiceOrder": "fixed"
+    "choiceOrder": "fixed",
+    "model": "parsec"
   },
   {
     "question": "clusters",
@@ -101,7 +103,8 @@
     ],
     "id": "gravity",
     "goal": "Určit, jak se změní gravitační síla při změně vzdálenosti.",
-    "choiceOrder": "fixed"
+    "choiceOrder": "fixed",
+    "model": "force"
   },
   {
     "question": "disk",
@@ -167,7 +170,8 @@
     "source": "Doplňující výpočet · třetí Keplerův zákon · souvislosti ve skriptech Úvod na str. 4",
     "solution": "Umocni oběžnou dobu na druhou a vezmi třetí odmocninu. Velká poloosa je ∛729 = 9 AU.",
     "id": "orbits",
-    "goal": "Vypočítat oběžnou dobu z velké poloosy dráhy a naopak."
+    "goal": "Vypočítat oběžnou dobu z velké poloosy dráhy a naopak.",
+    "model": "kepler4"
   },
   {
     "question": "sun",
@@ -668,7 +672,8 @@
     "solution": "Přibližně při západu Slunce, protože Měsíc leží na opačné straně oblohy.",
     "id": "phases",
     "goal": "Jak se nazývá fáze, kdy je Měsíc na obloze přibližně proti Slunci?",
-    "choiceOrder": "fixed"
+    "choiceOrder": "fixed",
+    "model": "phase"
   },
   {
     "question": "sidereal",
@@ -681,7 +686,8 @@
     "source": "AK1 · 7 · str. 3–4 · video 00:08:40 · Plaud 07:52",
     "solution": "Asi 29,5 dne. Měříš synodický měsíc, protože porovnáváš fáze.",
     "id": "sidereal",
-    "goal": "Jak se nazývá měsíc měřený vůči vzdáleným hvězdám?"
+    "goal": "Jak se nazývá měsíc měřený vůči vzdáleným hvězdám?",
+    "model": "sidereal"
   },
   {
     "question": "locked",
@@ -694,7 +700,8 @@
     "source": "AK1 · 7 · str. 3 · video 00:10:25 · Plaud 09:39",
     "solution": "Jednou. Kdybys směřoval stále ke stejnému oknu, židle by postupně viděla všechny tvé strany.",
     "id": "locked",
-    "goal": "Jak říkáme rotaci, při níž se otočka a oběh časově shodují?"
+    "goal": "Jak říkáme rotaci, při níž se otočka a oběh časově shodují?",
+    "model": "locked"
   },
   {
     "question": "impact",
@@ -746,7 +753,8 @@
     "source": "AK1 · 7 · str. 12 · video 01:09:19 · Plaud 94:34",
     "solution": "Při první i poslední čtvrti se slapové účinky Slunce a Měsíce částečně ruší. Nastává hluché dmutí. Místní průběh závisí i na tvaru pobřeží a mořského dna.",
     "id": "tide",
-    "goal": "Jak označujeme zesílené dmutí při novu a úplňku?"
+    "goal": "Jak označujeme zesílené dmutí při novu a úplňku?",
+    "model": "tide"
   },
   {
     "question": "mars",

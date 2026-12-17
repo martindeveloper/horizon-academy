@@ -2,10 +2,20 @@ import { Download, Upload, HardDrive, Undo2, Trash2, CircleCheck, CircleAlert } 
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 
+import { published } from "../content/catalog";
 import { ui } from "../i18n/index.ts";
-import { decode, encode, readProgress, storageKey, type Grades } from "./progress";
-function Counts({ grades }: { grades: Grades }) {
-  const list = Object.values(grades).filter((r) => r.attempts);
+import { readProfile, encodeProfile, decodeProfile, replaceCourses, type Profile } from "./profile";
+const names = (data: Profile) =>
+  ui.profile.scopeLabel(
+    published
+      .filter((c) => Object.hasOwn(data, c.id))
+      .map((c) => c.title)
+      .join(", "),
+  );
+function Counts({ grades }: { grades: Profile }) {
+  const list = Object.values(grades)
+    .flatMap((g) => Object.values(g))
+    .filter((r) => r.attempts);
   return (
     <dl className="backup-counts">
       <div>
@@ -23,19 +33,23 @@ function focusCancel(node: HTMLButtonElement | null) {
   node?.focus();
 }
 export default function Backup({
-  grades,
-  ready,
+  profile,
+  course,
   onChange,
 }: {
-  grades: Grades;
-  ready: boolean;
-  onChange: (g: Grades) => void;
+  profile: Profile;
+  course: string;
+  onChange: () => void;
 }) {
+  const [single, setSingle] = useState(false);
+  const ids = published.map((c) => c.id);
+  const scope = single ? [course] : ids;
+  const grades = Object.fromEntries(scope.map((id) => [id, profile[id]]));
   const quiet = useReducedMotion();
   const input = useRef<HTMLInputElement>(null);
-  const [preview, setPreview] = useState<ReturnType<typeof decode> | null>(null);
+  const [preview, setPreview] = useState<ReturnType<typeof decodeProfile> | null>(null);
   const [message, setMessage] = useState("");
-  const [previous, setPrevious] = useState<Grades | null>(null);
+  const [previous, setPrevious] = useState<Profile | null>(null);
   const [busy, wait] = useState(false);
   const [clearing, setClearing] = useState(false);
   const clearButton = useRef<HTMLButtonElement>(null);
@@ -53,12 +67,16 @@ export default function Backup({
   function download() {
     try {
       const url = URL.createObjectURL(
-        new Blob([encode(readProgress())], { type: "application/json" }),
+        new Blob([encodeProfile(readProfile(scope))], { type: "application/json" }),
       );
       const a = document.createElement("a");
       a.href = url;
       a.download =
-        "horizon-academy-" + new Date().toISOString().slice(0, 19).replaceAll(":", "-") + ".json";
+        "horizon-academy-" +
+        (single ? course : "profile") +
+        "-" +
+        new Date().toISOString().slice(0, 19).replaceAll(":", "-") +
+        ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       setMessage(ui.backup.exported);
@@ -73,7 +91,7 @@ export default function Backup({
     setMessage("");
     try {
       if (file.size > 10 * 1024 * 1024) throw new Error(ui.backup.size);
-      setPreview(decode(await file.text()));
+      setPreview(decodeProfile(await file.text(), scope));
     } catch (e) {
       setMessage(
         (e instanceof Error && !(e instanceof SyntaxError) && !(e instanceof DOMException)
@@ -84,12 +102,12 @@ export default function Backup({
       wait(false);
     }
   }
-  function apply(g: Grades, action: "import" | "clear" | "undo" = "import") {
+  function apply(g: Profile, action: "import" | "clear" | "undo" = "import") {
     try {
-      const old = ready ? readProgress() : null;
-      localStorage.setItem(storageKey, JSON.stringify(g));
+      const old = readProfile(Object.keys(g));
+      replaceCourses(g);
       setPrevious(action === "undo" ? null : old);
-      onChange(g);
+      onChange();
       setPreview(null);
       setClearing(false);
       setMessage(
@@ -106,18 +124,36 @@ export default function Backup({
   }
   return (
     <section className="backup">
-      <h1>{ui.backup.title}</h1>
+      <h2 className="storage-title">{ui.profile.title}</h2>
       <p>{ui.backup.description}</p>
       <div className="backup-card">
         <div className="backup-overview">
           <h2>
             <HardDrive size={19} aria-hidden="true" />
-            {ui.backup.local}
+            {ids.length > 1 ? (
+              <select
+                aria-label={ui.profile.scope}
+                value={single ? "single" : "all"}
+                disabled={busy || !!preview || clearing}
+                onChange={(e) => {
+                  setSingle(e.target.value === "single");
+                  setMessage("");
+                  setPrevious(null);
+                }}
+              >
+                <option value="all">{ui.profile.profile}</option>
+                <option value="single">
+                  {ui.profile.only(published.find((c) => c.id === course)!.code)}
+                </option>
+              </select>
+            ) : (
+              ui.profile.profile
+            )}
           </h2>
-          {ready ? <Counts grades={grades} /> : <p>{ui.backup.readError}</p>}
+          <Counts grades={grades} />
         </div>
         <div className="backup-actions">
-          <button className="primary" disabled={!ready} onClick={download}>
+          <button className="primary" onClick={download}>
             <Download size={18} />
             {ui.backup.download}
           </button>
@@ -175,11 +211,12 @@ export default function Backup({
         >
           <div className="backup-overview">
             <h2>{ui.backup.date(preview.date)}</h2>
-            <Counts grades={preview.grades} />
+            <Counts grades={preview.courses} />
           </div>
+          <strong>{names(preview.courses)}</strong>
           <p className="mt-3">{ui.backup.warning}</p>
           <div className="backup-actions">
-            <button className="primary" onClick={() => apply(preview.grades)}>
+            <button className="primary" onClick={() => apply(preview.courses)}>
               {ui.backup.replace}
             </button>
             <button className="backup-secondary" onClick={() => setPreview(null)}>
@@ -188,10 +225,9 @@ export default function Backup({
           </div>
         </motion.div>
       )}
-      {ready &&
-        !preview &&
+      {!preview &&
         !busy &&
-        Object.keys(grades).length > 0 &&
+        Object.values(grades).some((g) => Object.keys(g).length > 0) &&
         (clearing ? (
           <motion.div
             className="backup-confirm"
@@ -207,12 +243,16 @@ export default function Backup({
               <Trash2 size={17} aria-hidden="true" />
               {ui.backup.confirm}
             </h2>
+            <strong>{names(grades)}</strong>
             <p id="clear-detail">{ui.backup.clearDetail}</p>
             <div>
               <button ref={focusCancel} onClick={cancelClear}>
                 {ui.backup.cancel}
               </button>
-              <button className="backup-danger" onClick={() => apply({}, "clear")}>
+              <button
+                className="backup-danger"
+                onClick={() => apply(Object.fromEntries(scope.map((id) => [id, {}])), "clear")}
+              >
                 {ui.backup.delete}
               </button>
             </div>

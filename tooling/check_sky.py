@@ -16,14 +16,14 @@ def load(path):
     return json.loads((web / path).read_text())
 
 
-anchors = load("content/anchors.json")
+anchors = load("content/courses/ak1/anchors.json")
 lines = load("public/constellations.lines.json")["features"]
 stars = load("public/stars.6.json")["features"]
 hips = {tuple(s["geometry"]["coordinates"]): s["id"] for s in stars}
 # Shared corners of the Great Square and the Auriga pentagon.
 shared = {("Peg", 677): "And", ("Aur", 25428): "Tau"}
 vertices = set()
-assert set(anchors) == {code for row in load("content/fields.json") for code in row}
+assert set(anchors) == {code for row in load("content/courses/ak1/fields.json") for code in row}
 for code, anchors_for_code in anchors.items():
     paths = next(g["geometry"]["coordinates"] for g in lines if g["id"] == code)
     points = sorted({tuple(pt) for path in paths for pt in path})
@@ -50,7 +50,7 @@ if len(sys.argv) > 1:
     print(f"Maximum difference from HYG: {max(errors):.2f} arcseconds.")
 
 # Check the rendered points, including the endpoints of every shorter arc.
-tasks = load("content/sky-skills.json")
+tasks = load("content/courses/ak1/sky-skills.json")
 points = {hip: SkyCoord(*pt, unit="deg") for pt, hip in hips.items()}
 for q in tasks:
     task = q["sky"]

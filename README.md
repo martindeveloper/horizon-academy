@@ -7,12 +7,16 @@
 **Příprava na zkoušku z astronomie v češtině.**
 Od prvního odhadu přes práci s hvězdnou mapou až ke zkoušce nanečisto.
 
-[![Kurz AK1](https://img.shields.io/badge/kurz-AK1-e2c07a?style=flat-square)](web/content/lessons.json)
+[![Kurz AK1](https://img.shields.io/badge/kurz-AK1-e2c07a?style=flat-square)](web/content/courses/ak1/lessons.json)
 [![Node.js 24+](https://img.shields.io/badge/node-24%2B-e2c07a?style=flat-square)](web/README.md)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-111?style=flat-square)](https://nextjs.org)
 [![React 19](https://img.shields.io/badge/React-19-111?style=flat-square)](https://react.dev)
 
 </div>
+
+## Kurzy
+
+Na úvodní stránce vyberte **Astro kurz 1**. Astro kurz 2 je v přípravě. Kurzy mají vlastní adresy a obsah. V části Progress najdete jeden místní profil s grafy pro jednotlivé kurzy a možností přenosu dat. [Návod pro přidání kurzu](web/content/courses/README.md) obsahuje i ukázkovou lekci.
 
 ## Jak se učit
 
@@ -23,7 +27,7 @@ Od prvního odhadu přes práci s hvězdnou mapou až ke zkoušce nanečisto.
       <h3>Učení</h3>
       <p>Kolik z měsíčního disku vidíš osvětleno v první čtvrti? Zkus odpověď odhadnout, posuň Měsíc po dráze a pak si řešení vybav zpaměti.</p>
       <p>78 témat · interaktivní modely · otázky zpaměti</p>
-      <p><a href="web/content/learn.json">Přehled témat →</a></p>
+      <p><a href="web/content/courses/ak1/learn.json">Přehled témat →</a></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/sky.jpg" alt="Orion se zvýrazněnými spojnicemi na zimní obloze" />
@@ -85,7 +89,8 @@ Otevři <http://localhost:3000>. Všechny následující příkazy spouštěj z 
 ```text
 web/
   app/          Rozhraní, mapy, hodnocení a plánování opakování
-  content/      Lekce, studijní témata, otázky a zadání map
+  content/      Katalog kurzů a společné datové typy
+    courses/    Vlastní lekce, témata, otázky, mapy a zkouška každého kurzu
   i18n/         České texty rozhraní
   public/       Hvězdný katalog a spojnice souhvězdí
   tests/        Automatické testy

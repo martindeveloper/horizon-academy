@@ -1,9 +1,9 @@
-import positions from "../content/anchors.json" with { type: "json" };
+import type { CourseData } from "../content/data.ts";
 import type { SkyTask, Q } from "../content/deck.ts";
 import { starOrder } from "./order.ts";
 
 // ICRS, stupně. Střed obrázku ani průměr vrcholů nemusí ležet v souhvězdí.
-export const anchors: Record<string, { marker: number[]; focus: number[] }> = positions;
+
 export function projection([alpha, delta]: number[], angle: number) {
   const r = Math.PI / 180,
     ra = alpha * r,
@@ -35,7 +35,13 @@ export type Geometry = {
   colors: number[];
   groups: { center: Point; paths: Point[][] }[];
 };
-export function project(stars: Star[], groups: Group[], angle: number, task?: SkyTask): Geometry {
+export function project(
+  anchors: CourseData["anchors"],
+  stars: Star[],
+  groups: Group[],
+  angle: number,
+  task?: SkyTask,
+): Geometry {
   const r = Math.PI / 180;
   const points = groups.flatMap((g) => g.geometry.coordinates.flat());
   const pins = (task?.pins ?? []).map((id) => stars.find((s) => s.id === id)!.geometry.coordinates);

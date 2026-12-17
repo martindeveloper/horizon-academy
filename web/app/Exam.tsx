@@ -10,10 +10,10 @@ import {
 import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
-import { explanation, type Q } from "../content/deck";
+import { type Q } from "../content/deck";
 import { ui } from "../i18n";
 import { Horizon } from "./Atlas";
-import { examSet, topicIndex, units } from "./course";
+import { useCourse } from "./CourseContext";
 import Field from "./Field";
 import { fits } from "./review.mjs";
 import type { Attempt } from "./session";
@@ -66,8 +66,11 @@ export function Exam({
   ready: boolean;
 }) {
   const [value, type] = useState("");
+  const { examSet, topicIndex, units, explanation, exam, examSize } = useCourse();
   const e = ui.exam;
   const quiet = useReducedMotion();
+  if (!exam) return null;
+  const sections = exam.sections;
   function begin() {
     change({ items: examSet(), answers: [], done: false });
     window.scrollTo(0, 0);
@@ -79,9 +82,9 @@ export function Exam({
         <div className="exam-cover">
           <NightSky />
           <div className="exam-copy">
-            <div className="exam-kicker">{e.overview}</div>
+            <div className="exam-kicker">{e.overview(examSize)}</div>
             <h1>{e.title}</h1>
-            <p>{e.intro}</p>
+            <p>{exam.intro ?? e.intro}</p>
             <button className="primary" onClick={begin} disabled={!ready}>
               {e.start}
               <ArrowRight size={18} />
@@ -89,16 +92,17 @@ export function Exam({
           </div>
         </div>
         <ol className="exam-parts">
-          {ui.training.modes.map((label, i) => {
+          {sections.map(({ mode: i, count, description }, indexInExam) => {
+            const label = ui.training.modes[i];
             const Icon = icons[i];
             return (
               <li key={label}>
                 <div className="exam-kicker">
                   <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-                  {e.part(i + 1)}
+                  {e.part(indexInExam + 1, count)}
                 </div>
                 <h2>{label}</h2>
-                <p>{e.details[i]}</p>
+                <p>{description}</p>
               </li>
             );
           })}
@@ -108,7 +112,7 @@ export function Exam({
             {e.scoring}
             <ChevronDown size={16} aria-hidden="true" />
           </summary>
-          <p>{e.note}</p>
+          <p>{exam?.note}</p>
         </details>
       </section>
     );
@@ -144,9 +148,9 @@ export function Exam({
         <div className="study-label">{e.title}</div>
         <h1>{e.score(rows.length - misses.length, rows.length)}</h1>
         <div className="exam-grid">
-          {ui.training.modes.map((label, i) => (
-            <div className="panel" key={label}>
-              <strong>{label}</strong>
+          {sections.map(({ mode: i }) => (
+            <div className="panel" key={i}>
+              <strong>{ui.training.modes[i]}</strong>
               <h3>
                 {ui.format.count(
                   rows.filter((r) => r.item.mode === i && r.ok).length,
@@ -194,13 +198,15 @@ export function Exam({
     <section className="exam-task">
       <h1 className="sr-only">{e.title}</h1>
       <div className="exam-steps">
-        {ui.training.modes.map((label, i) => {
-          const Icon = i < q.mode ? Check : icons[i];
+        {sections.map(({ mode: i }, position) => {
+          const label = ui.training.modes[i];
+          const complete = position < sections.findIndex((part) => part.mode === q.mode);
+          const Icon = complete ? Check : icons[i];
           return (
             <div
               key={label}
               aria-current={i === q.mode ? "step" : undefined}
-              data-complete={i < q.mode}
+              data-complete={complete}
             >
               <div>
                 <Icon size={16} aria-hidden="true" />

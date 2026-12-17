@@ -2,11 +2,12 @@ import { ArrowRight, Check, LockKeyhole } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useState, useEffect } from "react";
 
-import { deck, skills, type Q, type Skill, explanation } from "../content/deck";
-import lessons from "../content/lessons.json";
+import type { Unit } from "../content/data";
+import { type Q, type Skill } from "../content/deck";
 import { ui } from "../i18n/index.ts";
 import { Plate } from "./Atlas";
-import { units as modules, status, draw } from "./course";
+import { status } from "./course";
+import { useCourse } from "./CourseContext";
 import Field from "./Field";
 import Models from "./Models";
 import { movable, permutations, predictionOrder } from "./order";
@@ -22,13 +23,14 @@ type Props = {
   ready: boolean;
   record: (id: string, grade: string) => boolean;
   practice: (index: number, selected?: Q) => void;
-  exam: () => void;
+  exam?: () => void;
 };
 export default function Learn(props: Props) {
+  const { units: modules, lessons } = useCourse();
   const { grades } = props;
   const [result, finish] = useState("");
   const concealed = props.step === 2 && !result;
-  const passed = (item: (typeof modules)[number]) => grades[item.question.id]?.grade === "ok";
+  const passed = (item: Unit) => grades[item.question.id]?.grade === "ok";
   const { index, select } = props;
   const current = modules[index];
   const chapters = lessons.filter((l) => modules.some((m) => m.question.lesson === l.number));
@@ -107,10 +109,12 @@ export default function Learn(props: Props) {
             <span>{ui.learn.locked}</span>
           </div>
         </div>
-        <button className="chapter-exam" onClick={props.exam}>
-          {ui.exam.title}
-          <ArrowRight size={15} />
-        </button>
+        {props.exam && (
+          <button className="chapter-exam" onClick={props.exam}>
+            {ui.exam.title}
+            <ArrowRight size={15} />
+          </button>
+        )}
       </aside>
       <Lesson
         result={result}
@@ -139,9 +143,10 @@ function Lesson({
 }: Props & {
   result: string;
   finish: (grade: string) => void;
-  item: (typeof modules)[number];
+  item: Unit;
   next?: () => void;
 }) {
+  const { explanation } = useCourse();
   const { question: q, frames } = item;
   const [guess, pick] = useState(-1);
   const [frame, setFrame] = useState(0);
@@ -217,7 +222,7 @@ function Lesson({
             <p>
               <strong>{item.task}</strong>
             </p>
-            <Models id={item.model ?? q.id} />
+            {item.model && <Models id={item.model} />}
             {item.solution && (
               <details className="solution">
                 <summary>{ui.exam.check}</summary>
@@ -237,7 +242,7 @@ function Lesson({
                 <div className="gauge">
                   <motion.div
                     initial={false}
-                    animate={{ scaleX: Number(frames[frame][2]) / 100 }}
+                    animate={{ scaleX: frames[frame][2] / 100 }}
                     transition={{ duration: quiet ? 0 : 0.35 }}
                   />
                 </div>
@@ -325,7 +330,7 @@ function Lesson({
                     {ui.format.pair(ui.learn.review, ui.dates.review(grades[q.id].due))}
                   </small>
                 )}
-                {!next && (
+                {!next && exam && (
                   <button className="primary" onClick={exam}>
                     {ui.exam.title}
                     <ArrowRight size={18} />
@@ -351,7 +356,7 @@ function Lesson({
                   >
                     {ui.learn.back}
                   </button>
-                  {next && <button onClick={exam}>{ui.exam.title}</button>}
+                  {next && exam && <button onClick={exam}>{ui.exam.title}</button>}
                 </div>
               </>
             )}
@@ -363,11 +368,13 @@ function Lesson({
 }
 
 function SkyLab({ topic, train }: { topic: string; train: (task: Q) => void }) {
+  const { deck, draw } = useCourse();
   const [kind, pick] = useState<Skill>("bright");
   const [answer, choose] = useState("");
   const [revealed, reveal] = useState(false);
   const [tasks] = useState(() => deck.filter((q) => q.topic === topic && q.sky).map(draw));
-  const task = tasks.find((q) => q.sky?.kind === kind);
+  const task = tasks.find((q) => q.sky?.kind === kind) ?? tasks[0];
+  const skills = tasks.map((q) => q.sky!.kind);
   if (!task) return null;
   return (
     <section className="sky-lab">
@@ -415,14 +422,9 @@ function SkyLab({ topic, train }: { topic: string; train: (task: Q) => void }) {
   );
 }
 
-function Prediction({
-  item,
-  onPick,
-}: {
-  item: (typeof modules)[number];
-  onPick: (index: number) => void;
-}) {
-  const key = "ak1-prediction-" + item.question.id;
+function Prediction({ item, onPick }: { item: Unit; onPick: (index: number) => void }) {
+  const { info } = useCourse();
+  const key = info.id + "-prediction-" + item.question.id;
   const [seed] = useState(() => {
     const count = permutations(movable(item));
     try {

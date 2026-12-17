@@ -1,11 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { chart, units, variant } from "../app/course.ts";
-import { readView, viewUrl } from "../app/navigation.ts";
 import { firstShuffle, movable, permutations, predictionOrder, starOrder } from "../app/order.ts";
-import { deck } from "../content/deck.ts";
-import fields from "../content/fields.json" with { type: "json" };
+import fields from "../content/courses/ak1/fields.json" with { type: "json" };
+import { chart, units, variant, readView, viewUrl, deck } from "./ak1.mjs";
 
 test("Odhad zachová správnou odpověď, pevné pořadí a poslední souhrnnou volbu", () => {
   for (const item of units) {

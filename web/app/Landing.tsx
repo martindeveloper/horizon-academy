@@ -5,11 +5,11 @@ import {
   DraftingCompass,
   Map as MapIcon,
   BookOpen,
-  HardDrive,
 } from "lucide-react";
 
 import { ui } from "../i18n";
-import { Horizon, Plate } from "./Atlas";
+import { CourseArt } from "./Atlas";
+import { useCourse } from "./CourseContext";
 
 type Props = {
   started: boolean;
@@ -22,6 +22,7 @@ type Props = {
 };
 
 export default function Landing({ started, seen, total, due, exam, open, practice }: Props) {
+  const { info, exam: settings, examSize, subset } = useCourse();
   const t = ui.home;
   const links = [
     { icon: MapIcon, title: ui.exam.maps, description: t.maps, go: () => practice(3) },
@@ -34,21 +35,22 @@ export default function Landing({ started, seen, total, due, exam, open, practic
     {
       icon: ClipboardCheck,
       title: exam === "results" ? t.results : exam === "resume" ? ui.exam.resume : ui.exam.title,
-      description: exam === "results" ? t.review : exam === "resume" ? t.resume : t.exam,
+      description: exam === "results" ? t.review : exam === "resume" ? t.resume : t.exam(examSize),
       go: () => open(5),
     },
-  ];
+  ].filter((_, i) => (i === 2 ? settings : subset(i + 3).length));
   return (
     <>
       <section className="welcome">
         <div aria-hidden="true" className="welcome-sky">
-          <Plate lesson={7} />
-          <Horizon />
+          <CourseArt illustration={info.illustration} />
         </div>
         <div className="welcome-copy">
-          <div className="exam-kicker">{ui.format.pair(ui.brand.code, ui.brand.course)}</div>
-          <h1>{ui.brand.name}</h1>
-          <p>{t.intro}</p>
+          <div className="exam-kicker">
+            {info.year ? ui.format.pair(info.code, info.year) : info.code}
+          </div>
+          <h1>{info.title}</h1>
+          <p>{info.intro ?? info.description}</p>
           <div className="welcome-links">
             <button className="primary" onClick={() => open(4)}>
               <BookOpen size={17} />
@@ -62,36 +64,30 @@ export default function Landing({ started, seen, total, due, exam, open, practic
           </div>
         </div>
       </section>
-      <div className="study-links">
-        {links.map(({ icon: Icon, title, description, go }) => (
-          <button key={title} onClick={go}>
-            <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
-            <span>{title}</span>
-            <ArrowRight size={18} aria-hidden="true" />
-            <small>{description}</small>
-          </button>
-        ))}
-      </div>
-      <div className="welcome-progress">
-        {started ? (
-          <>
-            <button onClick={() => open(2)}>
-              {t.progress} <ChevronRight size={15} />
+      {links.length > 0 && (
+        <div className="study-links">
+          {links.map(({ icon: Icon, title, description, go }) => (
+            <button key={title} onClick={go}>
+              <Icon size={22} strokeWidth={1.5} aria-hidden="true" />
+              <span>{title}</span>
+              <ArrowRight size={18} aria-hidden="true" />
+              <small>{description}</small>
             </button>
-            <span>{ui.lessons.attempted(seen, total)}</span>
-            <button onClick={() => practice(-1)} disabled={!due}>
-              {ui.results.dueCount(due)}
-              {due > 0 && <ArrowRight size={15} />}
-            </button>
-          </>
-        ) : (
-          <button onClick={() => open(3)}>
-            <HardDrive size={16} />
-            {t.local}
-            <ChevronRight size={14} />
+          ))}
+        </div>
+      )}
+      {started && (
+        <div className="welcome-progress">
+          <button onClick={() => open(2)}>
+            {t.progress} <ChevronRight size={15} />
           </button>
-        )}
-      </div>
+          <span>{ui.lessons.attempted(seen, total)}</span>
+          <button onClick={() => practice(-1)} disabled={!due}>
+            {ui.results.dueCount(due)}
+            {due > 0 && <ArrowRight size={15} />}
+          </button>
+        </div>
+      )}
     </>
   );
 }

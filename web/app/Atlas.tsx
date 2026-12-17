@@ -1,3 +1,6 @@
+import { useId } from "react";
+
+import type { Listing } from "../content/catalog";
 export function Mark() {
   return (
     <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
@@ -50,6 +53,7 @@ export function Horizon() {
   );
 }
 export function Plate({ lesson }: { lesson: number }) {
+  const prefix = useId();
   const sun = lesson === 3,
     moon = lesson === 7,
     giant = lesson === 9,
@@ -67,16 +71,16 @@ export function Plate({ lesson }: { lesson: number }) {
   return (
     <svg viewBox="0 0 500 390" className="plate" aria-hidden="true">
       <defs>
-        <clipPath id="disk">
+        <clipPath id={prefix + "disk"}>
           <circle cx="250" cy="195" r="119" />
         </clipPath>
-        <radialGradient id="shade" cx=".23" cy=".29" r=".8">
+        <radialGradient id={prefix + "shade"} cx=".23" cy=".29" r=".8">
           <stop stopColor="#fff5da" stopOpacity=".24" />
           <stop offset=".58" stopColor="#172639" stopOpacity=".13" />
           <stop offset="1" stopColor="#0d1e30" stopOpacity=".96" />
         </radialGradient>
         <pattern
-          id="ink"
+          id={prefix + "ink"}
           width="3"
           height="3"
           patternUnits="userSpaceOnUse"
@@ -93,7 +97,7 @@ export function Plate({ lesson }: { lesson: number }) {
       </g>
       <g className="plate-disk">
         <circle cx="250" cy="195" r="119" fill={hue} />
-        <g clipPath="url(#disk)">
+        <g clipPath={"url(#" + prefix + "disk)"}>
           {disk
             ? Array.from({ length: 62 }, (_, i) => (
                 <circle
@@ -128,11 +132,21 @@ export function Plate({ lesson }: { lesson: number }) {
               strokeWidth="3"
             />
           )}
-          <circle cx="250" cy="195" r="119" fill="url(#ink)" />
-          <circle cx="250" cy="195" r="119" fill="url(#shade)" />
+          <circle cx="250" cy="195" r="119" fill={"url(#" + prefix + "ink)"} />
+          <circle cx="250" cy="195" r="119" fill={"url(#" + prefix + "shade)"} />
         </g>
       </g>
       <circle cx="391" cy="90" r="7" fill="#efb87a" />
     </svg>
+  );
+}
+
+export function CourseArt({ illustration }: { illustration: Listing["illustration"] }) {
+  if (illustration === "galaxy") return <div aria-hidden="true" className="galaxy-art" />;
+  return (
+    <>
+      <Plate lesson={illustration} />
+      <Horizon />
+    </>
   );
 }

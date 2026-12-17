@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { decode, encode, validate } from "../app/progress.ts";
 import { update } from "../app/review.mjs";
+import { decode, encode, validate } from "./ak1.mjs";
 const row = update(undefined, "ok", 1700000000000);
 test("Přenos zachová termíny, úspěchy i starší otázky", () => {
   const grades = { "sky-Ori": row, older: update(row, "help", 1800000000000) };

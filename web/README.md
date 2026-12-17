@@ -1,6 +1,10 @@
 # Horizon Academy
 
-Český trenažér pro studenty prvního ročníku. Veškerý obsah v adresáři web je určen pro klienta. Nahrávky, privátní odkazy a přepisy zůstávají mimo něj. Výsledky jsou určeny k samostudiu. Klient zná odpovědi a zadává si hodnocení, proto výsledky nepoužívejte k oficiální klasifikaci.
+Český trenažér pro studenty astronomie. Veškerý obsah v adresáři web je určen pro klienta. Nahrávky, privátní odkazy a přepisy zůstávají mimo něj. Výsledky jsou určeny k samostudiu. Klient zná odpovědi a zadává si hodnocení, proto výsledky nepoužívejte k oficiální klasifikaci.
+
+## Kurzy
+
+Na `/` je rozcestník z `content/catalog.json`. [Návod k přidání kurzu](content/courses/README.md) popisuje soubory jednotlivých kurzů. Následující příklady se týkají AK1.
 
 ## Místní vývoj
 
@@ -17,16 +21,16 @@ Samostatná správná odpověď naplánuje opakování po 1, 3, 7, 14 a nakonec 
 
 ## Místní ukládání a přenos
 
-Každá odpověď se automaticky ukládá do localStorage pod původním klíčem `ak1-demo-v1`. Jeden profil prohlížeče na stejné adrese sdílí jeden pokrok. Na sdíleném zařízení používejte různé profily prohlížeče. Anonymní okna mohou výsledky po zavření smazat.
+Odpovědi se ukládají do localStorage zvlášť pro každý kurz. AK1 používá původní klíč `ak1-demo-v1`. Zálohy bez označení kurzu lze načíst jen do AK1. Jeden profil prohlížeče na stejné adrese sdílí jeden pokrok. Na sdíleném zařízení používejte různé profily prohlížeče. Anonymní okna mohou výsledky po zavření smazat.
 
-V části Záloha vyberte Exportovat JSON. Na cílovém zařízení otevřete Zálohu, zvolte Importovat JSON, zkontrolujte počty úloh a pokusů a potvrďte nahrazení. Import obnoví poslední hodnocení, počty pokusů a správných odpovědí, sérii úspěchů i příští termín opakování. Přenos nevyžaduje server. Před přechodem na jinou adresu webu včetně nasazení na Vercel exportujte data ze staré adresy.
+Na stránce Progress (`/progress`) se zobrazují grafy vybraného kurzu. V části Správa dat vyberte Exportovat JSON. Výchozí export zahrnuje celý profil se všemi otevřenými kurzy. Na cílovém zařízení otevřete Progress, zvolte Importovat JSON, zkontrolujte seznam kurzů a počty úloh a pokusů a potvrďte nahrazení. Import obnoví poslední hodnocení, počty pokusů a správných odpovědí, sérii úspěchů i příští termín opakování. Přenos nevyžaduje server. Před přechodem na jinou adresu webu včetně nasazení na Vercel exportujte data ze staré adresy.
 
 Na Vercelu použijte web/ jako kořen projektu Next.js s package-lock.json. Pro ukládání nejsou nutné proměnné prostředí ani databáze.
 
 ## Přidání lekce
 
-1. Doplňte zdrojový katalog podle ../tooling/README.md. Po aktualizaci ../resources/index.json spusťte ve web/ příkaz `npm run sync`. Do content/lessons.json se exportují jen čísla, identifikátory, data a názvy hlavních lekcí.
-2. Do `content/questions.json` přidejte další objekt. Identifikátor `id` je trvalý klíč v localStorage i zálohách. Při úpravě textu, odpovědi nebo přesunu otázky jej neměňte. Jiná dovednost vyžaduje nové ID. ID vyřazených otázek už nepoužívejte. Původní výsledky zůstávají v záloze a při návratu stejného ID se opět zobrazí.
+1. Doplňte zdrojový katalog podle ../tooling/README.md. Po aktualizaci ../resources/index.json spusťte ve web/ příkaz `npm run sync`. Do content/courses/ak1/lessons.json se exportují jen čísla, identifikátory, data a názvy hlavních lekcí.
+2. Do `content/courses/ak1/questions.json` přidejte další objekt. Identifikátor `id` je trvalý klíč v localStorage i zálohách. Při úpravě textu, odpovědi nebo přesunu otázky jej neměňte. Jiná dovednost vyžaduje nové ID. ID vyřazených otázek už nepoužívejte. Původní výsledky zůstávají v záloze a při návratu stejného ID se opět zobrazí.
 3. Pole `lesson` je číslo lekce. Režimy `mode` jsou 0 pro oblohu, 1 pro výpočty a 2 pro znalosti. V `answers` je první hodnota vzorová, další jsou uznávané alternativy. Číselné výsledky uvádějte jako řetězec s desetinnou tečkou, s jednotkou `unit` a absolutní odchylkou `tolerance`. U map je `map` kód souhvězdí, `blindTitle` zadání bez spojnic a `atlas` volitelný záznam do přehledu. Volitelné `emphasis` zvýrazní část zadání kurzívou.
 4. Spusťte `npm run format` a `npm run verify`. Kontroluje se mimo jiné jedinečnost ID a odkazy na lekce a souhvězdí. Po změně JSON znovu sestavte nebo nasaďte aplikaci. Otázky jsou veřejné, soukromé odkazy do nich nevkládejte.
 
@@ -44,27 +48,27 @@ Výchozí intervaly po samostatném úspěchu jsou 1, 3, 7, 14 a 30 dnů, po ná
 
 Uživatelské texty včetně hlášek, popisků pro čtečky a formátování hodnot patří do `i18n/cs.ts`. V komponentách používejte `ui` z `i18n/index.ts`. Pro zprávy s proměnnými přidejte do slovníku funkci s typovanými parametry. Další jazyk může implementovat stejný typ `Dictionary`.
 
-Obsah kurzu se upravuje zvlášť v `content/lessons.json`, `content/learn.json` a `content/questions.json`. Identifikátory otázek ani klíče úložiště se nepřekládají.
+Obsah kurzu se upravuje zvlášť v `content/courses/ak1/lessons.json`, `content/courses/ak1/learn.json` a `content/courses/ak1/questions.json`. Identifikátory otázek ani klíče úložiště se nepřekládají.
 
 ## Cesta od výkladu ke zkoušce
 
 V Učení si student vybere kapitolu a téma. Odhad otevře výklad a označí nové téma jako rozpracované bez započítání pokusu. Závěrečná otázka se hodnotí stejným způsobem jako v Tréninku. Tlačítko Procvičit téma otevře návaznou úlohu, další úlohy pak pokračují ve stejné kapitole. Výsledky rozlišují výkon v závěrečných otázkách témat a v celé sadě tréninku. Upevnění vyžaduje samostatný úspěch po uplynutí intervalu od předešlého samostatného úspěchu.
 
-Slepé mapy používají místní hvězdný katalog. Podle souboru `content/fields.json` se promítnou sousední souhvězdí. Značka leží u středu hlavního obrazce, nejde o hranici souhvězdí. Jde o výukové výřezy oblohy bez místního horizontu. Vzor zkoušky je cvičný a nemá oficiální bodovou hranici. Vyhodnocení zapíše 12 výsledků jednou při odevzdání. Potvrzené odpovědi aktuální zkoušky se obnovují v rámci záložky přes sessionStorage. Záloha přenáší hodnocení, nikoli rozepsanou zkoušku.
+Slepé mapy používají místní hvězdný katalog. Podle souboru `content/courses/ak1/fields.json` se promítnou sousední souhvězdí. Značka leží u středu hlavního obrazce, nejde o hranici souhvězdí. Jde o výukové výřezy oblohy bez místního horizontu. Vzor zkoušky je cvičný a nemá oficiální bodovou hranici. Vyhodnocení zapíše 12 výsledků jednou při odevzdání. Potvrzené odpovědi aktuální zkoušky se obnovují v rámci záložky přes sessionStorage. Záloha přenáší hodnocení, nikoli rozepsanou zkoušku.
 
 ## Nová témata a odkazy
 
-- Do `content/chapters.json` přidejte pro číslo kapitoly krátký anglický název do adresy. V `content/learn.json` má téma v rámci kapitoly jedinečné anglické `id`, cíl `goal`, zdroj `source`, odhad `prompt` s možnostmi `choices` a indexem `correct` od nuly, vysvětlení `why` a úkol `task`. Doplnit lze řešení `solution`, porovnání `frames` nebo interaktivní mapu přes otázku. Časy označují orientační místa v přepisech. Příklady a procvičování mohou téma rozvíjet nad rámec snímku.
-- `question` je trvalé ID závěrečné úlohy. Závěrečná úloha i alespoň jedna návazná otázka v `content/questions.json` na něj odkazují přes `topic`. Každé úloze přidělte nové, nepoužité kladné `number` pro veřejnou adresu. Toto číslo ani ID při přesouvání neměňte.
+- Do `content/courses/ak1/chapters.json` přidejte pro číslo kapitoly krátký anglický název do adresy. V `content/courses/ak1/learn.json` má téma v rámci kapitoly jedinečné anglické `id`, cíl `goal`, zdroj `source`, odhad `prompt` s možnostmi `choices` a indexem `correct` od nuly, vysvětlení `why` a úkol `task`. Doplnit lze řešení `solution`, porovnání `frames` nebo interaktivní mapu přes otázku. Časy označují orientační místa v přepisech. Příklady a procvičování mohou téma rozvíjet nad rámec snímku.
+- `question` je trvalé ID závěrečné úlohy. Závěrečná úloha i alespoň jedna návazná otázka v `content/courses/ak1/questions.json` na něj odkazují přes `topic`. Každé úloze přidělte nové, nepoužité kladné `number` pro veřejnou adresu. Toto číslo ani ID při přesouvání neměňte.
 - U výpočtů s proměnnými hodnotami určuje `variant.kind` funkci v `app/course.ts`, `values` obsahuje přípustné vstupy. Text zadání a řešení používá značky `{n}` a `{result}`. U map vybírá `region` cílovou zkratku. Správná odpověď se počítá pro konkrétní variantu. Pořadí vstupů a původních výřezů zachovejte kvůli existujícím odkazům.
-- Přímé adresy jako `/learn/moon/phases/explore`, `/practice/maps` a `/exam` fungují díky pravidlům Next.js. Staré odkazy s parametrem tab se při načtení převedou. Před nasazením spusťte `npm run verify`.
+- Přímé adresy jako `/courses/ak1/learn/moon/phases/explore`, `/courses/ak1/practice/maps` a `/courses/ak1/exam` fungují díky pravidlům Next.js. Staré odkazy s parametrem tab se při načtení převedou. Před nasazením spusťte `npm run verify`.
 
 ### Hvězdné mapy a dovednosti
 
-V části Průzkum má každé souhvězdí pět úloh z `content/sky-skills.json`. Výklad neznámkuje. Zvolenou úlohu otevře přímo v Tréninku, kde má vlastní trvalé ID a termín opakování. V části Obloha lze vybrat jednu dovednost. Zkouška losuje slepou mapu, dovednost z druhého období, rozpoznání obrazce a další otázku bez opakování tématu.
+V části Průzkum má každé souhvězdí pět úloh z `content/courses/ak1/sky-skills.json`. Výklad neznámkuje. Zvolenou úlohu otevře přímo v Tréninku, kde má vlastní trvalé ID a termín opakování. V části Obloha lze vybrat jednu dovednost. Zkouška losuje slepou mapu, dovednost z druhého období, rozpoznání obrazce a další otázku bez opakování tématu.
 
 Pro novou sadu doplňte ke každému `sky.code` všech pět hodnot `kind`. Pole `pins` obsahuje čísla HIP v pořadí kreslení, `highlight` indexy správných hvězd od nuly. Pro `between` určete v `ends` souhvězdí krajních hvězd. U `navigate` se `bearing` počítá od severu přes východ po 45° v bodě A. U `locate` je první bod hledaná hvězda a písmeno se losuje při spuštění.
 
 Jasnosti vycházejí z [HYG 4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md). Barvy podle B−V a velikosti světelných bodů jsou orientační. Pro kontrolu spusťte z kořene repozitáře `uv run --with astropy python tooling/check_sky.py cesta/hygdata_v41.csv`. Skript vzorkuje kratší oblouk mezi hvězdami podle [hranic IAU v Astropy](https://docs.astropy.org/en/stable/api/astropy.coordinates.get_constellation.html). Spojnice v obrázku jsou pomůcka k poznávání, hranice na nich neleží.
 
-V kroku Odhad se volby při novém pokusu standardně zamíchají. Pro číselné nebo časové řady v `content/learn.json` nastavte `"choiceOrder": "fixed"`. Volba `"keepLast"` ponechá poslední možnost (například „Obojí“) na konci. Pole `correct` vždy odkazuje na původní index od nuly. Pořadí rozpracovaného odhadu si karta prohlížeče pamatuje do odpovědi.
+V kroku Odhad se volby při novém pokusu standardně zamíchají. Pro číselné nebo časové řady v `content/courses/ak1/learn.json` nastavte `"choiceOrder": "fixed"`. Volba `"keepLast"` ponechá poslední možnost (například „Obojí“) na konci. Pole `correct` vždy odkazuje na původní index od nuly. Pořadí rozpracovaného odhadu si karta prohlížeče pamatuje do odpovědi.

@@ -23,9 +23,43 @@ Samostatná správná odpověď naplánuje opakování po 1, 3, 7, 14 a nakonec 
 
 Odpovědi se ukládají do localStorage zvlášť pro každý kurz. AK1 používá původní klíč `ak1-demo-v1`. Zálohy bez označení kurzu lze načíst jen do AK1. Jeden profil prohlížeče na stejné adrese sdílí jeden pokrok. Na sdíleném zařízení používejte různé profily prohlížeče. Anonymní okna mohou výsledky po zavření smazat.
 
-Na stránce Progress (`/progress`) se zobrazují grafy vybraného kurzu. V části Správa dat vyberte Exportovat JSON. Výchozí export zahrnuje celý profil se všemi otevřenými kurzy. Na cílovém zařízení otevřete Progress, zvolte Importovat JSON, zkontrolujte seznam kurzů a počty úloh a pokusů a potvrďte nahrazení. Import obnoví poslední hodnocení, počty pokusů a správných odpovědí, sérii úspěchů i příští termín opakování. Přenos nevyžaduje server. Před přechodem na jinou adresu webu včetně nasazení na Vercel exportujte data ze staré adresy.
+Na stránce Pokrok (`/progress`) se zobrazují grafy vybraného kurzu. V části Správa dat vyberte Exportovat JSON. Výchozí export zahrnuje celý profil se všemi otevřenými kurzy. Na cílovém zařízení otevřete Pokrok, zvolte Importovat JSON, zkontrolujte seznam kurzů a počty úloh a pokusů a potvrďte nahrazení. Import obnoví poslední hodnocení, počty pokusů a správných odpovědí, sérii úspěchů i příští termín opakování. Přenos nevyžaduje server. Před přechodem na jinou adresu webu včetně nasazení na Vercel exportujte data ze staré adresy.
 
 Na Vercelu použijte web/ jako kořen projektu Next.js s package-lock.json. Pro ukládání nejsou nutné proměnné prostředí ani databáze.
+
+## Dialogy a oznámení
+
+V klientských komponentách používejte `app/ui/Modal.tsx` a `app/ui/Toast.tsx`. Texty patří do `i18n/cs.ts`.
+
+```tsx
+const [open, setOpen] = useState(false);
+const notify = useToast();
+
+return (
+  <>
+    <button aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      {title}
+    </button>
+    <Modal open={open} onClose={() => setOpen(false)} label={title}>
+      <h2>{title}</h2>
+      <button data-modal-focus onClick={() => setOpen(false)}>
+        {ui.backup.cancel}
+      </button>
+    </Modal>
+    <button onClick={() => notify({ title, caption, icon, href })}>{title}</button>
+  </>
+);
+```
+
+Nechte komponentu `Modal` připojenou i při zavírání. Přepínejte jen `open`, aby mohl doběhnout přechod. `label` je přístupný název, `data-modal-focus` označuje výchozí ovládací prvek. Volby `className`, `fullscreen`, `closeLabel` a `onAfterClose` upravují panel a jeho chování. Příklady jsou v `Badges.tsx`, `Backup.tsx` a `Cinema.tsx`.
+
+`ToastProvider` v kořenovém rozvržení zobrazuje zprávy postupně. Funkce z `useToast()` vyžaduje jen `title` a vrací funkci pro předčasné zavření. `duration` udává čas v milisekundách (výchozí 6500, nula vypne automatické zavření). Při najetí myší nebo zaměření klávesnicí se odpočet zastaví.
+
+## Úspěchy
+
+V části Pokrok najdete odznaky konkrétního kurzu. Otevřením odznaku zobrazíte podmínky, postup a odkaz na procvičování nebo údaje o získání. Každá úloha se do daného cíle počítá jen jednou. Pozdější chyba odznak neodebere.
+
+Pravidla v `app/achievements.ts` platí pro všechny kurzy. Nedosažitelné cíle se skryjí podle obsahu kurzu. Názvy a popisy jsou v `i18n/cs.ts`, ikony v `app/Badges.tsx`. Údaje o získání se přenášejí spolu s výsledky úloh. Starší výsledky se započítají bez data. Zkouškové odznaky vyžadují nové odevzdání, protože staré výsledky nerozlišovaly zkoušku a trénink.
 
 ## Přidání lekce
 

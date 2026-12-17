@@ -1,5 +1,6 @@
 import { ui } from "../i18n/index.ts";
 import Footer from "./Footer";
+import { ToastProvider } from "./ui/Toast";
 
 import "./style.css";
 export const metadata = {
@@ -21,7 +22,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         />
       </head>
       <body>
-        {children}
+        <ToastProvider>{children}</ToastProvider>
         <Footer />
       </body>
     </html>

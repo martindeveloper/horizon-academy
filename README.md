@@ -16,7 +16,7 @@ Od prvního odhadu přes práci s hvězdnou mapou až ke zkoušce nanečisto.
 
 ## Kurzy
 
-Na úvodní stránce vyberte **Astro kurz 1**. Astro kurz 2 je v přípravě. Kurzy mají vlastní adresy a obsah. V části Progress najdete jeden místní profil s grafy pro jednotlivé kurzy a možností přenosu dat. [Návod pro přidání kurzu](web/content/courses/README.md) obsahuje i ukázkovou lekci.
+Na úvodní stránce vyberte **Astro kurz 1**. Astro kurz 2 je v přípravě. Kurzy mají vlastní adresy a obsah. V části Pokrok najdete jeden místní profil s grafy pro jednotlivé kurzy a možností přenosu dat. [Návod pro přidání kurzu](web/content/courses/README.md) obsahuje i ukázkovou lekci.
 
 ## Jak se učit
 

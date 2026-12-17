@@ -9,6 +9,7 @@ import type { CourseData } from "../content/data";
 import { ui } from "../i18n";
 import { Mark } from "./Atlas";
 import Backup from "./Backup";
+import { BadgeCollection } from "./Badges";
 import { readProfile, summarize, type Item, type Profile } from "./profile";
 import ThemeSwitch from "./ThemeSwitch";
 
@@ -48,7 +49,9 @@ export default function Dashboard({
   id,
   lessons,
   items,
+  hasExam,
 }: {
+  hasExam: boolean;
   id: string;
   lessons: (CourseData["lessons"][number] & { slug: string })[];
   items: Item[];
@@ -174,6 +177,13 @@ export default function Dashboard({
                 <ArrowRight size={15} />
               </Link>
             </section>
+            <BadgeCollection
+              items={items}
+              grades={profile[id]}
+              hasExam={hasExam}
+              course={course}
+              lessons={lessons}
+            />
             <div className="progress-key">
               {[t.ok, t.other, t.remaining].map((label) => (
                 <span key={label}>{label}</span>

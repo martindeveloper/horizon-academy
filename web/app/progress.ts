@@ -1,7 +1,19 @@
 import { legacyCourse } from "../content/catalog.ts";
 import { ui } from "../i18n/index.ts";
-import type { update } from "./review.mjs";
-export type Grades = Record<string, ReturnType<typeof update>>;
+import { history, type History } from "./achievements.ts";
+export type Grades = Record<
+  string,
+  {
+    grade: string;
+    correct: number;
+    attempts: number;
+    streak: number;
+    due: number;
+    retained: boolean;
+    history?: History;
+    priorReview?: boolean;
+  }
+>;
 
 const isObject = (v: unknown): v is Record<string, unknown> =>
   !!v && typeof v === "object" && !Array.isArray(v);
@@ -30,6 +42,8 @@ export function validate(data: unknown): Grades {
     )
       throw new Error(ui.errors.grade);
     grades[id] = {
+      ...(r.history === undefined ? {} : { history: history(r.history) }),
+      ...(r.priorReview === true ? { priorReview: true } : {}),
       grade: r.grade,
       retained: r.retained === true && r.grade === "ok",
       attempts: r.attempts,

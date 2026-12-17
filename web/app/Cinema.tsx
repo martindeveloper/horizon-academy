@@ -1,101 +1,76 @@
-import { Maximize, X } from "lucide-react";
-import { useReducedMotion } from "motion/react";
-import { createContext, useRef, useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
+import { Maximize } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { createContext, useState, useEffect, useRef, type ReactNode } from "react";
 
 import { ui } from "../i18n";
+import Modal from "./ui/Modal";
 
 export const ReturnToTask = createContext<(() => void) | null>(null);
-
 export default function Cinema({ title, children }: { title: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const [origin, setOrigin] = useState<{ x: number; y: number; scale: number } | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const quiet = useReducedMotion();
-  const modal = useRef<HTMLDialogElement | null>(null);
-  function close(selected = false) {
-    const dialog = modal.current;
-    if (!dialog || dialog.dataset.closing) return;
-    if (quiet) return dialog.close();
-    dialog.dataset.closing = "true";
-    const delay = selected ? 200 : 0;
-    transitionScene(dialog, true, delay);
-    const fade = dialog.animate([{ opacity: 1 }, { opacity: 0 }], {
-      delay,
-      duration: 280,
-      fill: "forwards",
-    });
-    fade.onfinish = () => dialog.close();
+  useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+  function close() {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    setOrigin(null);
   }
-  function show(dialog: HTMLDialogElement | null) {
-    modal.current = dialog;
-    if (!dialog || dialog.open) return;
-    dialog.showModal();
-    transitionScene(dialog, false, 0);
-  }
-  function transitionScene(dialog: HTMLDialogElement, leaving: boolean, delay: number) {
-    const source = trigger.current?.closest(".sky, .field-viewport");
-    const scene = dialog.querySelector(".cinema-scene");
-    if (!source || !scene || quiet) return;
-    const a = source.getBoundingClientRect();
-    const b = scene.getBoundingClientRect();
-    const x = a.left + a.width / 2 - b.width / 2;
-    const y = a.top + a.height / 2 - b.height / 2;
-    const scale = Math.min(0.9, a.width / b.width, a.height / b.height);
-    scene.animate(
-      [
-        { transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0.35 },
-        { transform: "none", opacity: 1 },
-      ],
-      {
-        duration: leaving ? 280 : 480,
-        delay,
-        direction: leaving ? "reverse" : "normal",
-        easing: leaving ? "ease-out" : "cubic-bezier(.22,1,.36,1)",
-      },
-    );
+  function selected() {
+    if (quiet) return close();
+    if (!timer.current) timer.current = setTimeout(close, 200);
   }
   return (
     <>
       <button
         type="button"
-        ref={trigger}
         className="cinema-open"
         title={ui.sky.expand}
         aria-label={ui.sky.expand}
         aria-haspopup="dialog"
-        onClick={() => setOpen(true)}
+        onClick={(e) => {
+          const a = (
+            e.currentTarget.closest(".sky, .field-viewport") ?? e.currentTarget
+          ).getBoundingClientRect();
+          setOrigin({
+            x: a.left + a.width / 2 - innerWidth / 2,
+            y: a.top + a.height / 2 - innerHeight / 2,
+            scale: Math.min(0.9, a.width / innerWidth, a.height / innerHeight),
+          });
+        }}
       >
         <Maximize size={17} aria-hidden="true" />
       </button>
-      {open &&
-        createPortal(
-          <dialog
-            ref={show}
-            className="cinema"
-            aria-label={title}
-            onCancel={(e) => {
-              e.preventDefault();
-              close();
-            }}
-            onClose={() => setOpen(false)}
-          >
-            <div className="cinema-top">
-              <h2>{title}</h2>
-              <button
-                type="button"
-                title={ui.sky.close}
-                aria-label={ui.sky.close}
-                onClick={() => close()}
-              >
-                <X size={20} aria-hidden="true" />
-              </button>
-            </div>
-            <div className="cinema-scene">
-              <ReturnToTask value={() => close(true)}>{children}</ReturnToTask>
-            </div>
-          </dialog>,
-          document.body,
-        )}
+      <Modal
+        open={!!origin}
+        className="cinema"
+        fullscreen
+        label={title}
+        closeLabel={ui.sky.close}
+        onClose={close}
+      >
+        <div className="cinema-top">
+          <h2>{title}</h2>
+        </div>
+        <motion.div
+          className="cinema-scene"
+          initial={quiet ? false : { ...origin, opacity: 0.35 }}
+          animate={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+          transition={{ duration: quiet ? 0 : 0.48, ease: [0.22, 1, 0.36, 1] }}
+          exit={
+            quiet
+              ? {}
+              : { ...origin, opacity: 0.35, transition: { duration: 0.28, ease: "easeOut" } }
+          }
+        >
+          <ReturnToTask value={selected}>{children}</ReturnToTask>
+        </motion.div>
+      </Modal>
     </>
   );
 }

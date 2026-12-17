@@ -63,7 +63,7 @@ export function replaceCourses(courses: Profile) {
     }
   }
 }
-export type Item = { id: string; lesson: number; mode: number };
+export type Item = { region?: string; id: string; lesson: number; mode: number };
 export function summarize(items: Item[], grades: Grades, now: number) {
   let attempts = 0,
     correct = 0,

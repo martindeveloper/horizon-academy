@@ -14,13 +14,14 @@ export default async function ProgressPage({ params }: { params: Promise<{ cours
   const { course } = await params;
   const id = course?.[0] ?? published[0]?.id;
   if ((course?.length ?? 0) > 1 || !published.some((c) => c.id === id)) notFound();
-  const { lessons, questions, chapters } = loadCourse(id);
+  const { lessons, questions, chapters, exam } = loadCourse(id);
   return (
     <Dashboard
       key={id}
+      hasExam={!!exam}
       id={id}
       lessons={lessons.map((l) => ({ ...l, slug: chapters[l.number] ?? String(l.number) }))}
-      items={questions.map((q) => ({ id: q.id, lesson: q.lesson, mode: q.mode }))}
+      items={questions.map((q) => ({ id: q.id, lesson: q.lesson, mode: q.mode, region: q.region }))}
     />
   );
 }

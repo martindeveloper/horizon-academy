@@ -23,7 +23,9 @@ import { useCallback, useEffect, useState } from "react";
 import { coursePath } from "../content/catalog";
 import { skills, type Q } from "../content/deck";
 import { ui } from "../i18n/index.ts";
+import { achievements, recordMilestones } from "./achievements";
 import { Mark, Plate } from "./Atlas";
+import { useAwardNotice } from "./Badges";
 import { status } from "./course";
 import { useCourse } from "./CourseContext";
 import { Exam, type Mark as GradeMark } from "./Exam";
@@ -148,6 +150,7 @@ export default function CourseApp() {
     remember(next);
     setAttempt(next);
   }
+  const notifyAwards = useAwardNotice(info.id);
   const [now, tick] = useState(0);
   const restore = useCallback(
     (g: Grades, available = true) => {
@@ -280,7 +283,23 @@ export default function CourseApp() {
       const current = readProgress();
       const next = { ...current };
       for (const { id, grade } of list) next[id] = update(current[id], grade, at);
+      recordMilestones(
+        current,
+        next,
+        list,
+        tab === 5 ? "exam" : tab === 4 ? "learn" : "practice",
+        at,
+      );
+      const previous = new Set(
+        achievements(deck, current, !!exam)
+          .filter((b) => b.earned)
+          .map((b) => b.id),
+      );
+      const unlocked = achievements(deck, next, !!exam).filter(
+        (b) => b.earned && !previous.has(b.id),
+      );
       localStorage.setItem(storageKey, JSON.stringify(next));
+      notifyAwards(unlocked);
       save(next);
       tick(at);
       return true;

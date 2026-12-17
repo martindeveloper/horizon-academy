@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { published } from "../content/catalog";
 import { ui } from "../i18n/index.ts";
 import { readProfile, encodeProfile, decodeProfile, replaceCourses, type Profile } from "./profile";
+import Modal from "./ui/Modal";
+import { useToast } from "./ui/Toast";
 const names = (data: Profile) =>
   ui.profile.scopeLabel(
     published
@@ -29,9 +31,6 @@ function Counts({ grades }: { grades: Profile }) {
     </dl>
   );
 }
-function focusCancel(node: HTMLButtonElement | null) {
-  node?.focus();
-}
 export default function Backup({
   profile,
   course,
@@ -52,17 +51,13 @@ export default function Backup({
   const [previous, setPrevious] = useState<Profile | null>(null);
   const [busy, wait] = useState(false);
   const [clearing, setClearing] = useState(false);
-  const clearButton = useRef<HTMLButtonElement>(null);
+  const notify = useToast();
+  const applied = useRef(false);
   const status = useRef<HTMLDivElement>(null);
-  const success = [
-    ui.backup.restored,
-    ui.backup.saved,
-    ui.backup.cleared,
-    ui.backup.exported,
-  ].includes(message);
-  function cancelClear() {
-    setClearing(false);
-    requestAnimationFrame(() => clearButton.current?.focus());
+  const success = [ui.backup.restored, ui.backup.saved, ui.backup.cleared].includes(message);
+  function afterClose() {
+    if (applied.current) requestAnimationFrame(() => status.current?.focus());
+    applied.current = false;
   }
   function download() {
     try {
@@ -79,7 +74,7 @@ export default function Backup({
         ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
-      setMessage(ui.backup.exported);
+      notify({ title: ui.backup.exported, icon: <Download size={18} /> });
     } catch {
       setMessage(ui.backup.exportError);
     }
@@ -117,8 +112,12 @@ export default function Backup({
             ? ui.backup.cleared
             : ui.backup.saved,
       );
-      requestAnimationFrame(() => status.current?.focus());
+      if (action === "undo") status.current?.focus();
+      else applied.current = true;
     } catch {
+      setPreview(null);
+      setClearing(false);
+      applied.current = true;
       setMessage(ui.backup.writeError);
     }
   }
@@ -170,6 +169,7 @@ export default function Backup({
           />
           <button
             className="backup-secondary"
+            aria-haspopup="dialog"
             disabled={busy}
             onClick={() => input.current?.click()}
           >
@@ -203,66 +203,76 @@ export default function Backup({
           )}
         </motion.div>
       )}
-      {preview && (
-        <motion.div
-          initial={quiet ? false : { opacity: 0, y: -6 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="backup-card backup-preview"
-        >
-          <div className="backup-overview">
+      <Modal
+        open={!!preview}
+        className="transfer-dialog"
+        label={ui.backup.upload}
+        onClose={() => setPreview(null)}
+        onAfterClose={afterClose}
+      >
+        {preview && (
+          <>
+            <Upload size={24} />
             <h2>{ui.backup.date(preview.date)}</h2>
+            <strong>{names(preview.courses)}</strong>
             <Counts grades={preview.courses} />
-          </div>
-          <strong>{names(preview.courses)}</strong>
-          <p className="mt-3">{ui.backup.warning}</p>
-          <div className="backup-actions">
-            <button className="primary" onClick={() => apply(preview.courses)}>
-              {ui.backup.replace}
-            </button>
-            <button className="backup-secondary" onClick={() => setPreview(null)}>
-              {ui.backup.cancel}
-            </button>
-          </div>
-        </motion.div>
-      )}
-      {!preview &&
-        !busy &&
-        Object.values(grades).some((g) => Object.keys(g).length > 0) &&
-        (clearing ? (
-          <motion.div
-            className="backup-confirm"
-            aria-labelledby="clear-title"
-            aria-describedby="clear-detail"
-            onKeyDown={(e) => {
-              if (e.key === "Escape") cancelClear();
-            }}
-            initial={quiet ? false : { opacity: 0, y: -5 }}
-            animate={{ opacity: 1, y: 0 }}
-          >
-            <h2 id="clear-title">
-              <Trash2 size={17} aria-hidden="true" />
-              {ui.backup.confirm}
-            </h2>
-            <strong>{names(grades)}</strong>
-            <p id="clear-detail">{ui.backup.clearDetail}</p>
-            <div>
-              <button ref={focusCancel} onClick={cancelClear}>
+            <p>{ui.backup.warning}</p>
+            <div className="backup-actions">
+              <button
+                type="button"
+                data-modal-focus
+                className="backup-secondary"
+                onClick={() => setPreview(null)}
+              >
                 {ui.backup.cancel}
               </button>
-              <button
-                className="backup-danger"
-                onClick={() => apply(Object.fromEntries(scope.map((id) => [id, {}])), "clear")}
-              >
-                {ui.backup.delete}
+              <button type="button" className="primary" onClick={() => apply(preview.courses)}>
+                {ui.backup.replace}
               </button>
             </div>
-          </motion.div>
-        ) : (
-          <button ref={clearButton} className="backup-clear" onClick={() => setClearing(true)}>
-            <Trash2 size={15} aria-hidden="true" />
-            {ui.backup.clear}
+          </>
+        )}
+      </Modal>
+      {!preview && !busy && Object.values(grades).some((g) => Object.keys(g).length > 0) && (
+        <button
+          type="button"
+          className="backup-clear"
+          aria-haspopup="dialog"
+          onClick={() => setClearing(true)}
+        >
+          <Trash2 size={15} aria-hidden="true" />
+          {ui.backup.clear}
+        </button>
+      )}
+      <Modal
+        open={clearing}
+        className="transfer-dialog backup-confirm"
+        label={ui.backup.confirm}
+        onClose={() => setClearing(false)}
+        onAfterClose={afterClose}
+      >
+        <Trash2 size={24} />
+        <h2>{ui.backup.confirm}</h2>
+        <strong>{names(grades)}</strong>
+        <p>{ui.backup.clearDetail}</p>
+        <div className="backup-actions">
+          <button
+            type="button"
+            data-modal-focus
+            className="backup-secondary"
+            onClick={() => setClearing(false)}
+          >
+            {ui.backup.cancel}
           </button>
-        ))}
+          <button
+            type="button"
+            className="backup-danger"
+            onClick={() => apply(Object.fromEntries(scope.map((id) => [id, {}])), "clear")}
+          >
+            {ui.backup.delete}
+          </button>
+        </div>
+      </Modal>
     </section>
   );
 }

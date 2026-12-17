@@ -239,6 +239,8 @@ export const cs = {
     fullExplanation: (text: string, latin: string, genitive: string, code: string) =>
       `${text} ${latin} · ${code}. Latinský 2. pád v označení hvězd je ${genitive}.`,
     expand: "Zvětšit mapu",
+    hideMarkers: "Skrýt značky na mapě",
+    showMarkers: "Zobrazit značky na mapě",
     close: "Zavřít zvětšenou mapu",
     reset: "Obnovit výřez",
     show: "Ukázat spojnice",

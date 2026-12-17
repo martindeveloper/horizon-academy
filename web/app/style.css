@@ -1801,7 +1801,7 @@ summary {
     overflow: visible;
     pointer-events: none;
   }
-  .map-work .field-viewport .cinema-open {
+  .map-work .field-viewport .field-actions {
     top: 20px;
     right: 20px;
   }
@@ -2032,7 +2032,7 @@ summary {
 html:has(.modal-layer[open]) {
   overflow: hidden;
 }
-.field-viewport .cinema-open,
+.field-actions > button,
 .cinema .modal-close {
   display: grid;
   place-items: center;
@@ -2044,12 +2044,14 @@ html:has(.modal-layer[open]) {
   background: #080a10ad;
   backdrop-filter: blur(16px);
 }
-.field-viewport .cinema-open {
+.field-viewport .field-actions {
+  display: flex;
+  gap: 8px;
   position: absolute;
   right: 10px;
   top: 10px;
 }
-.field-viewport .cinema-open:hover,
+.field-actions > button:hover,
 .cinema .modal-close:hover {
   color: #ffdc95;
   border-color: #e2c07a99;
@@ -2396,9 +2398,11 @@ html:has(.modal-layer[open]) {
   .skill-field .chart {
     background: none;
   }
-  .skill-field.field-viewport .cinema-open {
+  .skill-field.field-viewport .field-actions {
     top: 3px;
     right: 3px;
+  }
+  .skill-field .field-actions > button {
     width: 40px;
     height: 40px;
   }

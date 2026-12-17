@@ -1,4 +1,4 @@
-import { Minus, Plus, Scan } from "lucide-react";
+import { Eye, EyeOff, Minus, Plus, Scan } from "lucide-react";
 import { type MotionStyle, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { type ReactNode, useContext, useRef, useEffect, useState } from "react";
 
@@ -25,6 +25,7 @@ export default function Field({
   const quiet = useReducedMotion();
   const { anchors, chart } = useCourse();
   const [field, set] = useState<Geometry>();
+  const [markersHidden, setMarkersHidden] = useState(false);
   const [failed, fail] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -66,6 +67,22 @@ export default function Field({
         ? []
         : field.groups.map((g) => g.center)
     : [];
+  const toggleLabel = markersHidden ? ui.sky.showMarkers : ui.sky.hideMarkers;
+  const markerToggle = markers.length > 0 && (
+    <button
+      type="button"
+      className="marker-toggle"
+      title={toggleLabel}
+      aria-label={toggleLabel}
+      onClick={() => setMarkersHidden((hidden) => !hidden)}
+    >
+      {markersHidden ? (
+        <EyeOff size={17} aria-hidden="true" />
+      ) : (
+        <Eye size={17} aria-hidden="true" />
+      )}
+    </button>
+  );
   const content = (
     <>
       {failed ? (
@@ -73,7 +90,10 @@ export default function Field({
       ) : (
         <>
           {field && <StarLayer field={field} />}
-          <svg viewBox="0 0 500 500" aria-label={kind ? ui.sky.chart : ui.exam.chart}>
+          <svg
+            viewBox="0 0 500 500"
+            aria-label={kind || markersHidden ? ui.sky.chart : ui.exam.chart}
+          >
             {field?.groups.map((g, i) => {
               if (!guide && !reveal) return null;
               const target = reveal && (kind || q.answers[0] === String(i + 1));
@@ -135,34 +155,38 @@ export default function Field({
           </svg>
         </>
       )}
-      {markers.map(([x, y], i) => {
-        const value = locate ? "ABCD"[i] : String(i + 1);
-        return (
-          <Marker
-            key={i}
-            type="button"
-            disabled={reveal}
-            aria-pressed={answer.trim().toUpperCase() === value}
-            className={
-              "marker" +
-              (locate ? " star-pick" : "") +
-              (reveal && q.answers[0] === value ? " target" : "")
-            }
-            onClick={() => choose(value)}
-            style={{ left: x / 5 + "%", top: y / 5 + "%" }}
-          >
-            {locate ? <span>{value}</span> : value}
-          </Marker>
-        );
-      })}
+      {!markersHidden &&
+        markers.map(([x, y], i) => {
+          const value = locate ? "ABCD"[i] : String(i + 1);
+          return (
+            <Marker
+              key={i}
+              type="button"
+              disabled={reveal}
+              aria-pressed={answer.trim().toUpperCase() === value}
+              className={
+                "marker" +
+                (locate ? " star-pick" : "") +
+                (reveal && q.answers[0] === value ? " target" : "")
+              }
+              onClick={() => choose(value)}
+              style={{ left: x / 5 + "%", top: y / 5 + "%" }}
+            >
+              {locate ? <span>{value}</span> : value}
+            </Marker>
+          );
+        })}
     </>
   );
   return (
     <div className={kind ? "field-viewport skill-field" : "field-viewport"}>
       <div className="chart">{content}</div>
-      <Cinema title={q.title}>
-        <WideField>{content}</WideField>
-      </Cinema>
+      <div className="field-actions">
+        {markerToggle}
+        <Cinema title={q.title}>
+          <WideField markerToggle={markerToggle}>{content}</WideField>
+        </Cinema>
+      </div>
     </div>
   );
 }
@@ -180,7 +204,7 @@ function Marker({ onClick, ...props }: React.ComponentProps<"button">) {
   );
 }
 
-function WideField({ children }: { children: ReactNode }) {
+function WideField({ children, markerToggle }: { children: ReactNode; markerToggle: ReactNode }) {
   const quiet = useReducedMotion();
   const [zoom, setZoom] = useState(1);
   const [size, setSize] = useState(0);
@@ -221,6 +245,7 @@ function WideField({ children }: { children: ReactNode }) {
         {children}
       </motion.div>
       <div className="tools">
+        {markerToggle}
         {[Minus, Plus, Scan].map((Icon, i) => {
           const label = i === 2 ? ui.sky.reset : ui.sky.controls[i];
           return (

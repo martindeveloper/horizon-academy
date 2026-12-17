@@ -50,7 +50,8 @@ function legacyView(url: URL): View {
   return { tab, mode, lesson, question };
 }
 
-const paths = ["practice", "lessons", "results", "backup", "learn", "exam"];
+const paths = ["practice", "lessons", "results", "backup", "learn", "exam", ""];
+export const homeTab = paths.indexOf("");
 const filters = [
   "sky",
   "calculations",

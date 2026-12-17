@@ -28,8 +28,9 @@ import Backup from "./Backup";
 import { units, draw, status, topicIndex } from "./course";
 import { Exam, type Mark as GradeMark } from "./Exam";
 import Field from "./Field";
+import Landing from "./Landing";
 import Learn from "./Learn";
-import { navigate, readView } from "./navigation";
+import { homeTab, navigate, readView } from "./navigation";
 import { storageKey, readProgress, type Grades } from "./progress";
 import { fits, update } from "./review.mjs";
 import { assignment } from "./schedule";
@@ -111,7 +112,7 @@ export default function Home() {
 
   const [topic, setTopic] = useState(0),
     [step, setStep] = useState(0);
-  const [tab, changeTab] = useState(0),
+  const [tab, changeTab] = useState(homeTab),
     [mode, setMode] = useState(-1),
     [lesson, setLesson] = useState(0);
   const [grades, save] = useState<Grades>({}),
@@ -284,7 +285,7 @@ export default function Home() {
     <MotionConfig reducedMotion="user">
       <header>
         <div className="wrap bar">
-          <button className="brand" onClick={() => start(-1)}>
+          <button className="brand" aria-label={ui.home.brand} onClick={() => setTab(homeTab)}>
             <Mark />
             {ui.brand.name}
           </button>
@@ -320,6 +321,17 @@ export default function Home() {
       </header>
       <motion.main key={tab} {...(ready ? rise : {})} className="wrap">
         {notice && <output className="notice block">{notice}</output>}
+        {tab === homeTab && (
+          <Landing
+            started={deck.some((item) => grades[item.id])}
+            seen={summary.seen}
+            total={deck.length}
+            due={summary.due}
+            exam={attempt ? (attempt.done ? "results" : "resume") : "start"}
+            open={setTab}
+            practice={start}
+          />
+        )}
         {tab === 0 && activeQuestion && (
           <>
             <h1 className="sr-only">{ui.training.title}</h1>

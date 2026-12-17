@@ -140,6 +140,21 @@ export const cs = {
     next: "Další úloha",
     review: "Další opakování",
   },
+  home: {
+    brand: "Horizon Academy · Domů",
+    intro:
+      "Připrav se na zkoušku z astronomie. Poznej souhvězdí, procvič si výpočty a ověř si znalosti nanečisto.",
+    begin: "Začít se učit",
+    continue: "Pokračovat v učení",
+    maps: "Najdi souhvězdí mezi hvězdami bez spojnic.",
+    numbers: "Vyzkoušej si stejný postup s různými hodnotami.",
+    exam: "Tři okruhy, dvanáct úloh a žádná nápověda.",
+    resume: "Dokonči rozpracovaný test v této kartě.",
+    results: "Výsledky zkoušky",
+    review: "Projdi si odpovědi a vrať se k úlohám, které ti dělaly potíže.",
+    progress: "Tvůj pokrok",
+    local: "Pokrok se ukládá v tomto prohlížeči.",
+  },
   nav: {
     training: "Trénink",
     lessons: "Lekce",

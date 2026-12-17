@@ -1,10 +1,19 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { questionCode, readView, viewUrl } from "../app/navigation.ts";
+import { homeTab, questionCode, readView, viewUrl } from "../app/navigation.ts";
 import { deck } from "../content/deck.ts";
 import topics from "../content/learn.json" with { type: "json" };
 const base = new URL("https://example.org/?ref=ak1#top");
+test("Domovská stránka nevybírá úlohu a logo vede zpět na kořen", () => {
+  const home = { tab: homeTab };
+  assert.deepEqual(readView(base), home);
+  const practice = new URL("/practice/mixed/77", base);
+  assert.equal(readView(practice).question.number, 77);
+  assert.equal(viewUrl(practice, home).pathname, "/");
+  assert.equal(readView(new URL("/practice", base)).tab, 0);
+  assert.equal(readView(new URL("/?tab=trenink", base)).tab, 0);
+});
 test("Odkazy na úlohy jsou jednoznačné i v režimech a lekcích", () => {
   assert.equal(new Set(deck.map((q) => questionCode(q.id))).size, deck.length);
   for (const question of deck) {

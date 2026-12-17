@@ -1008,9 +1008,6 @@ main > p {
   }
 }
 
-.mode-short {
-  display: none;
-}
 .learn {
   display: grid;
   grid-template-columns: minmax(245px, 27%) minmax(0, 1fr);
@@ -1313,55 +1310,7 @@ main > p {
     font-size: 13px;
   }
 }
-@media (max-width: 790px) {
-  .modes {
-    gap: 2px;
-  }
-  .modes button {
-    flex-direction: column;
-    min-height: 56px;
-    padding-bottom: 8px;
-    gap: 4px;
-    font-size: 12px;
-  }
-  .mode-short {
-    display: inline;
-  }
-  .mode-full {
-    display: none;
-  }
-}
-@media (max-width: 625px) {
-  .modes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    padding: 0;
-  }
-  .modes button {
-    flex-direction: row;
-    min-height: 44px;
-    gap: 6px;
-    padding: 0 0 4px;
-  }
 
-  .modes button svg {
-    width: 16px;
-  }
-}
-@media (max-width: 380px) {
-  .modes button {
-    flex-direction: column;
-    min-height: 56px;
-    gap: 3px;
-  }
-  .practice-links,
-  .practice-links .counter {
-    font-size: 12px;
-  }
-  .practice-links button:last-child svg {
-    display: none;
-  }
-}
 .lessons-title {
   font-size: clamp(38px, 4vw, 52px);
   margin-bottom: 10px;
@@ -2370,9 +2319,6 @@ html:has(.cinema[open]) {
   .map-work .feedback {
     min-height: calc(10px * 1.4 + 16px * 1.55 + 17px);
   }
-  .map-work .task > :last-child {
-    min-height: 200px;
-  }
 }
 
 @media (min-width: 761px) and (max-height: 880px) {
@@ -2497,8 +2443,8 @@ html:has(.cinema[open]) {
   .skill-field.field-viewport .cinema-open {
     top: 3px;
     right: 3px;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
   }
 }
 
@@ -2678,5 +2624,362 @@ html:has(.cinema[open]) {
   }
   .welcome-progress {
     font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plate-disk {
+    transform-origin: 250px 195px;
+    animation: plate-rise 0.65s ease-out;
+  }
+  @keyframes plate-rise {
+    from {
+      transform: rotate(-20deg);
+      opacity: 0;
+    }
+  }
+}
+.mobile-mode {
+  display: none;
+}
+@media (max-width: 850px), (pointer: coarse) {
+  .sky-skills button,
+  .learn summary,
+  .switches button,
+  .actions button,
+  .foot button,
+  .welcome-links button,
+  .welcome-progress button,
+  .selected,
+  .task button:not(.primary),
+  .learn input[type="range"],
+  .report button {
+    min-height: 44px;
+  }
+  .field input,
+  .learn select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  .field input {
+    scroll-margin-block: 86px;
+  }
+  .learn select {
+    text-overflow: ellipsis;
+  }
+  .experiment b {
+    font-size: clamp(23px, 6.6vw, 32px);
+    overflow-wrap: anywhere;
+  }
+  .sky-lab .sky-skills {
+    column-gap: 14px;
+  }
+  main.wrap {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 850px), (max-width: 1024px) and (max-height: 540px) {
+  main.wrap:has(.modebar),
+  main.wrap:has(.learn),
+  main.wrap:has(.exam-task) {
+    padding-top: 12px;
+  }
+  .modebar {
+    margin: 0 0 16px;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+  }
+  .modebar .modes,
+  .modebar + .sky-skills,
+  .practice-links > button:last-child {
+    display: none;
+  }
+  .mobile-mode {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--action);
+    font-size: 15px;
+    font-weight: 550;
+    min-height: 44px;
+    min-width: 0;
+  }
+  .mobile-mode svg {
+    flex-shrink: 0;
+  }
+  .mobile-mode span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-mode select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .mobile-mode:focus-within {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .practice-links {
+    width: auto;
+    flex-shrink: 0;
+  }
+  .practice-links .counter {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .selected {
+    margin: -12px 0 8px;
+    text-align: left;
+  }
+  .study-steps {
+    margin-bottom: 14px;
+  }
+  .learn .chapters {
+    margin-bottom: 4px;
+    padding-block: 7px;
+  }
+  .learn .topic-panel {
+    margin-bottom: 10px;
+  }
+  .study-intro {
+    min-height: 128px;
+    margin-bottom: 18px;
+  }
+  .study-intro .engraving {
+    height: 128px;
+  }
+  .choices button {
+    padding: 11px 15px;
+    gap: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .bar {
+    padding-top: 2px;
+  }
+  .bar nav {
+    height: 52px;
+  }
+  .work .concept {
+    height: clamp(88px, 14svh, 130px);
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 5% 1%;
+    border-radius: 14px;
+  }
+  .work .concept .plate {
+    order: 1;
+    width: 36%;
+    max-height: 100%;
+  }
+  .work .concept .maplabel {
+    display: none;
+  }
+  .work .concept .caption {
+    position: static;
+    font-size: clamp(16px, 4.4vw, 21px);
+    text-align: left;
+    max-width: 62%;
+  }
+  .work .task {
+    padding-top: 18px;
+  }
+  .task h2,
+  .task h2.long {
+    font-size: clamp(22px, 6vw, 29px);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+  .work.map-work {
+    align-items: stretch;
+  }
+  .work.map-work .task {
+    display: contents;
+  }
+  .work.map-work .question-label {
+    order: -2;
+  }
+  .work.map-work h2 {
+    order: -1;
+    margin: 7px 0 14px;
+  }
+  .work.map-work .task > :last-child {
+    margin-top: 14px;
+    min-height: 0;
+  }
+  .work.map-work .sky {
+    height: clamp(270px, 40svh, 410px);
+  }
+  .map-work .field-viewport {
+    width: min(100%, max(300px, 49svh));
+  }
+  .map-work .answerlabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .map-work .feedback {
+    min-height: 44px;
+  }
+  .map-work .primary {
+    margin-top: 12px;
+  }
+  .work .actions {
+    margin-top: 4px;
+  }
+  .exam-steps {
+    margin-bottom: 16px;
+  }
+  .exam-steps .exam-ticks {
+    margin-top: 7px;
+  }
+  .exam-paper .task {
+    padding: 20px 16px;
+  }
+  .exam-task .exam-skip {
+    margin-top: 4px;
+  }
+  .study-intro h1 {
+    overflow-wrap: anywhere;
+  }
+  .tools button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .tools {
+    bottom: 10px;
+    right: 10px;
+  }
+  .welcome-copy {
+    padding-bottom: 130px;
+  }
+  .welcome-links {
+    gap: 4px;
+  }
+  .welcome-sky .plate {
+    bottom: 18px;
+  }
+  .welcome-progress {
+    gap: 4px 12px;
+  }
+  .welcome-progress button + span + button {
+    margin-left: 0;
+  }
+  .study-links button {
+    gap: 5px 12px;
+  }
+}
+@media (max-width: 380px) {
+  .mobile-mode {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .practice-links .counter span {
+    font-size: 0;
+  }
+  .practice-links .counter b {
+    font-size: 12px;
+  }
+  .bar .brand {
+    font-size: 15px;
+  }
+  .bar .utilities {
+    gap: 0;
+  }
+  .bar .account {
+    padding-inline: 9px;
+  }
+  .learn .study-steps {
+    font-size: 10px;
+  }
+}
+@media (min-width: 600px) and (max-width: 760px) and (max-height: 540px) {
+  .work.map-work {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .work.map-work .task {
+    display: block;
+    padding: 0;
+    overflow-y: auto;
+    max-height: 100%;
+  }
+  .work.map-work .sky,
+  .work.map-work .field-viewport {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  .bar {
+    flex-wrap: nowrap;
+    gap: 12px;
+  }
+  .bar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .bar nav {
+    order: 0;
+    height: 48px;
+  }
+  .bar .utilities {
+    gap: 4px;
+  }
+  .bar .account {
+    font-size: 0;
+    gap: 0;
+  }
+  .exam-steps > div > div {
+    flex-direction: row;
+  }
+}
+@media (min-width: 600px) and (max-height: 540px) {
+  main.wrap:has(.work) {
+    padding-block: 8px;
+  }
+  .modebar {
+    margin: 0 0 6px;
+  }
+  .work.map-work {
+    --panel-gap: 10px;
+    grid-template-rows: clamp(265px, calc(100svh - 110px), 420px);
+  }
+  .work.map-work .task {
+    padding: 10px;
+    margin-block: 0;
+  }
+  .work.map-work .answerlabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .work.map-work .task h2 {
+    font-size: 20px;
+    margin: 9px 0 12px;
+  }
+  .work .concept {
+    min-height: 280px;
+  }
+  .work:not(.map-work) .task {
+    margin-block: 10px;
+  }
+  .exam-steps {
+    margin-bottom: 10px;
   }
 }

@@ -272,7 +272,8 @@ export function Exam({
                           : ui.answer.placeholder
                 }
                 autoComplete="off"
-                inputMode={q.unit || q.region ? "decimal" : "text"}
+                inputMode={q.region ? "numeric" : q.unit ? "decimal" : "text"}
+                enterKeyHint={index === items.length - 1 ? "done" : "next"}
                 value={value}
                 onChange={(event) => type(event.target.value)}
               />

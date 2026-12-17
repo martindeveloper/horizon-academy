@@ -14,6 +14,7 @@ import {
   Lightbulb,
   HardDrive,
   ChevronRight,
+  ChevronDown,
   RotateCcw,
 } from "lucide-react";
 import { motion, useReducedMotion, MotionConfig } from "motion/react";
@@ -336,6 +337,34 @@ export default function Home() {
           <>
             <h1 className="sr-only">{ui.training.title}</h1>
             <div className="modebar">
+              <label className="mobile-mode">
+                <ModeGlyph index={lesson ? 0 : mode >= 5 ? 1 : mode + 1} />
+                <span>{lesson ? ui.nav.lessons : active}</span>
+                <ChevronDown size={16} />
+                <select
+                  aria-label={ui.training.mode}
+                  value={lesson ? "lesson" : mode}
+                  onChange={(event) => start(Number(event.target.value))}
+                >
+                  {lesson > 0 && (
+                    <option disabled value="lesson">
+                      {active}
+                    </option>
+                  )}
+                  {[ui.training.mixed, ...filters].map((name, i) => (
+                    <option key={name} value={i - 1}>
+                      {name}
+                    </option>
+                  ))}
+                  <optgroup label={ui.sky.study}>
+                    {skills.map((key, i) => (
+                      <option key={key} value={i + 5}>
+                        {ui.sky.skills[key]}
+                      </option>
+                    ))}
+                  </optgroup>
+                </select>
+              </label>
               <fieldset className="modes" aria-label={ui.training.mode}>
                 {[ui.training.mixed, ...filters].map((t, i) => (
                   <button
@@ -357,16 +386,7 @@ export default function Home() {
                       />
                     )}
                     <ModeGlyph index={i} />
-                    <span>
-                      {i === 0 ? (
-                        <>
-                          <span className="mode-short">{ui.training.shortMixed}</span>
-                          <span className="mode-full">{ui.training.mixed}</span>
-                        </>
-                      ) : (
-                        t
-                      )}
-                    </span>
+                    <span>{t}</span>
                   </button>
                 ))}
               </fieldset>
@@ -461,7 +481,8 @@ export default function Home() {
                         id="response"
                         aria-label={ui.answer.label}
                         autoComplete="off"
-                        inputMode={q.unit ? "decimal" : "text"}
+                        inputMode={q.region ? "numeric" : q.unit ? "decimal" : "text"}
+                        enterKeyHint="done"
                         placeholder={
                           q.sky?.kind === "locate"
                             ? ui.sky.letter

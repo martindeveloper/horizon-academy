@@ -1,4 +1,3 @@
-import { motion, useReducedMotion } from "motion/react";
 export function Mark() {
   return (
     <svg viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true">
@@ -51,7 +50,6 @@ export function Horizon() {
   );
 }
 export function Plate({ lesson }: { lesson: number }) {
-  const quiet = useReducedMotion();
   const sun = lesson === 3,
     moon = lesson === 7,
     giant = lesson === 9,
@@ -93,12 +91,7 @@ export function Plate({ lesson }: { lesson: number }) {
         <path d="M10 195H490M250 6V384" strokeDasharray="4 5" />
         <ellipse cx="250" cy="195" rx="236" ry="56" transform="rotate(-23 250 195)" />
       </g>
-      <motion.g
-        initial={quiet ? false : { rotate: -20, opacity: 0 }}
-        animate={{ rotate: 0, opacity: 1 }}
-        transition={{ duration: 0.65, ease: "easeOut" }}
-        style={{ transformOrigin: "250px 195px" }}
-      >
+      <g className="plate-disk">
         <circle cx="250" cy="195" r="119" fill={hue} />
         <g clipPath="url(#disk)">
           {disk
@@ -138,7 +131,7 @@ export function Plate({ lesson }: { lesson: number }) {
           <circle cx="250" cy="195" r="119" fill="url(#ink)" />
           <circle cx="250" cy="195" r="119" fill="url(#shade)" />
         </g>
-      </motion.g>
+      </g>
       <circle cx="391" cy="90" r="7" fill="#efb87a" />
     </svg>
   );

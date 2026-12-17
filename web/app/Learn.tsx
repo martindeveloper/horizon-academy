@@ -284,6 +284,7 @@ function Lesson({
                     placeholder={ui.answer.placeholder}
                     autoComplete="off"
                     inputMode={q.unit ? "decimal" : "text"}
+                    enterKeyHint="done"
                     value={answer}
                     onChange={(e) => type(e.target.value)}
                   />

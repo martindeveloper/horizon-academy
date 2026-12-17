@@ -125,7 +125,6 @@ export const cs = {
   training: {
     modes: ["Poznávání oblohy", "Výpočty", "Obecné znalosti"],
     filters: ["Obloha", "Výpočty", "Znalosti"],
-    shortMixed: "Smíšený",
     plate: (number: number) => `Tab. ${String(number).padStart(2, "0")} · Ilustrace`,
     progress: "Pokrok",
     mixed: "Smíšený trénink",

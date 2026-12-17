@@ -155,8 +155,13 @@ export default function Field({
           </svg>
         </>
       )}
-      {!markersHidden &&
-        markers.map(([x, y], i) => {
+      <motion.div
+        inert={markersHidden}
+        initial={false}
+        animate={{ opacity: markersHidden ? 0 : 1 }}
+        transition={{ duration: quiet ? 0 : 0.22, ease: "easeInOut" }}
+      >
+        {markers.map(([x, y], i) => {
           const value = locate ? "ABCD"[i] : String(i + 1);
           return (
             <Marker
@@ -176,6 +181,7 @@ export default function Field({
             </Marker>
           );
         })}
+      </motion.div>
     </>
   );
   return (

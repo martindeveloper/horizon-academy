@@ -1,0 +1,724 @@
+"use client";
+import {
+  ArrowRight,
+  Shuffle,
+  Map as MapIcon,
+  Dices,
+  Target,
+  Layers,
+  ClipboardCheck,
+  ChartNoAxesColumn,
+  DraftingCompass,
+  BookOpen,
+  Lightbulb,
+  HardDrive,
+  ChevronRight,
+  RotateCcw,
+} from "lucide-react";
+import { motion, useReducedMotion, MotionConfig } from "motion/react";
+import { useCallback, useEffect, useState } from "react";
+
+import { atlas, deck, type Q } from "../content/deck";
+import topics from "../content/learn.json";
+import lessons from "../content/lessons.json";
+import { ui } from "../i18n/index.ts";
+import { Mark, Plate, Horizon } from "./Atlas";
+import Backup from "./Backup";
+import { units, draw, status, topicIndex } from "./course";
+import { Exam, type Mark as GradeMark } from "./Exam";
+import Field from "./Field";
+import Learn from "./Learn";
+import { navigate, readView } from "./navigation";
+import { storageKey, readProgress, type Grades } from "./progress";
+import { fits, update } from "./review.mjs";
+import { remember, recover, type Attempt } from "./session";
+import Sky from "./Sky";
+import ThemeSwitch from "./ThemeSwitch";
+
+const modes = ui.training.modes;
+
+const tabs = [
+  { id: 4, label: ui.nav.learn, Icon: BookOpen },
+  { id: 0, label: ui.nav.training, Icon: Target },
+  { id: 1, label: ui.nav.lessons, Icon: Layers },
+  { id: 5, label: ui.exam.tab, Icon: ClipboardCheck },
+  { id: 2, label: ui.nav.results, Icon: ChartNoAxesColumn },
+];
+const filters = [...ui.training.filters, ui.exam.maps, ui.exam.random];
+
+function ModeGlyph({ index }: { index: number }) {
+  if (index === 1)
+    return (
+      <svg
+        width="19"
+        height="19"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path d="M3 9 8 18 14 5 21 12" strokeWidth="1.5" strokeLinejoin="round" />
+        {[
+          [3, 9],
+          [8, 18],
+          [14, 5],
+          [21, 12],
+        ].map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r={1.6} fill="currentColor" />
+        ))}
+      </svg>
+    );
+  const Glyph = [Shuffle, Shuffle, DraftingCompass, BookOpen, MapIcon, Dices][index];
+  return <Glyph size={18} strokeWidth={1.75} aria-hidden="true" />;
+}
+function subset(m: number, l: number) {
+  if (m === 3) return deck.filter((x) => x.region);
+  if (m === 4) return deck.filter((x) => x.variant);
+  return deck.filter((x) => (m < 0 || m === x.mode) && (!l || l === x.lesson));
+}
+
+function assignment(pool: Q[], grades: Grades, now: number, skip: string, round: number) {
+  const rank = (q: Q) => {
+    const g = grades[q.id];
+    if (!g) return 0;
+    if (g.due <= now) return g.due - now - 1;
+    return g.due - now;
+  };
+  const available = pool.filter((x) => x.id !== skip || pool.length === 1);
+  const pick = (ls: Q[]) => ls.toSorted((a, b) => rank(a) - rank(b))[0];
+  if (!available.length) return undefined;
+  const mixed = new Set(pool.map((q) => q.mode)).size === 3;
+  if (mixed) {
+    const next = pick(available.filter((q) => q.mode === round % 3));
+    if (next && rank(next) <= 0) return next;
+  }
+  return pick(available);
+}
+function Bar({ value, max }: { value: number; max: number }) {
+  const quiet = useReducedMotion();
+  return (
+    <div className="track">
+      <progress className="sr-only" aria-label={ui.training.progress} max={max} value={value} />
+      <motion.div
+        initial={false}
+        animate={{ scaleX: value / max }}
+        transition={{ duration: quiet ? 0 : 0.45, ease: "easeOut" }}
+      />
+    </div>
+  );
+}
+function suggestedTopic(g: Grades) {
+  return Math.max(
+    0,
+    topics.findIndex((t) => g[t.question]?.grade !== "ok"),
+  );
+}
+export default function Home() {
+  const quiet = useReducedMotion();
+  const rise = quiet
+    ? {}
+    : {
+        initial: { opacity: 0, y: 9 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.23, ease: "easeOut" as const },
+      };
+
+  const [topic, setTopic] = useState(0),
+    [step, setStep] = useState(0);
+  const [tab, changeTab] = useState(0),
+    [mode, setMode] = useState(-1),
+    [lesson, setLesson] = useState(0);
+  const [grades, save] = useState<Grades>({}),
+    [q, setQ] = useState<Q>(deck[0]);
+  const [answer, type] = useState(""),
+    [hint, show] = useState(false),
+    [result, setResult] = useState(""),
+    [round, count] = useState(0);
+  const [notice, tell] = useState(""),
+    [ready, enable] = useState(false);
+  const [attempt, setAttempt] = useState<Attempt | null>(null);
+  function changeAttempt(next: Attempt | null) {
+    remember(next);
+    setAttempt(next);
+  }
+  const [now, tick] = useState(0);
+  const restore = useCallback((g: Grades, available = true) => {
+    const view = readView(new URL(window.location.href));
+    save(g);
+    enable(available);
+    tell(available ? "" : ui.errors.load);
+    changeTab(view.tab);
+    tick(Date.now());
+    if (view.tab === 4) {
+      const selected = view.topic ?? suggestedTopic(g);
+      setTopic(selected);
+      setStep(view.step ?? 0);
+      navigate({ ...view, topic: selected }, true);
+    } else if (view.tab === 0) {
+      const selectedMode = view.mode ?? -1,
+        selectedLesson = view.lesson ?? 0;
+      const question =
+        view.question ??
+        assignment(subset(selectedMode, selectedLesson), g, Date.now(), "", 0) ??
+        deck[0];
+      setMode(selectedMode);
+      setLesson(selectedLesson);
+      const currentTask = draw(question);
+      setQ(currentTask);
+      setResult("");
+      show(false);
+      type("");
+      count(0);
+      navigate({ ...view, question: currentTask }, true);
+    } else navigate(view, true);
+  }, []);
+  useEffect(() => {
+    function load() {
+      setAttempt(recover());
+      let g: Grades;
+      try {
+        g = readProgress();
+      } catch {
+        restore({}, false);
+        return;
+      }
+      restore(g);
+    }
+    load();
+    function sync(e: StorageEvent) {
+      if (e.key === storageKey || e.key === null) {
+        if (e.newValue === null || e.newValue === "{}") remember(null);
+        load();
+      }
+    }
+    window.addEventListener("popstate", load);
+    window.addEventListener("storage", sync);
+    const timer = setInterval(() => tick(Date.now()), 30000);
+    return () => {
+      window.removeEventListener("popstate", load);
+      window.removeEventListener("storage", sync);
+      clearInterval(timer);
+    };
+  }, [restore]);
+  function learn(selected: number, phase = 0) {
+    window.scrollTo(0, 0);
+    setTopic(selected);
+    setStep(phase);
+    changeTab(4);
+    navigate({ tab: 4, topic: selected, step: phase });
+  }
+  function setTab(target: number) {
+    if (target === tab) return;
+    window.scrollTo(0, 0);
+    if (target === 4) {
+      learn(suggestedTopic(grades));
+      return;
+    }
+    changeTab(target);
+    navigate({ tab: target, mode, lesson, question: q });
+  }
+  function start(m: number, l = 0, selected?: Q, r = 0, skip = "") {
+    const choice = selected ?? assignment(subset(m, l), grades, Date.now(), skip, r);
+    if (!choice) return;
+    window.scrollTo(0, 0);
+    const next = draw(choice);
+    setQ(next);
+    setMode(m);
+    setLesson(l);
+    changeTab(0);
+    navigate({ tab: 0, mode: m, lesson: l, question: next }, r > 0);
+    type("");
+    show(false);
+    setResult("");
+    count(r);
+    tick(Date.now());
+  }
+  function practice(index: number) {
+    const unit = units[index];
+    const pool = deck.filter((item) => item.topic === unit.question.id);
+    const task =
+      pool.find((item) => (item.variant || item.region) && !grades[item.id]) ??
+      assignment(pool, grades, Date.now(), unit.question.id, 0) ??
+      unit.question;
+    start(-1, task.lesson, task);
+  }
+  function submit(reveal = false) {
+    if (!ready || result || (!answer.trim() && !reveal)) return;
+    const correct = !reveal && fits(answer, q.answers, q.tolerance);
+    const grade = correct ? (hint ? "help" : "ok") : "miss";
+    if (record(q.id, grade)) setResult(grade);
+  }
+  function record(id: string, grade: string) {
+    return commit([{ id, grade }]);
+  }
+  function commit(list: GradeMark[]) {
+    const at = Date.now();
+    tell("");
+    try {
+      const current = readProgress();
+      const next = { ...current };
+      for (const { id, grade } of list) next[id] = update(current[id], grade, at);
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      save(next);
+      tick(at);
+      return true;
+    } catch {
+      tell(ui.errors.save);
+      return false;
+    }
+  }
+  const stats = (pool: Q[]) => {
+    const all = pool.map((x) => grades[x.id]).filter(Boolean);
+    return {
+      seen: all.filter((x) => x.attempts).length,
+      due: all.filter((x) => x.due <= now).length,
+      ok: all.filter((x) => x.grade === "ok").length,
+    };
+  };
+  const summary = stats(deck);
+  const current = lessons.find((l) => l.number === q.lesson);
+
+  const blind = !!q.map && (grades[q.id]?.attempts ?? 0) - (result ? 1 : 0) > 0;
+  const prompt = blind ? (q.blindTitle ?? q.title) : q.title;
+  const highlight = q.emphasis ? prompt.indexOf(q.emphasis) : -1;
+  const active = lesson
+    ? lessons.find((l) => l.number === lesson)?.title
+    : mode < 0
+      ? ui.training.mixed
+      : filters[mode];
+  return (
+    <MotionConfig reducedMotion="user">
+      <header>
+        <div className="wrap bar">
+          <button className="brand" onClick={() => start(-1)}>
+            <Mark />
+            {ui.brand.name} <span>{ui.brand.code}</span>
+          </button>
+          <nav>
+            {tabs.map(({ id: i, label, Icon }) => {
+              return (
+                <button key={i} aria-pressed={tab === i} onClick={() => setTab(i)}>
+                  <Icon aria-hidden="true" size={17} strokeWidth={1.75} />
+                  {label}
+                  {tab === i && (
+                    <motion.span
+                      className="underline-tab"
+                      layoutId={quiet ? undefined : "activeNav"}
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 36,
+                      }}
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </nav>
+          <div className="utilities">
+            <ThemeSwitch />
+            <button className="account" aria-pressed={tab === 3} onClick={() => setTab(3)}>
+              <HardDrive size={17} />
+              {ui.nav.backup}
+            </button>
+          </div>
+        </div>
+      </header>
+      <motion.main key={tab} {...rise} className="wrap">
+        {notice && <output className="notice block">{notice}</output>}
+        {tab === 0 && (
+          <>
+            <h1 className="sr-only">{ui.training.title}</h1>
+            <div className="modebar">
+              <fieldset className="modes" aria-label={ui.training.mode}>
+                {[ui.training.mixed, ...filters].map((t, i) => (
+                  <button
+                    key={t}
+                    aria-label={t}
+                    title={t === ui.exam.random ? ui.exam.randomHelp : undefined}
+                    aria-pressed={!lesson && mode === i - 1}
+                    onClick={() => start(i - 1)}
+                  >
+                    {!lesson && mode === i - 1 && (
+                      <motion.span
+                        className="mode-lens"
+                        layoutId={quiet ? undefined : "mode-selection"}
+                        transition={{
+                          type: "spring",
+                          stiffness: 480,
+                          damping: 36,
+                        }}
+                      />
+                    )}
+                    <ModeGlyph index={i} />
+                    <span>
+                      {i === 0 ? (
+                        <>
+                          <span className="mode-short">{ui.training.shortMixed}</span>
+                          <span className="mode-full">{ui.training.mixed}</span>
+                        </>
+                      ) : (
+                        t
+                      )}
+                    </span>
+                  </button>
+                ))}
+              </fieldset>
+              <div className="practice-links">
+                <button
+                  className="counter"
+                  onClick={() => setTab(2)}
+                  aria-label={ui.training.showResults}
+                >
+                  <span>
+                    {ui.training.seen} <b>{ui.format.count(summary.seen, deck.length)}</b>
+                  </span>
+                  <Bar max={deck.length} value={summary.seen} />
+                </button>
+                <button onClick={() => setTab(5)}>
+                  {attempt ? ui.exam.resume : ui.exam.title}
+                  <ArrowRight size={15} />
+                </button>
+              </div>
+            </div>
+            {lesson > 0 && (
+              <button className="selected" onClick={() => setTab(1)}>
+                {ui.lessons.selected(lesson, active ?? "")}
+              </button>
+            )}
+            <motion.section
+              className={q.map ? "work star-field" : "work"}
+              key={q.id + ":" + round}
+              {...rise}
+            >
+              {q.map && <Horizon />}
+              {q.region ? (
+                <Field q={q} answer={answer} choose={type} reveal={!!result} guide={hint} />
+              ) : q.map ? (
+                <Sky
+                  showLines={!blind || hint || !!result}
+                  key={q.id + ":" + round}
+                  code={q.map}
+                  turn={((grades[q.id]?.attempts ?? 0) - (result ? 1 : 0)) * 0.46}
+                />
+              ) : (
+                <div className={"concept topic" + q.mode}>
+                  <span className="maplabel">{ui.training.plate(q.lesson)}</span>
+                  <Plate lesson={q.lesson} />
+                  <div className="caption">{current?.title}</div>
+                </div>
+              )}
+              <div className="task">
+                <div className="question-label">
+                  <span>{String(round + 1).padStart(2, "0")}</span>
+                  <i />
+                  {modes[q.mode]}
+                </div>
+                <h2 className={prompt.length > 75 ? "long" : ""}>
+                  {q.emphasis && highlight >= 0 ? (
+                    <>
+                      {prompt.slice(0, highlight)}
+                      <em>{q.emphasis}</em>
+                      {prompt.slice(highlight + q.emphasis.length)}
+                    </>
+                  ) : (
+                    prompt
+                  )}
+                </h2>
+                {!result ? (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      submit();
+                    }}
+                  >
+                    <label className="answerlabel" htmlFor="response">
+                      {q.unit ? ui.training.number : ui.answer.label}
+                    </label>
+                    <div className="field">
+                      <input
+                        key={q.id}
+                        id="response"
+                        aria-label={ui.answer.label}
+                        autoComplete="off"
+                        inputMode={q.unit ? "decimal" : "text"}
+                        placeholder={
+                          q.region
+                            ? ui.exam.marker
+                            : q.map
+                              ? ui.training.mapPlaceholder
+                              : q.unit
+                                ? ui.training.numberPlaceholder
+                                : ui.answer.placeholder
+                        }
+                        value={answer}
+                        onChange={(e) => type(e.target.value)}
+                      />
+                      {q.unit && <span>{q.unit}</span>}
+                    </div>
+                    {hint && (
+                      <motion.p
+                        className="tip"
+                        initial={quiet ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        transition={{ duration: 0.2 }}
+                        style={{ overflow: "hidden" }}
+                      >
+                        {q.hint}
+                      </motion.p>
+                    )}
+                    <button className="primary" disabled={!answer.trim() || !ready}>
+                      {ui.answer.check} <ArrowRight size={18} />
+                    </button>
+                    <div className="actions">
+                      <button type="button" disabled={hint} onClick={() => show(true)}>
+                        <Lightbulb size={17} />
+                        {q.unit ? ui.training.example : blind ? ui.sky.show : ui.answer.hint}
+                      </button>
+                      <button type="button" disabled={!ready} onClick={() => submit(true)}>
+                        {ui.answer.unknown}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <motion.div aria-live="polite" {...rise}>
+                    <div className={"feedback " + result}>
+                      <b>
+                        {result !== "miss" && (
+                          <svg
+                            aria-hidden="true"
+                            width="21"
+                            height="21"
+                            viewBox="0 0 24 24"
+                            className="mr-2 inline"
+                          >
+                            <motion.path
+                              d="M4 13 L10 19 L21 5"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="3"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              initial={quiet ? false : { pathLength: 0 }}
+                              animate={{ pathLength: 1 }}
+                              transition={{ duration: 0.35, delay: 0.08 }}
+                            />
+                          </svg>
+                        )}
+                        {ui.answer.feedback(
+                          result === "miss"
+                            ? ui.answer.miss
+                            : result === "help"
+                              ? ui.answer.help
+                              : ui.answer.ok,
+                          q.answers[0],
+                          q.unit,
+                        )}
+                      </b>
+                      <p>{q.explain}</p>
+                      <small>{ui.lessons.source(q.lesson, q.source)}</small>
+                    </div>
+                    <button
+                      className="primary"
+                      onClick={() => start(mode, lesson, undefined, round + 1, q.id)}
+                    >
+                      {ui.training.next} <ArrowRight size={18} />
+                    </button>
+                    <button className="mt-4" onClick={() => learn(topicIndex(q), 1)}>
+                      {ui.exam.explain}
+                      <ChevronRight size={15} />
+                    </button>
+                    {lesson > 0 && topicIndex(q) + 1 < units.length && (
+                      <button className="mt-4 ml-4" onClick={() => learn(topicIndex(q) + 1)}>
+                        {ui.learn.next}
+                        <ChevronRight size={15} />
+                      </button>
+                    )}
+                    <p className="muted mt-3 text-sm">
+                      {ui.training.review} {ui.dates.review(grades[q.id]?.due)}
+                    </p>
+                  </motion.div>
+                )}
+              </div>
+            </motion.section>
+            <div className="foot">
+              <span>
+                {ui.brand.code} <i /> {ui.brand.course}
+              </span>
+              <button onClick={() => setTab(2)}>
+                <RotateCcw size={14} />
+                {ui.results.dueCount(summary.due)}
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </>
+        )}
+        {tab === 5 && (
+          <Exam
+            attempt={attempt}
+            change={changeAttempt}
+            ready={ready}
+            commit={commit}
+            learn={(i) => learn(i, 1)}
+            practice={(item) =>
+              start(
+                -1,
+                item.lesson,
+                deck.find((x) => x.id === item.id),
+              )
+            }
+          />
+        )}
+        {tab === 4 && (
+          <Learn
+            key={units[topic].question.id}
+            index={topic}
+            step={step}
+            select={learn}
+            grades={grades}
+            ready={ready}
+            record={record}
+            practice={practice}
+            exam={() => setTab(5)}
+          />
+        )}
+        {tab === 1 && (
+          <>
+            <h1>{ui.nav.lessons}</h1>
+            <p>{ui.lessons.description}</p>
+            <div className="mt-7 grid gap-3 md:grid-cols-2">
+              {lessons.map((l) => {
+                const pool = subset(-1, l.number);
+                const first = units.findIndex((t) => t.question.lesson === l.number);
+                const next = units.findIndex(
+                  (t) => t.question.lesson === l.number && status(grades, t.question) < 3,
+                );
+                return (
+                  <div className="chapter-row" key={l.id}>
+                    <button
+                      className="row"
+                      disabled={!pool.length}
+                      onClick={() =>
+                        first < 0 ? start(-1, l.number) : learn(next < 0 ? first : next)
+                      }
+                    >
+                      <strong>{String(l.number).padStart(2, "0")}</strong>
+                      <span>
+                        {l.title}
+                        <small>
+                          {pool.length
+                            ? ui.lessons.attempted(stats(pool).seen, pool.length)
+                            : ui.lessons.pending}
+                        </small>
+                      </span>
+                      <ChevronRight size={18} />
+                    </button>
+                    {!!pool.length && (
+                      <div className="actions">
+                        <button onClick={() => learn(next < 0 ? first : next)} disabled={first < 0}>
+                          {ui.exam.from}
+                        </button>
+                        <button onClick={() => start(-1, l.number)}>{ui.nav.training}</button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+            <h2 className="mt-10">{ui.lessons.atlas}</h2>
+            <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {atlas.map(({ question, name, latin, stars }) => (
+                <button
+                  key={question.id}
+                  className="row"
+                  onClick={() => {
+                    start(0, 0, question);
+                  }}
+                >
+                  <strong>{question.map}</strong>
+                  <span>
+                    {ui.format.pair(name, latin)}
+                    <small>{stars || ui.lessons.shape}</small>
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
+        {tab === 2 && (
+          <>
+            <h1>{ui.nav.results}</h1>
+            <div className="levels">
+              {ui.exam.levels.map((label, i) => (
+                <button
+                  key={label}
+                  disabled={!units.some((t) => status(grades, t.question) === i)}
+                  onClick={() => learn(units.findIndex((t) => status(grades, t.question) === i))}
+                >
+                  <b>{units.filter((t) => status(grades, t.question) === i).length}</b>
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="mb-4">{ui.exam.description}</p>
+            <p>{ui.results.description}</p>
+            <div className="my-7 grid gap-4 md:grid-cols-3">
+              {modes.map((m, i) => {
+                const pool = subset(i, 0),
+                  s = stats(pool);
+                return (
+                  <motion.div
+                    key={m}
+                    className="panel"
+                    {...rise}
+                    transition={{ duration: 0.24, delay: i * 0.055 }}
+                  >
+                    <strong>{String(i + 1).padStart(2, "0")}</strong>
+                    <h3>{m}</h3>
+                    <h2>{ui.format.count(s.ok, pool.length)}</h2>
+                    <p>{ui.results.independent}</p>
+                    <Bar value={s.ok} max={pool.length} />
+                    <p>{ui.results.stats(s.seen, s.due)}</p>
+                    <button className="primary" onClick={() => start(i)}>
+                      {ui.results.practice} <ArrowRight size={17} />
+                    </button>
+                  </motion.div>
+                );
+              })}
+            </div>
+            <h2>{ui.results.due}</h2>
+            {!summary.due && <p className="mt-3">{ui.results.empty}</p>}
+            {deck
+              .filter((x) => grades[x.id]?.due <= now)
+              .map((x) => (
+                <button
+                  key={x.id}
+                  className="row mt-2"
+                  onClick={() => {
+                    start(-1, 0, x);
+                  }}
+                >
+                  {x.variant ? units[topicIndex(x)].title : x.title}
+                  <ChevronRight />
+                </button>
+              ))}
+          </>
+        )}
+        {tab === 3 && (
+          <Backup
+            grades={grades}
+            ready={ready}
+            onChange={(g) => {
+              changeAttempt(null);
+              restore(g);
+              setResult("");
+              type("");
+              show(false);
+              setQ(draw(assignment(subset(mode, lesson), g, Date.now(), "", 0) ?? deck[0]));
+            }}
+          />
+        )}
+      </motion.main>
+    </MotionConfig>
+  );
+}

@@ -1,0 +1,45 @@
+{
+  "name": "astro-ak1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "check": "next typegen && tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "sync": "node scripts/sync.mjs",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "verify": "npm run format:check && npm run lint && npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^5.3.1",
+    "@fontsource-variable/ibm-plex-sans": "^5.3.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide-react": "^1.94.0",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  }
+}

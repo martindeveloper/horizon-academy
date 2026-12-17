@@ -1,0 +1,54 @@
+# Astro AK1
+
+Český trenažér pro studenty prvního ročníku. Veškerý obsah v adresáři web je určen pro klienta. Nahrávky, privátní odkazy a přepisy zůstávají mimo něj. Výsledky jsou určeny k samostudiu. Klient zná odpovědi a zadává si hodnocení, proto výsledky nepoužívejte k oficiální klasifikaci.
+
+## Místní vývoj
+
+Použijte Node.js 24 nebo novější a npm. V adresáři web spusťte `npm ci`, poté `npm run dev`. Před vydáním spusťte `npm run verify`. Tento příkaz postupně zkontroluje formátování, pravidla Oxlint včetně typů, TypeScript, testy a produkční sestavení.
+
+- `npm run lint` zkontroluje kód, `npm run lint:fix` opraví automaticky řešitelné problémy.
+- `npm run format` naformátuje soubory pomocí Oxfmt, `npm run format:check` jen zkontroluje jejich formát.
+
+## Místní ukládání a přenos
+
+Každá odpověď se automaticky ukládá do localStorage pod původním klíčem `ak1-demo-v1`. Jeden profil prohlížeče na stejné adrese sdílí jeden pokrok. Na sdíleném zařízení používejte různé profily prohlížeče. Anonymní okna mohou výsledky po zavření smazat.
+
+V části Záloha vyberte Exportovat JSON. Na cílovém zařízení otevřete Zálohu, zvolte Importovat JSON, zkontrolujte počty úloh a pokusů a potvrďte nahrazení. Import obnoví poslední hodnocení, počty pokusů a správných odpovědí, sérii úspěchů i příští termín opakování. Přenos nevyžaduje server. Před přechodem na jinou adresu webu včetně nasazení na Vercel exportujte data ze staré adresy.
+
+Na Vercelu použijte web/ jako kořen projektu Next.js s package-lock.json. Pro ukládání nejsou nutné proměnné prostředí ani databáze.
+
+## Přidání lekce
+
+1. Doplňte zdrojový katalog podle ../tooling/README.md. Po aktualizaci ../resources/index.json spusťte ve web/ příkaz `npm run sync`. Do content/lessons.json se exportují jen čísla, identifikátory, data a názvy hlavních lekcí.
+2. Do `content/questions.json` přidejte další objekt. Pořadí v poli určuje výchozí pořadí nových otázek. Identifikátor `id` je trvalý klíč v localStorage i zálohách. Při úpravě textu, odpovědi nebo přesunu otázky jej neměňte. Jiná dovednost vyžaduje nové ID. ID vyřazených otázek už nepoužívejte. Původní výsledky zůstávají v záloze a při návratu stejného ID se opět zobrazí.
+3. Pole `lesson` je číslo lekce. Režimy `mode` jsou 0 pro oblohu, 1 pro výpočty a 2 pro znalosti. V `answers` je první hodnota vzorová, další jsou uznávané alternativy. Číselné výsledky uvádějte jako řetězec s desetinnou tečkou, s jednotkou `unit` a absolutní odchylkou `tolerance`. U map je `map` kód souhvězdí, `blindTitle` zadání bez spojnic a `atlas` volitelný záznam do přehledu. Volitelné `emphasis` zvýrazní část zadání kurzívou.
+4. Spusťte `npm run format` a `npm run verify`. Kontroluje se mimo jiné jedinečnost ID a odkazy na lekce a souhvězdí. Po změně JSON znovu sestavte nebo nasaďte aplikaci. Otázky jsou veřejné, soukromé odkazy do nich nevkládejte.
+
+## Metodika
+
+Krátké smíšené série střídají rozpoznávání, samostatný výpočet a slovní vybavení. Nejprve odpovězte zpaměti, po chybě přečtěte vysvětlení a později úlohu vyřešte znovu. U map při dalším pokusu mizí spojnice a mění se orientace. Jde o výřezy hvězdného katalogu, nikoli o simulaci místního obzoru. U výpočtů má nápověda jiná čísla než zadání. Úlohy na hmotnost a tíhu slouží jako cvičné příklady.
+
+Výchozí intervaly po samostatném úspěchu jsou 1, 3, 7, 14 a 30 dnů, po nápovědě hodina a po chybě 10 minut. Jde o nastavitelné rozhodnutí návrhu v app/review.mjs, nikoli o vědecky určené optimum. Trénink upřednostňuje splatné položky a pak nové otázky. Při vyčerpání sady lze cvičit i před termínem. Zastoupení úloh neudává váhy u skutečného testu.
+
+- [Ruitenburg a kol. 2026, meta­analýza výuky ve školách](https://link.springer.com/article/10.1007/s10648-026-10225-5)
+- [Murray a kol. 2025, procvičování matematiky](https://www.aidanhorner.org/papers/Murrayetal_EdPsychReview_2025.pdf)
+- [Hvězdy a spojnice D3-Celestial, Olaf Frohn](https://github.com/ofrohn/d3-celestial), licenční text je v public/LICENSE.
+
+## Texty rozhraní
+
+Uživatelské texty včetně hlášek, popisků pro čtečky a formátování hodnot patří do `i18n/cs.ts`. V komponentách používejte `ui` z `i18n/index.ts`. Pro zprávy s proměnnými přidejte do slovníku funkci s typovanými parametry. Další jazyk může implementovat stejný typ `Dictionary`.
+
+Obsah kurzu se upravuje zvlášť v `content/lessons.json`, `content/learn.json` a `content/questions.json`. Identifikátory otázek ani klíče úložiště se nepřekládají.
+
+## Cesta od výkladu ke zkoušce
+
+V Učení si student vybere kapitolu a téma. Odhad otevře výklad a označí nové téma jako rozpracované bez započítání pokusu. Závěrečná otázka se hodnotí stejným způsobem jako v Tréninku. Tlačítko Procvičit téma otevře návaznou úlohu, další úlohy pak pokračují ve stejné kapitole. Výsledky rozlišují výkon v závěrečných otázkách témat a v celé sadě tréninku. Upevnění vyžaduje samostatný úspěch po uplynutí intervalu od předešlého samostatného úspěchu.
+
+Slepé mapy používají místní hvězdný katalog. Podle souboru `content/fields.json` se promítnou sousední souhvězdí. Značka leží u středu hlavního obrazce, nejde o hranici souhvězdí. Jde o výukové výřezy oblohy bez místního horizontu. Vzor zkoušky je cvičný a nemá oficiální bodovou hranici. Vyhodnocení zapíše 12 výsledků jednou při odevzdání. Potvrzené odpovědi aktuální zkoušky se obnovují v rámci záložky přes sessionStorage. Záloha přenáší hodnocení, nikoli rozepsanou zkoušku.
+
+## Nová témata a odkazy
+
+- Do `content/chapters.json` přidejte pro číslo kapitoly krátký anglický název do adresy. V `content/learn.json` má téma v rámci kapitoly jedinečné anglické `id`, cíl `goal`, zdroj `source`, odhad `prompt` s možnostmi `choices` a indexem `correct` od nuly, vysvětlení `why` a úkol `task`. Doplnit lze řešení `solution`, porovnání `frames` nebo interaktivní mapu přes otázku. Časy označují orientační místa v přepisech. Příklady a procvičování mohou téma rozvíjet nad rámec snímku.
+- `question` je trvalé ID závěrečné úlohy. Závěrečná úloha i alespoň jedna návazná otázka v `content/questions.json` na něj odkazují přes `topic`. Každé úloze přidělte nové, nepoužité kladné `number` pro veřejnou adresu. Toto číslo ani ID při přesouvání neměňte.
+- U výpočtů s proměnnými hodnotami určuje `variant.kind` funkci v `app/course.ts`, `values` obsahuje přípustné vstupy. Text zadání a řešení používá značky `{n}` a `{result}`. U map vybírá `region` cílovou zkratku. Správná odpověď se počítá pro konkrétní variantu. Pořadí vstupů a původních výřezů zachovejte kvůli existujícím odkazům.
+- Přímé adresy jako `/learn/moon/phases/explore`, `/practice/maps` a `/exam` fungují díky pravidlům Next.js. Staré odkazy s parametrem tab se při načtení převedou. Před nasazením spusťte `npm run verify`.

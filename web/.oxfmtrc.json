@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "endOfLine": "lf",
+  "sortImports": true,
+  "sortPackageJson": true,
+  "sortTailwindcss": {
+    "stylesheet": "./app/style.css",
+    "functions": ["cn", "clsx", "twMerge"]
+  },
+  "ignorePatterns": [
+    ".next/**",
+    "node_modules/**",
+    ".vercel/**",
+    "next-env.d.ts",
+    "public/**",
+    "package-lock.json",
+    "AGENTS.md"
+  ]
+}

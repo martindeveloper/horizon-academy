@@ -1,0 +1,349 @@
+import { ArrowRight, Check, LockKeyhole } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
+import { useState } from "react";
+
+import lessons from "../content/lessons.json";
+import { ui } from "../i18n/index.ts";
+import { Plate } from "./Atlas";
+import { units as modules, status } from "./course";
+import Models from "./Models";
+import type { Grades } from "./progress";
+import { fits } from "./review.mjs";
+import Sky from "./Sky";
+
+type Props = {
+  index: number;
+  step: number;
+  select: (index: number, step?: number) => void;
+  grades: Grades;
+  ready: boolean;
+  record: (id: string, grade: string) => boolean;
+  practice: (index: number) => void;
+  exam: () => void;
+};
+export default function Learn(props: Props) {
+  const { grades } = props;
+  const [result, finish] = useState("");
+  const concealed = props.step === 2 && !result;
+  const passed = (item: (typeof modules)[number]) => grades[item.question.id]?.grade === "ok";
+  const { index, select } = props;
+  const current = modules[index];
+  const chapters = lessons.filter((l) => modules.some((m) => m.question.lesson === l.number));
+  const chapter = current.question.lesson;
+  const options = modules
+    .map((m, i) => ({ m, i }))
+    .filter(({ m }) => m.question.lesson === chapter);
+  return (
+    <div className="learn">
+      <aside>
+        <div className="study-label">
+          {ui.learn.progress(modules.filter(passed).length, modules.length)}
+        </div>
+        <select
+          className="chapters"
+          aria-label={ui.exam.chapter}
+          value={chapter}
+          onChange={(event) => {
+            const n = Number(event.target.value);
+            const first = modules.findIndex((m) => m.question.lesson === n && !passed(m));
+            select(first < 0 ? modules.findIndex((m) => m.question.lesson === n) : first);
+          }}
+        >
+          {chapters.map((l) => (
+            <option key={l.id} value={l.number}>
+              {ui.format.pair(l.number, l.title)}
+            </option>
+          ))}
+        </select>
+        <div className="topic-panel" data-locked={concealed}>
+          <div className="topic-list" inert={concealed}>
+            <select
+              aria-label={ui.learn.topic}
+              value={index}
+              onChange={(event) => select(Number(event.target.value))}
+            >
+              {options.map(({ m: item, i }) => (
+                <option key={item.question.id} value={i}>
+                  {ui.format.pair(
+                    i + 1,
+                    concealed ? ui.exam.levels[status(grades, item.question)] : item.title,
+                  )}
+                  {passed(item) ? " ✓" : ""}
+                </option>
+              ))}
+            </select>
+            <div className="syllabus">
+              {options.map(({ m: item, i }) => (
+                <button key={item.question.id} aria-pressed={i === index} onClick={() => select(i)}>
+                  <span>{String(i + 1).padStart(2, "0")}</span>
+                  <span className="unit-name">
+                    {item.title}
+                    <small>{ui.exam.levels[status(grades, item.question)]}</small>
+                  </span>
+                  <Check
+                    size={16}
+                    className={passed(item) ? undefined : "invisible"}
+                    aria-hidden={!passed(item)}
+                    aria-label={ui.results.independent}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="topic-glass" aria-hidden={!concealed}>
+            <LockKeyhole size={19} strokeWidth={1.6} aria-hidden="true" />
+            <span>{ui.learn.locked}</span>
+          </div>
+        </div>
+        <button className="chapter-exam" onClick={props.exam}>
+          {ui.exam.title}
+          <ArrowRight size={15} />
+        </button>
+      </aside>
+      <Lesson
+        result={result}
+        finish={finish}
+        {...props}
+        item={current}
+        next={index + 1 < modules.length ? () => select(index + 1) : undefined}
+      />
+    </div>
+  );
+}
+
+function Lesson({
+  result,
+  finish,
+  index,
+  select,
+  step,
+  item,
+  record,
+  ready,
+  practice,
+  next,
+  exam,
+  grades,
+}: Props & {
+  result: string;
+  finish: (grade: string) => void;
+  item: (typeof modules)[number];
+  next?: () => void;
+}) {
+  const { question: q, frames } = item;
+  const [guess, pick] = useState(-1);
+  const [frame, setFrame] = useState(0);
+  const [lines, toggle] = useState(true);
+
+  const [answer, type] = useState("");
+  const [hint, show] = useState(false);
+
+  const quiet = useReducedMotion();
+
+  function submit(reveal = false) {
+    if (!ready || result || (!answer.trim() && !reveal)) return;
+    const correct = !reveal && fits(answer, q.answers, q.tolerance);
+    const grade = correct ? (hint ? "help" : "ok") : "miss";
+    if (record(q.id, grade)) finish(grade);
+  }
+  return (
+    <article>
+      <div className="study-steps">
+        {ui.learn.steps.map((name, i) => (
+          <span key={name} aria-current={i === step ? "step" : undefined}>
+            {ui.format.pair(i + 1, name)}
+          </span>
+        ))}
+      </div>
+      <motion.div
+        key={step}
+        initial={quiet ? false : { opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        aria-live="polite"
+      >
+        {step === 0 && (
+          <>
+            <div className="study-intro">
+              <h1>{item.title}</h1>
+              {q.map ? (
+                <Sky code={q.map} showLines={false} />
+              ) : (
+                <div className="engraving">
+                  <Plate lesson={q.lesson} />
+                </div>
+              )}
+            </div>
+            <h2>{item.prompt}</h2>
+            <div className="choices">
+              {item.choices.map((choice, i) => (
+                <button
+                  key={choice}
+                  onClick={() => {
+                    pick(i);
+                    if (ready && !grades[q.id]) record(q.id, "seen");
+                    select(index, 1);
+                  }}
+                >
+                  <span>{String.fromCharCode(65 + i)}</span>
+                  {choice}
+                </button>
+              ))}
+            </div>
+            <small>{ui.learn.ungraded}</small>
+            <details className="goal">
+              <summary>{ui.exam.goal}</summary>
+              <p>{item.goal}</p>
+            </details>
+          </>
+        )}
+        {step === 1 && (
+          <>
+            <p className="muted">{item.prompt}</p>
+            <h2>
+              {ui.format.pair(
+                guess === item.correct ? ui.learn.right : ui.learn.explain,
+                item.choices[item.correct],
+              )}
+            </h2>
+            {guess >= 0 && guess !== item.correct && (
+              <p className="muted">{ui.learn.guess(item.choices[guess])}</p>
+            )}
+            <p>{item.why}</p>
+            <p>
+              <strong>{item.task}</strong>
+            </p>
+            <Models id={item.model ?? q.id} />
+            {item.solution && (
+              <details className="solution">
+                <summary>{ui.exam.check}</summary>
+                <p>{item.solution}</p>
+              </details>
+            )}
+            {frames && (
+              <div className="experiment">
+                <div className="switches">
+                  {frames.map(([label], i) => (
+                    <button key={label} aria-pressed={i === frame} onClick={() => setFrame(i)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <b>{frames[frame][1]}</b>
+                <div className="gauge">
+                  <motion.div
+                    initial={false}
+                    animate={{ scaleX: Number(frames[frame][2]) / 100 }}
+                    transition={{ duration: quiet ? 0 : 0.35 }}
+                  />
+                </div>
+                <div>{frames[frame][3]}</div>
+              </div>
+            )}
+            {q.map && (
+              <>
+                <Sky code={q.map} showLines={lines} />
+                <button className="mt-3" onClick={() => toggle(!lines)}>
+                  {lines ? ui.sky.hide : ui.sky.show}
+                </button>
+              </>
+            )}
+            <small>{item.source}</small>
+            <small>{ui.exam.source}</small>
+            <button className="primary" onClick={() => select(index, 2)}>
+              {ui.learn.recall} <ArrowRight size={18} />
+            </button>
+          </>
+        )}
+        {step === 2 && (
+          <>
+            <h2>{q.blindTitle ?? q.title}</h2>
+            {q.map && <Sky code={q.map} turn={0.85} showLines={hint || !!result} />}
+            {!result ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  submit();
+                }}
+              >
+                <div className="field">
+                  <input
+                    aria-label={ui.answer.label}
+                    placeholder={ui.answer.placeholder}
+                    autoComplete="off"
+                    inputMode={q.unit ? "decimal" : "text"}
+                    value={answer}
+                    onChange={(e) => type(e.target.value)}
+                  />
+                  {q.unit && <span>{q.unit}</span>}
+                </div>
+                {hint && <p className="tip">{q.hint}</p>}
+                <button className="primary" disabled={!ready || !answer.trim()}>
+                  {ui.answer.check} <ArrowRight size={18} />
+                </button>
+                <div className="actions">
+                  <button type="button" disabled={hint} onClick={() => show(true)}>
+                    {ui.answer.hint}
+                  </button>
+                  <button type="button" disabled={!ready} onClick={() => submit(true)}>
+                    {ui.answer.unknown}
+                  </button>
+                </div>
+                <small>{ui.learn.notice}</small>
+              </form>
+            ) : (
+              <>
+                <div className={"feedback " + result}>
+                  <b>
+                    {ui.answer.feedback(
+                      result === "miss"
+                        ? ui.answer.miss
+                        : result === "help"
+                          ? ui.answer.help
+                          : ui.answer.ok,
+                      q.answers[0],
+                      q.unit,
+                    )}
+                  </b>
+                  <p>{q.explain}</p>
+                </div>
+                {grades[q.id] && (
+                  <small>
+                    {ui.format.pair(ui.learn.review, ui.dates.review(grades[q.id].due))}
+                  </small>
+                )}
+                {!next && (
+                  <button className="primary" onClick={exam}>
+                    {ui.exam.title}
+                    <ArrowRight size={18} />
+                  </button>
+                )}
+                {next && (
+                  <button className="primary" onClick={next}>
+                    {ui.learn.next} <ArrowRight size={18} />
+                  </button>
+                )}
+                <button className="study-practice" onClick={() => practice(index)}>
+                  {ui.exam.focus}
+                  <ArrowRight size={18} />
+                </button>
+                <div className="actions">
+                  <button
+                    onClick={() => {
+                      select(index, 1);
+                      finish("");
+                      type("");
+                      show(false);
+                    }}
+                  >
+                    {ui.learn.back}
+                  </button>
+                  {next && <button onClick={exam}>{ui.exam.title}</button>}
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </motion.div>
+    </article>
+  );
+}

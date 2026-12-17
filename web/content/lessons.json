@@ -1,0 +1,68 @@
+[
+  {
+    "id": "01-uvod",
+    "number": 1,
+    "title": "Úvodní lekce",
+    "date": "2026-10-07"
+  },
+  {
+    "id": "02-vznik-ss",
+    "number": 2,
+    "title": "Vznik Sluneční soustavy",
+    "date": "2026-10-14"
+  },
+  {
+    "id": "03-slunce",
+    "number": 3,
+    "title": "Slunce",
+    "date": "2026-10-21"
+  },
+  {
+    "id": "04-podzim",
+    "number": 4,
+    "title": "Podzimní obloha",
+    "date": "2026-11-04"
+  },
+  {
+    "id": "05-merkur-venuse",
+    "number": 5,
+    "title": "Merkur a Venuše",
+    "date": "2026-11-11"
+  },
+  {
+    "id": "06-zeme",
+    "number": 6,
+    "title": "Země a optické vlastnosti atmosféry",
+    "date": "2026-11-18"
+  },
+  {
+    "id": "07-mesic",
+    "number": 7,
+    "title": "Měsíc",
+    "date": "2026-11-25"
+  },
+  {
+    "id": "08-mars",
+    "number": 8,
+    "title": "Mars",
+    "date": "2026-12-02"
+  },
+  {
+    "id": "09-jupiter",
+    "number": 9,
+    "title": "Jupiter",
+    "date": "2026-12-09"
+  },
+  {
+    "id": "10-zima",
+    "number": 10,
+    "title": "Souhvězdí zimní oblohy a sférická astronomie",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "11-ukazy",
+    "number": 11,
+    "title": "Úkazy roku 2027",
+    "date": "2027-01-06"
+  }
+]

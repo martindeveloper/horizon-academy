@@ -18,6 +18,8 @@ Od prvního odhadu přes práci s hvězdnou mapou až ke zkoušce nanečisto.
 
 Na úvodní stránce vyberte **Astro kurz 1**. Astro kurz 2 je v přípravě. Kurzy mají vlastní adresy a obsah. V části Pokrok najdete jeden místní profil s grafy pro jednotlivé kurzy a možností přenosu dat. [Návod pro přidání kurzu](web/content/courses/README.md) obsahuje i ukázkovou lekci.
 
+[Co podle přednášek umět a kde to procvičit](docs/ak1-pozadavky.md)
+
 ## Jak se učit
 
 <table>
@@ -26,14 +28,14 @@ Na úvodní stránce vyberte **Astro kurz 1**. Astro kurz 2 je v přípravě. Ku
       <img src="docs/images/moon.jpg" alt="Model první čtvrti Měsíce při pohledu od severu" />
       <h3>Učení</h3>
       <p>Kolik z měsíčního disku vidíš osvětleno v první čtvrti? Zkus odpověď odhadnout, posuň Měsíc po dráze a pak si řešení vybav zpaměti.</p>
-      <p>78 témat · interaktivní modely · otázky zpaměti</p>
+      <p>104 témat · interaktivní modely · otázky zpaměti</p>
       <p><a href="web/content/courses/ak1/learn.json">Přehled témat →</a></p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/images/sky.jpg" alt="Orion se zvýrazněnými spojnicemi na zimní obloze" />
       <h3>Poznávání oblohy</h3>
       <p>Najdi Orionův pás a vydej se od něj k Siriu. Až obrazec poznáš se spojnicemi, zkus to znovu na slepé mapě.</p>
-      <p>20 souhvězdí · 5 dovedností · 100 mapových úloh</p>
+      <p>20 souhvězdí · 5 dovedností · 116 mapových úloh</p>
       <p><a href="web/README.md#hvězdné-mapy-a-dovednosti">Mapy a jejich ověření →</a></p>
     </td>
   </tr>

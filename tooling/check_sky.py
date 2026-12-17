@@ -56,6 +56,9 @@ for q in tasks:
     task = q["sky"]
     code, kind, pins = task["code"], task["kind"], task["pins"]
     coords = [points[hip] for hip in pins]
+    if "areas" in task:
+        assert kind == "locate" and not pins and len(task["areas"]) == 4
+        coords = [SkyCoord(*task["areas"][0], unit="deg")]
     if len(sys.argv) > 1:
         for hip, point in zip(pins, coords):
             ref = catalog[hip]

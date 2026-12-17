@@ -5,6 +5,8 @@ export type SkyTask = {
   kind: Skill;
   code: string;
   pins: number[];
+  // Středy čtyř oblastí v ICRS (rektascenze a deklinace ve stupních). První je cíl.
+  areas?: [number, number][];
   ends?: string[];
   bearing?: number;
   highlight?: number[];
@@ -78,7 +80,15 @@ export function createDeck(items: Q[]) {
   for (const q of deck)
     if (
       q.sky &&
-      (!skills.includes(q.sky.kind) || !q.sky.pins.length || q.topic !== "sky-" + q.sky.code)
+      (!skills.includes(q.sky.kind) ||
+        (q.sky.areas
+          ? q.sky.kind !== "locate" ||
+            !q.sky.name ||
+            q.sky.pins.length !== 0 ||
+            q.sky.areas.length !== 4 ||
+            q.sky.areas.some(([ra, dec]) => !(ra >= 0 && ra < 360 && dec >= -90 && dec <= 90))
+          : !q.sky.pins.length) ||
+        q.topic !== "sky-" + q.sky.code)
     )
       throw new Error(ui.errors.data(q.id));
   const atlas = deck.flatMap((question) =>

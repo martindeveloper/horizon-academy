@@ -44,7 +44,9 @@ export function project(
 ): Geometry {
   const r = Math.PI / 180;
   const points = groups.flatMap((g) => g.geometry.coordinates.flat());
-  const pins = (task?.pins ?? []).map((id) => stars.find((s) => s.id === id)!.geometry.coordinates);
+  const pins =
+    task?.areas ??
+    (task?.pins ?? []).map((id) => stars.find((s) => s.id === id)!.geometry.coordinates);
   points.push(...pins);
   const mean = (fn: (p: number[]) => number) =>
     points.reduce((s, p) => s + fn(p), 0) / points.length;
@@ -81,7 +83,8 @@ export function project(
     }))
     .filter((s) => s.point.every((v) => v > -550 && v < 1050));
   const candidates: Point[] = [];
-  if (task?.kind === "locate") {
+  if (task?.areas) candidates.push(...pins.map(xy));
+  else if (task?.kind === "locate") {
     candidates.push(xy(pins[0]));
     for (const { point } of field.toSorted((a, b) => a.mag - b.mag)) {
       const [x, y] = point;

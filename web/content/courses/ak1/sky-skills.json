@@ -2001,5 +2001,341 @@
       "pins": [24436, 23875, 7588],
       "highlight": [1]
     }
+  },
+  {
+    "id": "area-m31",
+    "number": 701,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Kde na mapě najdeš galaxii M31 v Andromedě? Vyber oblast podle okolních hvězd.",
+    "answers": ["B"],
+    "explain": "M31 hledej od Mirachu přes μ Andromedae směrem k ν Andromedae. Za tmavé noci ji můžeš zahlédnout jako mlhavý obláček.",
+    "hint": "Od Mirachu se vydej směrem ke Kasiopeji.",
+    "source": "04 · video 00:39:53 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "And",
+      "pins": [],
+      "areas": [
+        [10.68, 41.27],
+        [24, 32],
+        [30, 46],
+        [356, 28]
+      ],
+      "name": "M31"
+    }
+  },
+  {
+    "id": "area-m42",
+    "number": 702,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Kde na mapě najdeš mlhovinu M42 v Orionu? Vyber oblast podle okolních hvězd.",
+    "answers": ["C"],
+    "explain": "M42 leží uprostřed Orionova meče, jižně od pásu. Právě zde vznikají nové hvězdy.",
+    "hint": "Najdi tři hvězdy Orionova pásu a pod nimi meč.",
+    "source": "10 · video 00:26:10 a 00:42:59 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Ori",
+      "pins": [],
+      "areas": [
+        [83.82, -5.39],
+        [89, 7],
+        [76, 4],
+        [73, -8]
+      ],
+      "name": "M42"
+    }
+  },
+  {
+    "id": "area-m45",
+    "number": 703,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Kde na mapě najdeš Plejády (M45)? Vyber oblast podle okolních hvězd.",
+    "answers": ["D"],
+    "explain": "Plejády vypadají jako maličký vozík. Od rozsáhlejších Hyád je na mapě se severem nahoře najdeš vpravo nahoře.",
+    "hint": "Hledej sevřenou skupinku hvězd severozápadně od Aldebaranu.",
+    "source": "10 · video 00:37:43 a 00:42:59 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Tau",
+      "pins": [],
+      "areas": [
+        [56.75, 24.12],
+        [66.75, 15.87],
+        [79, 28],
+        [78, 13]
+      ],
+      "name": "M45"
+    }
+  },
+  {
+    "id": "area-hyades",
+    "number": 704,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Kde na mapě najdeš Hyády? Vyber oblast podle okolních hvězd.",
+    "answers": ["A"],
+    "explain": "Hyády tvoří rozevřené V. Aldebaran se mezi ně promítá, ale leží blíž než hvězdokupa.",
+    "hint": "Hledej hlavu Býka.",
+    "source": "10 · video 00:37:15 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Tau",
+      "pins": [],
+      "areas": [
+        [66.75, 15.87],
+        [56.75, 24.12],
+        [79, 28],
+        [78, 13]
+      ],
+      "name": "Hyády"
+    }
+  },
+  {
+    "id": "area-m15",
+    "number": 705,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Kde na mapě najdeš kulovou hvězdokupu M15 v Pegasovi? Vyber oblast podle okolních hvězd.",
+    "answers": ["B"],
+    "explain": "M15 leží několik stupňů severozápadně od Enifu. Pegasův čtverec je od ní výrazně dál.",
+    "hint": "Začni u Enifu v hlavě Pegasa.",
+    "source": "04 · podzimní obloha, str. 1 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Peg",
+      "pins": [],
+      "areas": [
+        [322.49, 12.17],
+        [340, 29],
+        [350, 11],
+        [4, 25]
+      ],
+      "name": "M15"
+    }
+  },
+  {
+    "id": "area-m2",
+    "number": 706,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "Kde na mapě najdeš kulovou hvězdokupu M2 ve Vodnáři? Vyber oblast podle okolních hvězd.",
+    "answers": ["C"],
+    "explain": "M2 leží přibližně pět stupňů severně od β Aquarii (Sadalsuud), západně od škopíčku.",
+    "hint": "Od hvězdy Sadalsuud hledej směrem na sever.",
+    "source": "04 · podzimní obloha, str. 1 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Aqr",
+      "pins": [],
+      "areas": [
+        [323.38, -0.82],
+        [340, 0],
+        [347, -18],
+        [330, -14]
+      ],
+      "name": "M2"
+    }
+  },
+  {
+    "id": "area-m33",
+    "number": 707,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "Kde na mapě najdeš galaxii M33 v Trojúhelníku? Vyber oblast podle okolních hvězd.",
+    "answers": ["D"],
+    "explain": "M33 leží na západ od hvězdy α Trianguli. Oproti M31 ji hledej na druhé straně Mirachu.",
+    "hint": "Vyjdi od ostrého vrcholu Trojúhelníku směrem k Andromedě.",
+    "source": "04 · podzimní obloha, str. 1 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Tri",
+      "pins": [],
+      "areas": [
+        [23.48, 30.65],
+        [32, 36],
+        [37, 28],
+        [20, 42]
+      ],
+      "name": "M33"
+    }
+  },
+  {
+    "id": "area-double",
+    "number": 708,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Kde na mapě najdeš dvojitou hvězdokupu v Perseovi? Vyber oblast podle okolních hvězd.",
+    "answers": ["A"],
+    "explain": "Dvojice otevřených hvězdokup leží mezi W Kasiopeji a hlavním řetězcem hvězd Persea.",
+    "hint": "Najdi prostor mezi Kasiopejou a Mirfakem.",
+    "source": "04 · video 00:39:24 · poloha J2000",
+    "sky": {
+      "kind": "locate",
+      "code": "Per",
+      "pins": [],
+      "areas": [
+        [35.4, 57.14],
+        [50, 44],
+        [61, 54],
+        [41, 33]
+      ],
+      "name": "χ a h"
+    }
+  },
+  {
+    "id": "locate-alpheratz",
+    "number": 711,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Najdi na mapě hvězdu Alpheratz. Vyber její značku.",
+    "answers": ["D"],
+    "explain": "Alpheratz neboli Sirrah je severovýchodní roh Pegasova čtverce. Patří do Andromedy.",
+    "hint": "Začni u Pegasova čtverce.",
+    "source": "Podzimní obloha · str. 1 · HIP 677",
+    "sky": {
+      "kind": "locate",
+      "code": "And",
+      "pins": [677],
+      "name": "Alpheratz"
+    }
+  },
+  {
+    "id": "locate-almach",
+    "number": 712,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Najdi na mapě hvězdu Almach. Vyber její značku.",
+    "answers": ["A"],
+    "explain": "Almach neboli Alamak leží na konci hlavního řetězce směrem k Perseovi.",
+    "hint": "Sleduj od Pegasova čtverce řetězec Andromedy přes Mirach.",
+    "source": "Podzimní obloha · str. 1 · HIP 9640",
+    "sky": {
+      "kind": "locate",
+      "code": "And",
+      "pins": [9640],
+      "name": "Almach"
+    }
+  },
+  {
+    "id": "locate-enif",
+    "number": 713,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Najdi na mapě hvězdu Enif. Vyber její značku.",
+    "answers": ["B"],
+    "explain": "Enif označuje nos Pegasa, západně od čtverce. Poblíž leží M15.",
+    "hint": "Hledej hlavu Pegasa mimo velký čtverec.",
+    "source": "Podzimní obloha · str. 1 · HIP 107315",
+    "sky": {
+      "kind": "locate",
+      "code": "Peg",
+      "pins": [107315],
+      "name": "Enif"
+    }
+  },
+  {
+    "id": "locate-mirfak",
+    "number": 714,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Najdi na mapě hvězdu Mirfak. Vyber její značku.",
+    "answers": ["C"],
+    "explain": "Mirfak je nejjasnější hvězdou Persea. Leží severně od Algolu v otevřené hvězdokupě.",
+    "hint": "Najdi nápadnou skupinu hvězd v hlavním oblouku Persea.",
+    "source": "Podzimní obloha · str. 1 · HIP 15863",
+    "sky": {
+      "kind": "locate",
+      "code": "Per",
+      "pins": [15863],
+      "name": "Mirfak"
+    }
+  },
+  {
+    "id": "locate-diphda",
+    "number": 715,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Najdi na mapě hvězdu Diphda. Vyber její značku.",
+    "answers": ["D"],
+    "explain": "Diphda leží na jihozápadě obrazce Velryby, v oblasti ocasu.",
+    "hint": "Hledej opačný konec obrazce, než kde leží Menkar.",
+    "source": "Podzimní obloha · str. 1 · HIP 3419",
+    "sky": {
+      "kind": "locate",
+      "code": "Cet",
+      "pins": [3419],
+      "name": "Diphda"
+    }
+  },
+  {
+    "id": "locate-mira",
+    "number": 716,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Najdi na mapě hvězdu Mira. Vyber její značku.",
+    "answers": ["A"],
+    "explain": "Mira leží mezi oběma konci Velryby. Její jasnost výrazně kolísá, na mapě je zachycená v jedné poloze a s jedinou katalogovou jasností.",
+    "hint": "Sleduj tělo Velryby mezi Menkarem a Diphdou.",
+    "source": "Podzimní obloha · str. 1 · HIP 10826",
+    "sky": {
+      "kind": "locate",
+      "code": "Cet",
+      "pins": [10826],
+      "name": "Mira"
+    }
+  },
+  {
+    "id": "locate-pollux",
+    "number": 717,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "Najdi na mapě hvězdu Pollux. Vyber její značku.",
+    "answers": ["B"],
+    "explain": "Pollux je jižnější a jasnější z dvojice. Castor je severněji, blíž Capelle.",
+    "hint": "Porovnej obě hlavy Blíženců. Hledaná hvězda leží blíž Procyonu.",
+    "source": "Zimní obloha · str. 1 · HIP 37826",
+    "sky": {
+      "kind": "locate",
+      "code": "Gem",
+      "pins": [37826],
+      "name": "Pollux"
+    }
+  },
+  {
+    "id": "locate-rigel",
+    "number": 718,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Najdi na mapě hvězdu Rigel. Vyber její značku.",
+    "answers": ["C"],
+    "explain": "Na mapě se severem nahoře je Rigel vpravo dole od Orionova pásu. Je jedním z vrcholů zimního mnohoúhelníku.",
+    "hint": "Hledej modrobílou hvězdu na opačné straně pásu než Betelgeuse.",
+    "source": "Zimní obloha · str. 1 · HIP 24436",
+    "sky": {
+      "kind": "locate",
+      "code": "Ori",
+      "pins": [24436],
+      "name": "Rigel"
+    }
   }
 ]

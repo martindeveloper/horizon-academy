@@ -99,10 +99,14 @@ Slepé mapy používají místní hvězdný katalog. Podle souboru `content/cour
 
 ### Hvězdné mapy a dovednosti
 
-V části Průzkum má každé souhvězdí pět úloh z `content/courses/ak1/sky-skills.json`. Výklad neznámkuje. Zvolenou úlohu otevře přímo v Tréninku, kde má vlastní trvalé ID a termín opakování. V části Obloha lze vybrat jednu dovednost. Zkouška losuje slepou mapu, dovednost z druhého období, rozpoznání obrazce a další otázku bez opakování tématu.
+V části Průzkum má každé souhvězdí pět základních úloh z `content/courses/ak1/sky-skills.json`. Výklad neznámkuje. Zvolenou úlohu otevře přímo v Tréninku, kde má vlastní trvalé ID a termín opakování. V části Obloha lze vybrat jednu dovednost. Zkouška losuje slepou mapu, dovednost z druhého období, rozpoznání obrazce a další otázku bez opakování tématu.
 
 Pro novou sadu doplňte ke každému `sky.code` všech pět hodnot `kind`. Pole `pins` obsahuje čísla HIP v pořadí kreslení, `highlight` indexy správných hvězd od nuly. Pro `between` určete v `ends` souhvězdí krajních hvězd. U `navigate` se `bearing` počítá od severu přes východ po 45° v bodě A. U `locate` je první bod hledaná hvězda a písmeno se losuje při spuštění.
 
 Jasnosti vycházejí z [HYG 4.1](https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md). Barvy podle B−V a velikosti světelných bodů jsou orientační. Pro kontrolu spusťte z kořene repozitáře `uv run --with astropy python tooling/check_sky.py cesta/hygdata_v41.csv`. Skript vzorkuje kratší oblouk mezi hvězdami podle [hranic IAU v Astropy](https://docs.astropy.org/en/stable/api/astropy.coordinates.get_constellation.html). Spojnice v obrázku jsou pomůcka k poznávání, hranice na nich neleží.
 
 V kroku Odhad se volby při novém pokusu standardně zamíchají. Pro číselné nebo časové řady v `content/courses/ak1/learn.json` nastavte `"choiceOrder": "fixed"`. Volba `"keepLast"` ponechá poslední možnost (například „Obojí“) na konci. Pole `correct` vždy odkazuje na původní index od nuly. Pořadí rozpracovaného odhadu si karta prohlížeče pamatuje do odpovědi.
+
+U úloh typu `locate` lze místo hvězdy zadat čtyři oblasti v poli `sky.areas`. Každá dvojice obsahuje rektascenzi a deklinaci ve stupních (ICRS). První dvojice určuje správnou polohu, ostatní tři slouží jako alternativy. Pole `pins` je v tom případě prázdné, `name` označuje objekt. Značky A–D mění pořadí při losování. Mapa zobrazuje okolní hvězdy, bez fotografií mlhovin a galaxií.
+
+[Požadavky z přednášek AK1 a jejich pokrytí](../docs/ak1-pozadavky.md)

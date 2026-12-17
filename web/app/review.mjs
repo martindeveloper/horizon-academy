@@ -6,10 +6,30 @@ export function normalize(value) {
     .trim()
     .replace(/\s+/g, " ");
 }
+// Vědecký zápis u odpovědí s hmotností v kg. Číselná pole s tolerancí mají vlastní pravidla.
+function mass(value) {
+  const match = normalize(value)
+    .replace(",", ".")
+    .match(
+      /^(\d+(?:\.\d+)?)\s*(?:e\+?|[×x*·]\s*10\s*(?:\^\s*|(?=[⁰¹²³⁴⁵⁶⁷⁸⁹])))([\d⁰¹²³⁴⁵⁶⁷⁸⁹]{1,3})\s*(?:kg)?$/,
+    );
+  if (!match) return NaN;
+  const exponent = match[2].replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) =>
+    String("⁰¹²³⁴⁵⁶⁷⁸⁹".indexOf(digit)),
+  );
+  return Number(match[1] + "e" + exponent);
+}
 export function fits(value, answers, tolerance) {
   if (!value.trim()) return false;
+  if (tolerance === undefined && answers[0]?.includes("× 10") && answers[0].endsWith(" kg")) {
+    const n = mass(value);
+    return Number.isFinite(n) && answers.some((a) => mass(a) === n);
+  }
   if (tolerance === undefined) return answers.some((a) => normalize(a) === normalize(value));
-  const v = value.trim().replace(",", ".");
+  const input = value.trim().replace(",", ".");
+  const v = /^-?\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?:\.\d+)?$/.test(input)
+    ? input.replace(/\s/g, "")
+    : input;
   return /^-?\d+(\.\d+)?$/.test(v) && Math.abs(Number(v) - Number(answers[0])) <= tolerance + 1e-8;
 }
 // Výchozí intervaly pro nácvik. Po nápovědě zopakovat bez pomoci.

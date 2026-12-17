@@ -3,7 +3,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useState, useEffect } from "react";
 
 import type { Unit } from "../content/data";
-import { type Q, type Skill } from "../content/deck";
+import { type Q } from "../content/deck";
 import { ui } from "../i18n/index.ts";
 import { Plate } from "./Atlas";
 import { status } from "./course";
@@ -369,29 +369,30 @@ function Lesson({
 
 function SkyLab({ topic, train }: { topic: string; train: (task: Q) => void }) {
   const { deck, draw } = useCourse();
-  const [kind, pick] = useState<Skill>("bright");
+  const [selected, pick] = useState("");
   const [answer, choose] = useState("");
   const [revealed, reveal] = useState(false);
   const [tasks] = useState(() => deck.filter((q) => q.topic === topic && q.sky).map(draw));
-  const task = tasks.find((q) => q.sky?.kind === kind) ?? tasks[0];
-  const skills = tasks.map((q) => q.sky!.kind);
+  const task = tasks.find((q) => q.id === selected) ?? tasks[0];
   if (!task) return null;
   return (
     <section className="sky-lab">
       <h3>{ui.sky.study}</h3>
       <fieldset className="sky-skills" aria-label={ui.sky.study}>
-        {skills.map((k) => (
+        {tasks.map((option) => (
           <button
             type="button"
-            key={k}
-            aria-pressed={kind === k}
+            key={option.id}
+            aria-pressed={task.id === option.id}
             onClick={() => {
-              pick(k);
+              pick(option.id);
               reveal(false);
               choose("");
             }}
           >
-            {ui.sky.skills[k]}
+            {option.sky!.kind === "locate" && option.sky!.name
+              ? option.sky!.name
+              : ui.sky.skills[option.sky!.kind]}
           </button>
         ))}
       </fieldset>
@@ -402,7 +403,7 @@ function SkyLab({ topic, train }: { topic: string; train: (task: Q) => void }) {
         answer={answer}
         choose={choose}
         reveal={revealed}
-        guide={kind === "bright"}
+        guide={task.sky?.kind === "bright"}
       />
       {revealed ? (
         <div aria-live="polite">

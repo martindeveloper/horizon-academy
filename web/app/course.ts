@@ -1,7 +1,8 @@
-import { deck, type Q } from "../content/deck.ts";
+import { deck, skills, type Q } from "../content/deck.ts";
 import fields from "../content/fields.json" with { type: "json" };
 import topics from "../content/learn.json" with { type: "json" };
 import { ui } from "../i18n/index.ts";
+import { firstShuffle, permutations, shuffled, starOrder } from "./order.ts";
 import type { Grades } from "./progress.ts";
 
 export const units = topics.map((t) => {
@@ -22,6 +23,13 @@ export function status(grades: Grades, q: Q) {
 export function chart(q: Q) {
   const options = fields.filter((f) => f.includes(q.region ?? ""));
   const seed = q.seed ?? 0;
+  if (seed >= firstShuffle) {
+    const variantIndex = Math.floor((seed - firstShuffle) / 5);
+    return shuffled(
+      options[variantIndex % options.length],
+      Math.floor(variantIndex / options.length),
+    );
+  }
   const field = options[seed % options.length];
   return field.map((_, i) => field[(i + seed) % field.length]);
 }
@@ -34,6 +42,8 @@ const operations: Record<string, (x: number) => number> = {
   convert: (x) => x * 150,
 };
 export function variant(q: Q, seed: number): Q {
+  if (q.sky?.kind === "locate")
+    return { ...q, seed, answers: ["ABCD"[starOrder(seed, q.number).indexOf(0)]] };
   if (q.region) {
     const item = { ...q, seed };
     return { ...item, answers: [String(chart(item).indexOf(q.region) + 1)] };
@@ -56,7 +66,16 @@ export function variant(q: Q, seed: number): Q {
 }
 export function draw(q: Q) {
   if (q.seed !== undefined) return q;
-  return variant(q, Math.floor(Math.random() * (q.variant?.values.length ?? 20)));
+  if (q.region) {
+    const options = fields.filter((f) => f.includes(q.region!));
+    const index = Math.floor(Math.random() * options.length);
+    const order = Math.floor(Math.random() * permutations(options[index].length));
+    const angle = Math.floor(Math.random() * 5);
+    return variant(q, firstShuffle + 5 * (order * options.length + index) + angle);
+  }
+  if (q.sky?.kind === "locate")
+    return variant(q, firstShuffle + Math.floor(Math.random() * permutations(4)));
+  return q.variant ? variant(q, Math.floor(Math.random() * q.variant.values.length)) : q;
 }
 export function examSet() {
   const used = new Set<string>();
@@ -67,11 +86,13 @@ export function examSet() {
     return draw(chosen);
   };
   const sky = deck.filter((q) => q.mode === 0);
+  const kind = skills[Math.floor(Math.random() * skills.length)];
+  const season = Math.random() < 0.5 ? 4 : 10;
   const items = [
-    take(sky.filter((q) => q.region && q.lesson === 4)),
-    take(sky.filter((q) => q.region && q.lesson === 10)),
+    take(sky.filter((q) => q.region && q.lesson === season)),
+    take(sky.filter((q) => q.sky?.kind === kind && q.lesson !== season)),
     take(sky.filter((q) => q.map)),
-    take(sky.filter((q) => !q.map && !q.region)),
+    take(sky.filter((q) => !q.map && !q.region && q.sky?.kind !== kind)),
   ];
   const math = deck.filter((q) => q.variant);
   for (let i = 0; i < 4; i++) items.push(take(math));

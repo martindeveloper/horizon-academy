@@ -1,5 +1,5 @@
 import chapterNames from "../content/chapters.json" with { type: "json" };
-import { deck, type Q } from "../content/deck.ts";
+import { deck, skills, type Q } from "../content/deck.ts";
 import topics from "../content/learn.json" with { type: "json" };
 import lessons from "../content/lessons.json" with { type: "json" };
 import { units, variant } from "./course.ts";
@@ -51,7 +51,18 @@ function legacyView(url: URL): View {
 }
 
 const paths = ["practice", "lessons", "results", "backup", "learn", "exam"];
-const filters = ["sky", "calculations", "knowledge", "maps", "numbers"];
+const filters = [
+  "sky",
+  "calculations",
+  "knowledge",
+  "maps",
+  "numbers",
+  "brightest",
+  "neighbors",
+  "directions",
+  "stars",
+  "patterns",
+];
 const phases = ["predict", "explore", "recall"];
 const chapters: Record<string, string> = chapterNames;
 export function chapter(number: number) {
@@ -85,14 +96,23 @@ export function readView(url: URL): View {
     (item) =>
       item.number === number &&
       (!lesson || item.lesson === lesson) &&
-      (mode === 3 ? !!item.region : mode === 4 ? !!item.variant : mode < 0 || item.mode === mode),
+      (mode >= 5
+        ? item.sky?.kind === skills[mode - 5]
+        : mode === 3
+          ? !!item.region
+          : mode === 4
+            ? !!item.variant
+            : mode < 0 || item.mode === mode),
   );
   return {
     tab,
     lesson,
     mode,
     question:
-      q && (q.variant || q.region) && Number.isSafeInteger(seed) && seed > 0
+      q &&
+      (q.variant || q.region || q.sky?.kind === "locate") &&
+      Number.isSafeInteger(seed) &&
+      seed > 0
         ? variant(q, seed - 1)
         : q,
   };

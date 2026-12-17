@@ -1,6 +1,6 @@
-# AK1 · Astronomický kurz
+# Horizon Academy
 
-Česká studijní aplikace pro přípravu na zkoušku. Pokrok zůstává v prohlížeči a lze jej přenést pomocí exportu a importu JSON.
+Česká studijní aplikace pro přípravu na zkoušku z astronomického kurzu AK1. Pokrok zůstává v prohlížeči a lze jej přenést pomocí exportu a importu JSON.
 
 - [web](web/README.md) obsahuje samostatnou aplikaci Next.js, otázky, lekce, hvězdný katalog a testy.
 - [tooling](tooling/README.md) obsahuje volitelné nástroje pro přípravu materiálů na Apple Silicon.

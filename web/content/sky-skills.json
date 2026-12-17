@@ -1,0 +1,2005 @@
+[
+  {
+    "id": "bright-Cep",
+    "number": 258,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cep",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Kefeus?",
+    "answers": [
+      "Alderamin",
+      "α Cephei",
+      "alfa Cephei",
+      "alfa Cep",
+      "alpha Cephei",
+      "alpha Cep",
+      "α Cep"
+    ],
+    "explain": "Alderamin má 2,45 mag, Errai má 3,21 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Cep",
+      "pins": [105199]
+    }
+  },
+  {
+    "id": "between-Cep",
+    "number": 259,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cep",
+    "title": "Kterým souhvězdím projdeš mezi A (Segin, Kasiopeja) a B (Sadr, Labuť) po kratším oblouku?",
+    "answers": ["Kefeus", "Cepheus", "Cefeus", "Cep"],
+    "explain": "Kasiopeja → Kefeus → Labuť. Kratší oblouk mezi hvězdami měří přibližně 51,7°. Jeho střed leží v souhvězdí Kefeus.",
+    "hint": "Pětice hvězd připomíná domeček u Kasiopeji.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Cep",
+      "pins": [8886, 100453],
+      "ends": ["Cas", "Cyg"]
+    }
+  },
+  {
+    "id": "navigate-Cep",
+    "number": 260,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cep",
+    "title": "A (Deneb) → B (Alderamin). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["sever", "S", "na sever", "severně"],
+    "explain": "Deneb → Alderamin je přibližně 18° po obloze. Počáteční poziční úhel je 14° od severu přes východ. Nejblíž je sever (0°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Cep",
+      "pins": [102098, 105199],
+      "bearing": 0
+    }
+  },
+  {
+    "id": "locate-Cep",
+    "number": 261,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cep",
+    "title": "Najdi hvězdu Alderamin v souhvězdí Kefeus. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Alderamin patří do souhvězdí Kefeus. Její katalogová jasnost je 2,45 mag. Pětice hvězd připomíná domeček u Kasiopeji.",
+    "hint": "Pětice hvězd připomíná domeček u Kasiopeji.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Cep",
+      "pins": [105199],
+      "name": "Alderamin"
+    }
+  },
+  {
+    "id": "connect-Cep",
+    "number": 262,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cep",
+    "title": "Která hvězda Kefea je blíž severnímu světovému pólu, Alderamin, nebo Errai?",
+    "answers": [
+      "Errai",
+      "γ Cephei",
+      "gama Cephei",
+      "gama Cep",
+      "gamma Cephei",
+      "gamma Cep",
+      "γ Cep"
+    ],
+    "explain": "Errai má deklinaci přibližně +78°, Alderamin +63°. Errai je tedy k severnímu pólu blíž.",
+    "hint": "Čím vyšší je severní deklinace, tím blíž je hvězda k pólu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Cep",
+      "pins": [105199, 116727],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Cas",
+    "number": 263,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cas",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Kasiopeja?",
+    "answers": [
+      "γ Cassiopeiae",
+      "γ Cas",
+      "gama Cas",
+      "gamma Cas",
+      "gama Cassiopeiae",
+      "gamma Cassiopeiae",
+      "Cih",
+      "Navi",
+      "Tsih"
+    ],
+    "explain": "γ Cassiopeiae má 2,15 mag, Schedar má 2,24 mag. γ Cas je proměnná. V jiném období může vést Schedar.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Cas",
+      "pins": [4427]
+    }
+  },
+  {
+    "id": "between-Cas",
+    "number": 264,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cas",
+    "title": "Kterým souhvězdím projdeš mezi A (Almach, Andromeda) a B (Alderamin, Kefeus) po kratším oblouku?",
+    "answers": ["Kasiopeja", "Cassiopeia", "Kassiopeia", "Kasiopea", "Cas"],
+    "explain": "Andromeda → Kasiopeja → Kefeus. Kratší oblouk mezi hvězdami měří přibližně 45,0°. Jeho střed leží v souhvězdí Kasiopeja.",
+    "hint": "Výrazné W, při otočení připomíná M.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Cas",
+      "pins": [9640, 105199],
+      "ends": ["And", "Cep"]
+    }
+  },
+  {
+    "id": "navigate-Cas",
+    "number": 265,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cas",
+    "title": "A (Mirach) → B (γ Cassiopeiae). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["sever", "S", "na sever", "severně"],
+    "explain": "Mirach → γ Cassiopeiae je přibližně 25° po obloze. Počáteční poziční úhel je 356° od severu přes východ. Nejblíž je sever (0°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Cas",
+      "pins": [5447, 4427],
+      "bearing": 0
+    }
+  },
+  {
+    "id": "locate-Cas",
+    "number": 266,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cas",
+    "title": "Najdi hvězdu Schedar v souhvězdí Kasiopeja. Vyber ji přímo na mapě.",
+    "answers": ["C"],
+    "explain": "Hvězda Schedar patří do souhvězdí Kasiopeja. Její katalogová jasnost je 2,24 mag. Výrazné W, při otočení připomíná M.",
+    "hint": "Výrazné W, při otočení připomíná M.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Cas",
+      "pins": [3179],
+      "name": "Schedar"
+    }
+  },
+  {
+    "id": "connect-Cas",
+    "number": 267,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cas",
+    "title": "Která hvězda leží uprostřed pěti hlavních hvězd W Kasiopeji? Použij řecké písmeno.",
+    "answers": [
+      "γ",
+      "gama",
+      "gamma",
+      "γ Cas",
+      "γ Cassiopeiae",
+      "Cih",
+      "Navi",
+      "gama Cas",
+      "gamma Cas",
+      "gama Cassiopeiae",
+      "gamma Cassiopeiae"
+    ],
+    "explain": "Ve sledu Caph, Schedar, γ Cas, Ruchbah, Segin je třetí γ Cas. Při otočení W na M se pořadí od středu nemění.",
+    "hint": "Počítej vrcholy od jednoho konce W.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Cas",
+      "pins": [746, 3179, 4427, 6686, 8886],
+      "highlight": [2]
+    }
+  },
+  {
+    "id": "bright-Per",
+    "number": 244,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Perseus?",
+    "answers": [
+      "Mirfak",
+      "α Persei",
+      "alfa Persei",
+      "alfa Per",
+      "alpha Persei",
+      "alpha Per",
+      "α Per"
+    ],
+    "explain": "Mirfak má 1,79 mag, Algol má 2,09 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Per",
+      "pins": [15863]
+    }
+  },
+  {
+    "id": "between-Per",
+    "number": 268,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Kterým souhvězdím projdeš mezi A (Almach, Andromeda) a B (Capella, Vozka) po kratším oblouku?",
+    "answers": ["Perseus", "Per"],
+    "explain": "Andromeda → Perseus → Vozka. Kratší oblouk mezi hvězdami měří přibližně 34,2°. Jeho střed leží v souhvězdí Perseus.",
+    "hint": "Hledej mezi Kasiopejou a Vozkou.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Per",
+      "pins": [9640, 24608],
+      "ends": ["And", "Aur"]
+    }
+  },
+  {
+    "id": "navigate-Per",
+    "number": 269,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "A (Almach) → B (Mirfak). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["severovýchod", "SV", "na severovýchod", "severovýchodně"],
+    "explain": "Almach → Mirfak je přibližně 16° po obloze. Počáteční poziční úhel je 55° od severu přes východ. Nejblíž je severovýchod (45°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Per",
+      "pins": [9640, 15863],
+      "bearing": 1
+    }
+  },
+  {
+    "id": "locate-Per",
+    "number": 270,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Najdi hvězdu Algol v souhvězdí Perseus. Vyber ji přímo na mapě.",
+    "answers": ["C"],
+    "explain": "Hvězda Algol patří do souhvězdí Perseus. Její katalogová jasnost je 2,09 mag. Hledej mezi Kasiopejou a Vozkou.",
+    "hint": "Hledej mezi Kasiopejou a Vozkou.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Per",
+      "pins": [14576],
+      "name": "Algol"
+    }
+  },
+  {
+    "id": "connect-Per",
+    "number": 271,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Per",
+    "title": "Která z dvojice Mirfak a Algol leží jižněji?",
+    "answers": ["Algol", "β Persei", "beta Persei", "beta Per", "β Per"],
+    "explain": "Algol má deklinaci asi +41°, Mirfak +50°. Algol proto leží jižněji.",
+    "hint": "Porovnej deklinace obou hvězd.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Per",
+      "pins": [15863, 14576],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-And",
+    "number": 272,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Která hvězda Andromedy patří podle HYG 4.1 k nejjasnějším? Stačí jedna ze dvou.",
+    "answers": [
+      "Alpheratz",
+      "Sirrah",
+      "Alferatz",
+      "Mirach",
+      "Mirrah",
+      "α Andromedae",
+      "β Andromedae",
+      "alfa Andromedae",
+      "alfa And",
+      "alpha Andromedae",
+      "alpha And",
+      "α And",
+      "beta Andromedae",
+      "beta And",
+      "β And"
+    ],
+    "explain": "Alpheratz i Mirach mají v katalogu po zaokrouhlení 2,07 mag. Uznáváme obě jména. Almach má 2,10 mag.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "And",
+      "pins": [677, 5447]
+    }
+  },
+  {
+    "id": "between-And",
+    "number": 273,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Kterým souhvězdím projdeš mezi A (Algol, Perseus) a B (Scheat, Pegas) po kratším oblouku?",
+    "answers": ["Andromeda", "And"],
+    "explain": "Perseus → Andromeda → Pegas. Kratší oblouk mezi hvězdami měří přibližně 50,9°. Jeho střed leží v souhvězdí Andromeda.",
+    "hint": "Řetěz hvězd spojuje okolí Pegasova čtverce s Perseem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "And",
+      "pins": [14576, 113881],
+      "ends": ["Per", "Peg"]
+    }
+  },
+  {
+    "id": "navigate-And",
+    "number": 274,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "A (Algol) → B (Alpheratz). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["západ", "Z", "na západ", "západně"],
+    "explain": "Algol → Alpheratz je přibližně 38° po obloze. Počáteční poziční úhel je 266° od severu přes východ. Nejblíž je západ (270°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "And",
+      "pins": [14576, 677],
+      "bearing": 6
+    }
+  },
+  {
+    "id": "locate-And",
+    "number": 275,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Najdi hvězdu Mirach v souhvězdí Andromeda. Vyber ji přímo na mapě.",
+    "answers": ["D"],
+    "explain": "Hvězda Mirach patří do souhvězdí Andromeda. Její katalogová jasnost je 2,07 mag. Řetěz hvězd spojuje okolí Pegasova čtverce s Perseem.",
+    "hint": "Řetěz hvězd spojuje okolí Pegasova čtverce s Perseem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "And",
+      "pins": [5447],
+      "name": "Mirach"
+    }
+  },
+  {
+    "id": "connect-And",
+    "number": 276,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-And",
+    "title": "Která hvězda leží v řetězci Andromedy mezi Alpheratzem a Almachem?",
+    "answers": ["Mirach", "Mirrah", "β Andromedae", "beta Andromedae", "beta And", "β And"],
+    "explain": "Od Alpheratzu pokračuje hlavní řetězec přes Mirach k Almachu. Mirach je prostřední z této trojice.",
+    "hint": "Postupuj od rohu Pegasova čtverce směrem k Perseovi.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "And",
+      "pins": [677, 5447, 9640],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Peg",
+    "number": 277,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Pegas?",
+    "answers": ["Enif", "ε Pegasi", "epsilon Pegasi", "epsilon Peg", "ε Peg"],
+    "explain": "Enif má 2,38 mag, Scheat má 2,44 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Peg",
+      "pins": [107315]
+    }
+  },
+  {
+    "id": "between-Peg",
+    "number": 278,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Kterým souhvězdím projdeš mezi A (δ Andromedae, Andromeda) a B (Sadalsuud, Vodnář) po kratším oblouku?",
+    "answers": ["Pegas", "Pegasus", "Peg"],
+    "explain": "Andromeda → Pegas → Vodnář. Kratší oblouk mezi hvězdami měří přibližně 57,8°. Jeho střed leží v souhvězdí Pegas.",
+    "hint": "Velký čtverec má jeden vrchol v Andromedě.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Peg",
+      "pins": [3092, 106278],
+      "ends": ["And", "Aqr"]
+    }
+  },
+  {
+    "id": "navigate-Peg",
+    "number": 279,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "A (Sadalsuud) → B (Enif). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["sever", "S", "na sever", "severně"],
+    "explain": "Sadalsuud → Enif je přibližně 16° po obloze. Počáteční poziční úhel je 12° od severu přes východ. Nejblíž je sever (0°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Peg",
+      "pins": [106278, 107315],
+      "bearing": 0
+    }
+  },
+  {
+    "id": "locate-Peg",
+    "number": 280,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Najdi hvězdu Scheat v souhvězdí Pegas. Vyber ji přímo na mapě.",
+    "answers": ["A"],
+    "explain": "Hvězda Scheat patří do souhvězdí Pegas. Její katalogová jasnost je 2,44 mag. Velký čtverec má jeden vrchol v Andromedě.",
+    "hint": "Velký čtverec má jeden vrchol v Andromedě.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Peg",
+      "pins": [113881],
+      "name": "Scheat"
+    }
+  },
+  {
+    "id": "connect-Peg",
+    "number": 281,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Peg",
+    "title": "Který vrchol Pegasova čtverce patří Andromedě?",
+    "answers": [
+      "Alpheratz",
+      "Sirrah",
+      "Alferatz",
+      "α Andromedae",
+      "alfa Andromedae",
+      "alfa Peg",
+      "alpha Andromedae",
+      "alpha Peg",
+      "α Peg"
+    ],
+    "explain": "Markab, Scheat a Algenib patří Pegasovi. Alpheratz leží v Andromedě, ačkoli doplňuje známý čtverec.",
+    "hint": "Hledej severovýchodní roh čtverce.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Peg",
+      "pins": [113963, 113881, 677, 1067, 113963],
+      "highlight": [2]
+    }
+  },
+  {
+    "id": "bright-Tri",
+    "number": 282,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Trojúhelník?",
+    "answers": ["β Trianguli", "beta Trianguli", "β Tri", "beta Tri", "beta Trojúhelníku"],
+    "explain": "β Trianguli má 3,0 mag, Mothallah má 3,42 mag. Nejjasnější hvězda zde nemá označení α.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Tri",
+      "pins": [10064]
+    }
+  },
+  {
+    "id": "between-Tri",
+    "number": 283,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "Kterým souhvězdím projdeš mezi A (Almach, Andromeda) a B (Hamal, Beran) po kratším oblouku?",
+    "answers": ["Trojúhelník", "Triangulum", "Tri"],
+    "explain": "Andromeda → Trojúhelník → Beran. Kratší oblouk mezi hvězdami měří přibližně 18,9°. Jeho střed leží v souhvězdí Trojúhelník.",
+    "hint": "Malý protáhlý trojúhelník mezi Andromedou a Beranem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Tri",
+      "pins": [9640, 9884],
+      "ends": ["And", "Ari"]
+    }
+  },
+  {
+    "id": "navigate-Tri",
+    "number": 284,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "A (Hamal) → B (β Trianguli). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["sever", "S", "na sever", "severně"],
+    "explain": "Hamal → β Trianguli je přibližně 12° po obloze. Počáteční poziční úhel je 2° od severu přes východ. Nejblíž je sever (0°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Tri",
+      "pins": [9884, 10064],
+      "bearing": 0
+    }
+  },
+  {
+    "id": "locate-Tri",
+    "number": 285,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "Najdi hvězdu β Trianguli v souhvězdí Trojúhelník. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda β Trianguli patří do souhvězdí Trojúhelník. Její katalogová jasnost je 3,0 mag. Malý protáhlý trojúhelník mezi Andromedou a Beranem.",
+    "hint": "Malý protáhlý trojúhelník mezi Andromedou a Beranem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Tri",
+      "pins": [10064],
+      "name": "β Trianguli"
+    }
+  },
+  {
+    "id": "connect-Tri",
+    "number": 286,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Tri",
+    "title": "Které dvě hvězdy Trojúhelníku tvoří nejkratší stranu obrazce? Zadej dvojici řeckých písmen.",
+    "answers": [
+      "β γ",
+      "γ β",
+      "beta gama",
+      "gama beta",
+      "beta gamma",
+      "gamma beta",
+      "β a γ",
+      "βγ",
+      "γβ",
+      "beta a gama",
+      "gama a beta",
+      "β, γ",
+      "γ, β",
+      "beta, gama",
+      "gama, beta",
+      "γ a β"
+    ],
+    "explain": "Krátká základna vede mezi β a γ Trianguli. Protilehlý vrchol je α Trianguli neboli Mothallah.",
+    "hint": "Jeden vrchol je od ostatních dvou nápadně daleko.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Tri",
+      "pins": [8796, 10064, 10670, 8796],
+      "highlight": [1, 2]
+    }
+  },
+  {
+    "id": "bright-Ari",
+    "number": 245,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Ari",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Beran?",
+    "answers": [
+      "Hamal",
+      "α Arietis",
+      "alfa Arietis",
+      "alfa Ari",
+      "alpha Arietis",
+      "alpha Ari",
+      "α Ari"
+    ],
+    "explain": "Hamal má 2,01 mag, Sheratan má 2,64 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Ari",
+      "pins": [9884]
+    }
+  },
+  {
+    "id": "between-Ari",
+    "number": 287,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Ari",
+    "title": "Kterým souhvězdím projdeš mezi A (Mothallah, Trojúhelník) a B (Alcyone, Býk) po kratším oblouku?",
+    "answers": ["Beran", "Aries", "Ari"],
+    "explain": "Trojúhelník → Beran → Býk. Kratší oblouk mezi hvězdami měří přibližně 26,0°. Jeho střed leží v souhvězdí Beran.",
+    "hint": "Krátký oblouk jižně od Trojúhelníku.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Ari",
+      "pins": [8796, 17702],
+      "ends": ["Tri", "Tau"]
+    }
+  },
+  {
+    "id": "navigate-Ari",
+    "number": 288,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Ari",
+    "title": "A (Alcyone) → B (Hamal). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["západ", "Z", "na západ", "západně"],
+    "explain": "Alcyone → Hamal je přibližně 23° po obloze. Počáteční poziční úhel je 274° od severu přes východ. Nejblíž je západ (270°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Ari",
+      "pins": [17702, 9884],
+      "bearing": 6
+    }
+  },
+  {
+    "id": "locate-Ari",
+    "number": 289,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Ari",
+    "title": "Najdi hvězdu Hamal v souhvězdí Beran. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Hamal patří do souhvězdí Beran. Její katalogová jasnost je 2,01 mag. Krátký oblouk jižně od Trojúhelníku.",
+    "hint": "Krátký oblouk jižně od Trojúhelníku.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Ari",
+      "pins": [9884],
+      "name": "Hamal"
+    }
+  },
+  {
+    "id": "connect-Ari",
+    "number": 290,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Ari",
+    "title": "Která hvězda v oblouku Berana leží blíž k Mesarthimu, Hamal, nebo Sheratan?",
+    "answers": ["Sheratan", "β Arietis", "beta Arietis", "beta Ari", "β Ari"],
+    "explain": "Sheratan je na obloze od Mesarthimu vzdálený jen asi 1,5°. Hamal leží dál.",
+    "hint": "Najdi na konci oblouku dvojici blízkých bodů.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Ari",
+      "pins": [9884, 8903, 8832],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Psc",
+    "number": 291,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Psc",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Ryby?",
+    "answers": [
+      "Alpherg",
+      "η Piscium",
+      "éta Piscium",
+      "eta Piscium",
+      "Kullat Nunu",
+      "eta Psc",
+      "η Psc"
+    ],
+    "explain": "Alpherg má 3,62 mag, γ Piscium má 3,7 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Psc",
+      "pins": [7097]
+    }
+  },
+  {
+    "id": "between-Psc",
+    "number": 292,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Psc",
+    "title": "Kterým souhvězdím projdeš mezi A (Diphda, Velryba) a B (Scheat, Pegas) po kratším oblouku?",
+    "answers": ["Ryby", "Pisces", "Psc"],
+    "explain": "Velryba → Ryby → Pegas. Kratší oblouk mezi hvězdami měří přibližně 52,0°. Jeho střed leží v souhvězdí Ryby.",
+    "hint": "Dlouhé rameno pod Pegasovým čtvercem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Psc",
+      "pins": [3419, 113881],
+      "ends": ["Cet", "Peg"]
+    }
+  },
+  {
+    "id": "navigate-Psc",
+    "number": 293,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Psc",
+    "title": "A (Hamal) → B (Alpherg). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jihozápad", "JZ", "na jihozápad", "jihozápadně"],
+    "explain": "Hamal → Alpherg je přibližně 12° po obloze. Počáteční poziční úhel je 228° od severu přes východ. Nejblíž je jihozápad (225°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Psc",
+      "pins": [9884, 7097],
+      "bearing": 5
+    }
+  },
+  {
+    "id": "locate-Psc",
+    "number": 294,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Psc",
+    "title": "Najdi hvězdu Alrescha v souhvězdí Ryby. Vyber ji přímo na mapě.",
+    "answers": ["C"],
+    "explain": "Hvězda Alrescha patří do souhvězdí Ryby. Její katalogová jasnost je 3,82 mag. Dlouhé rameno pod Pegasovým čtvercem.",
+    "hint": "Dlouhé rameno pod Pegasovým čtvercem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Psc",
+      "pins": [9487],
+      "name": "Alrescha"
+    }
+  },
+  {
+    "id": "connect-Psc",
+    "number": 295,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Psc",
+    "title": "Ve které hvězdě se spojují dvě ramena obrazce Ryb?",
+    "answers": [
+      "Alrescha",
+      "Al Rischa",
+      "α Piscium",
+      "alfa Piscium",
+      "alfa Psc",
+      "alpha Piscium",
+      "alpha Psc",
+      "α Psc"
+    ],
+    "explain": "U hvězdy Alrescha se setkávají spojnice obou ryb. Nejjasnější hvězdou podle katalogu je však Alpherg.",
+    "hint": "Hledej ostrý ohyb dlouhé spojnice.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Psc",
+      "pins": [9487],
+      "highlight": [0]
+    }
+  },
+  {
+    "id": "bright-Cet",
+    "number": 296,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Velryba?",
+    "answers": ["Diphda", "Deneb Kaitos", "β Ceti", "beta Ceti", "beta Cet", "β Cet"],
+    "explain": "Diphda má 2,04 mag, Menkar má 2,54 mag. Mira výrazně mění jas. Mapa zachycuje katalogové hodnoty.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Cet",
+      "pins": [3419]
+    }
+  },
+  {
+    "id": "between-Cet",
+    "number": 297,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Kterým souhvězdím projdeš mezi A (Hamal, Beran) a B (Zaurak, Eridanus) po kratším oblouku?",
+    "answers": ["Velryba", "Cetus", "Cet"],
+    "explain": "Beran → Velryba → Eridanus. Kratší oblouk mezi hvězdami měří přibližně 45,8°. Jeho střed leží v souhvězdí Velryba.",
+    "hint": "Rozlehlá skupina pod Rybami.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Cet",
+      "pins": [9884, 18543],
+      "ends": ["Ari", "Eri"]
+    }
+  },
+  {
+    "id": "navigate-Cet",
+    "number": 298,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "A (Zaurak) → B (Diphda). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["západ", "Z", "na západ", "západně"],
+    "explain": "Zaurak → Diphda je přibližně 47° po obloze. Počáteční poziční úhel je 258° od severu přes východ. Nejblíž je západ (270°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Cet",
+      "pins": [18543, 3419],
+      "bearing": 6
+    }
+  },
+  {
+    "id": "locate-Cet",
+    "number": 299,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Najdi hvězdu Menkar v souhvězdí Velryba. Vyber ji přímo na mapě.",
+    "answers": ["D"],
+    "explain": "Hvězda Menkar patří do souhvězdí Velryba. Její katalogová jasnost je 2,54 mag. Rozlehlá skupina pod Rybami.",
+    "hint": "Rozlehlá skupina pod Rybami.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Cet",
+      "pins": [14135],
+      "name": "Menkar"
+    }
+  },
+  {
+    "id": "connect-Cet",
+    "number": 300,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cet",
+    "title": "Která dlouhoperiodická proměnná hvězda leží v těle Velryby mezi oblastmi Menkaru a Diphdy?",
+    "answers": ["Mira", "Mira Ceti", "ο Ceti", "omikron Ceti"],
+    "explain": "Mira mění jas. Na studijní mapě má referenční jasnost a leží mezi hlavou u Menkaru a ocasem u Diphdy.",
+    "hint": "Někdy ji prostým okem neuvidíš.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Cet",
+      "pins": [14135, 10826, 3419],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Cap",
+    "number": 301,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cap",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Kozoroh?",
+    "answers": ["Deneb Algedi", "δ Capricorni", "delta Capricorni", "delta Cap", "δ Cap"],
+    "explain": "Deneb Algedi má 2,85 mag, Dabih má 3,05 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Cap",
+      "pins": [107556]
+    }
+  },
+  {
+    "id": "between-Cap",
+    "number": 302,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cap",
+    "title": "Kterým souhvězdím projdeš mezi A (Nunki, Střelec) a B (Sadalsuud, Vodnář) po kratším oblouku?",
+    "answers": ["Kozoroh", "Capricornus", "Cap"],
+    "explain": "Střelec → Kozoroh → Vodnář. Kratší oblouk mezi hvězdami měří přibližně 42,6°. Jeho střed leží v souhvězdí Kozoroh.",
+    "hint": "Široký trojúhelník západně od Vodnáře.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Cap",
+      "pins": [92855, 106278],
+      "ends": ["Sgr", "Aqr"]
+    }
+  },
+  {
+    "id": "navigate-Cap",
+    "number": 303,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cap",
+    "title": "A (Nunki) → B (Deneb Algedi). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["východ", "V", "na východ", "východně"],
+    "explain": "Nunki → Deneb Algedi je přibližně 41° po obloze. Počáteční poziční úhel je 85° od severu přes východ. Nejblíž je východ (90°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Cap",
+      "pins": [92855, 107556],
+      "bearing": 2
+    }
+  },
+  {
+    "id": "locate-Cap",
+    "number": 304,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cap",
+    "title": "Najdi hvězdu Deneb Algedi v souhvězdí Kozoroh. Vyber ji přímo na mapě.",
+    "answers": ["A"],
+    "explain": "Hvězda Deneb Algedi patří do souhvězdí Kozoroh. Její katalogová jasnost je 2,85 mag. Široký trojúhelník západně od Vodnáře.",
+    "hint": "Široký trojúhelník západně od Vodnáře.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Cap",
+      "pins": [107556],
+      "name": "Deneb Algedi"
+    }
+  },
+  {
+    "id": "connect-Cap",
+    "number": 305,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Cap",
+    "title": "Která z hvězd Deneb Algedi a Dabih leží východněji v Kozorohu?",
+    "answers": ["Deneb Algedi", "δ Capricorni", "delta Capricorni", "delta Cap", "δ Cap"],
+    "explain": "Deneb Algedi má větší rektascenzi než Dabih. V tomto výřezu ji najdeš na východním konci obrazce.",
+    "hint": "Při severu nahoře je na hvězdné mapě východ vlevo.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Cap",
+      "pins": [100345, 107556],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Aqr",
+    "number": 306,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Vodnář?",
+    "answers": ["Sadalsuud", "β Aquarii", "beta Aquarii", "beta Aqr", "β Aqr"],
+    "explain": "Sadalsuud má 2,9 mag, Sadalmelik má 2,95 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Aqr",
+      "pins": [106278]
+    }
+  },
+  {
+    "id": "between-Aqr",
+    "number": 307,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "Kterým souhvězdím projdeš mezi A (Deneb Algedi, Kozoroh) a B (Markab, Pegas) po kratším oblouku?",
+    "answers": ["Vodnář", "Aquarius", "Aqr"],
+    "explain": "Kozoroh → Vodnář → Pegas. Kratší oblouk mezi hvězdami měří přibližně 36,7°. Jeho střed leží v souhvězdí Vodnář.",
+    "hint": "Nad Jižní rybou hledej malou skupinu ve tvaru písmene Y.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Aqr",
+      "pins": [107556, 113963],
+      "ends": ["Cap", "Peg"]
+    }
+  },
+  {
+    "id": "navigate-Aqr",
+    "number": 308,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "A (Markab) → B (Sadalsuud). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jihozápad", "JZ", "na jihozápad", "jihozápadně"],
+    "explain": "Markab → Sadalsuud je přibližně 31° po obloze. Počáteční poziční úhel je 230° od severu přes východ. Nejblíž je jihozápad (225°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Aqr",
+      "pins": [113963, 106278],
+      "bearing": 5
+    }
+  },
+  {
+    "id": "locate-Aqr",
+    "number": 309,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "Najdi hvězdu Sadalsuud v souhvězdí Vodnář. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Sadalsuud patří do souhvězdí Vodnář. Její katalogová jasnost je 2,9 mag. Nad Jižní rybou hledej malou skupinu ve tvaru písmene Y.",
+    "hint": "Nad Jižní rybou hledej malou skupinu ve tvaru písmene Y.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Aqr",
+      "pins": [106278],
+      "name": "Sadalsuud"
+    }
+  },
+  {
+    "id": "connect-Aqr",
+    "number": 310,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-Aqr",
+    "title": "Která z hvězd Sadalmelik a Sadalsuud leží blíž nebeskému rovníku?",
+    "answers": [
+      "Sadalmelik",
+      "α Aquarii",
+      "alfa Aquarii",
+      "alfa Aqr",
+      "alpha Aquarii",
+      "alpha Aqr",
+      "α Aqr"
+    ],
+    "explain": "Sadalmelik leží asi 0,3° jižně od rovníku, Sadalsuud asi 5,6° jižně. Blíž rovníku je Sadalmelik.",
+    "hint": "Porovnej absolutní hodnoty deklinací.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Aqr",
+      "pins": [106278, 109074],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-PsA",
+    "number": 246,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-PsA",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Jižní ryba?",
+    "answers": [
+      "Fomalhaut",
+      "α Piscis Austrini",
+      "alfa Piscis Austrini",
+      "alfa PsA",
+      "alpha Piscis Austrini",
+      "alpha PsA",
+      "α PsA"
+    ],
+    "explain": "Fomalhaut má 1,17 mag, ε Piscis Austrini má 4,18 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "PsA",
+      "pins": [113368]
+    }
+  },
+  {
+    "id": "between-PsA",
+    "number": 311,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-PsA",
+    "title": "Kterým souhvězdím projdeš mezi A (Alnair, Jeřáb) a B (Skat, Vodnář) po kratším oblouku?",
+    "answers": ["Jižní ryba", "Piscis Austrinus", "PsA"],
+    "explain": "Jeřáb → Jižní ryba → Vodnář. Kratší oblouk mezi hvězdami měří přibližně 32,6°. Jeho střed leží v souhvězdí Jižní ryba.",
+    "hint": "Výrazná osamocená hvězda nízko pod Vodnářem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "PsA",
+      "pins": [109268, 113136],
+      "ends": ["Gru", "Aqr"]
+    }
+  },
+  {
+    "id": "navigate-PsA",
+    "number": 312,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-PsA",
+    "title": "A (Skat) → B (Fomalhaut). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jih", "J", "na jih", "jižně"],
+    "explain": "Skat → Fomalhaut je přibližně 14° po obloze. Počáteční poziční úhel je 177° od severu přes východ. Nejblíž je jih (180°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "PsA",
+      "pins": [113136, 113368],
+      "bearing": 4
+    }
+  },
+  {
+    "id": "locate-PsA",
+    "number": 313,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-PsA",
+    "title": "Najdi hvězdu Fomalhaut v souhvězdí Jižní ryba. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Fomalhaut patří do souhvězdí Jižní ryba. Její katalogová jasnost je 1,17 mag. Výrazná osamocená hvězda nízko pod Vodnářem.",
+    "hint": "Výrazná osamocená hvězda nízko pod Vodnářem.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "PsA",
+      "pins": [113368],
+      "name": "Fomalhaut"
+    }
+  },
+  {
+    "id": "connect-PsA",
+    "number": 314,
+    "lesson": 4,
+    "mode": 0,
+    "topic": "sky-PsA",
+    "title": "Hvězda Fomalhaut v Jižní rybě leží severně, nebo jižně od hvězdy Skat ve Vodnáři?",
+    "answers": ["jižně", "jih", "na jih", "j", "na jihu"],
+    "explain": "Fomalhaut má deklinaci asi −30°, Skat asi −16°. Fomalhaut tedy hledej jižněji.",
+    "hint": "Fomalhaut má z dvojice nižší deklinaci.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "PsA",
+      "pins": [113136, 113368],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Aur",
+    "number": 243,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Aur",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Vozka?",
+    "answers": [
+      "Capella",
+      "Kapela",
+      "α Aurigae",
+      "alfa Aurigae",
+      "alfa Aur",
+      "alpha Aurigae",
+      "alpha Aur",
+      "α Aur"
+    ],
+    "explain": "Capella má 0,08 mag, Menkalinan má 1,9 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Aur",
+      "pins": [24608]
+    }
+  },
+  {
+    "id": "between-Aur",
+    "number": 315,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Aur",
+    "title": "Kterým souhvězdím projdeš mezi A (Mirfak, Perseus) a B (Pollux, Blíženci) po kratším oblouku?",
+    "answers": ["Vozka", "Auriga", "Aur"],
+    "explain": "Perseus → Vozka → Blíženci. Kratší oblouk mezi hvězdami měří přibližně 53,3°. Jeho střed leží v souhvězdí Vozka.",
+    "hint": "Nápadný mnohoúhelník nad rohy Býka.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Aur",
+      "pins": [15863, 37826],
+      "ends": ["Per", "Gem"]
+    }
+  },
+  {
+    "id": "navigate-Aur",
+    "number": 316,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Aur",
+    "title": "A (Mirfak) → B (Capella). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["východ", "V", "na východ", "východně"],
+    "explain": "Mirfak → Capella je přibližně 19° po obloze. Počáteční poziční úhel je 91° od severu přes východ. Nejblíž je východ (90°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Aur",
+      "pins": [15863, 24608],
+      "bearing": 2
+    }
+  },
+  {
+    "id": "locate-Aur",
+    "number": 317,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Aur",
+    "title": "Najdi hvězdu Capella v souhvězdí Vozka. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Capella patří do souhvězdí Vozka. Její katalogová jasnost je 0,08 mag. Nápadný mnohoúhelník nad rohy Býka.",
+    "hint": "Nápadný mnohoúhelník nad rohy Býka.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Aur",
+      "pins": [24608],
+      "name": "Capella"
+    }
+  },
+  {
+    "id": "connect-Aur",
+    "number": 318,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Aur",
+    "title": "Který vrchol pětiúhelníku Vozky je současně špičkou rohu Býka?",
+    "answers": ["Elnath", "El Nath", "β Tauri", "beta Tauri", "beta Aur", "β Aur"],
+    "explain": "Elnath patří podle hranic souhvězdí Býkovi. Ve známém obrazci Vozky přesto uzavírá pětiúhelník.",
+    "hint": "Hledej jižní vrchol pětiúhelníku.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Aur",
+      "pins": [24608, 28360, 28380, 25428, 23015, 24608],
+      "highlight": [3]
+    }
+  },
+  {
+    "id": "bright-Tau",
+    "number": 240,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Býk?",
+    "answers": [
+      "Aldebaran",
+      "α Tauri",
+      "alfa Tauri",
+      "alfa Tau",
+      "alpha Tauri",
+      "alpha Tau",
+      "α Tau"
+    ],
+    "explain": "Aldebaran má 0,87 mag, Elnath má 1,65 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Tau",
+      "pins": [21421]
+    }
+  },
+  {
+    "id": "between-Tau",
+    "number": 319,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Kterým souhvězdím projdeš mezi A (Capella, Vozka) a B (Betelgeuse, Orion) po kratším oblouku?",
+    "answers": ["Býk", "Taurus", "Tau"],
+    "explain": "Vozka → Býk → Orion. Kratší oblouk mezi hvězdami měří přibližně 39,5°. Jeho střed leží v souhvězdí Býk.",
+    "hint": "Hledej rozevřené V Hyád a dlouhé rohy.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Tau",
+      "pins": [24608, 27989],
+      "ends": ["Aur", "Ori"]
+    }
+  },
+  {
+    "id": "navigate-Tau",
+    "number": 320,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "A (Alnilam) → B (Aldebaran). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["severozápad", "SZ", "na severozápad", "severozápadně"],
+    "explain": "Alnilam → Aldebaran je přibližně 23° po obloze. Počáteční poziční úhel je 321° od severu přes východ. Nejblíž je severozápad (315°). Alnilam je prostřední hvězda Orionova pásu.",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Tau",
+      "pins": [26311, 21421],
+      "bearing": 7
+    }
+  },
+  {
+    "id": "locate-Tau",
+    "number": 321,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Najdi hvězdu Aldebaran v souhvězdí Býk. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Aldebaran patří do souhvězdí Býk. Její katalogová jasnost je 0,87 mag. Hledej rozevřené V Hyád a dlouhé rohy.",
+    "hint": "Hledej rozevřené V Hyád a dlouhé rohy.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Tau",
+      "pins": [21421],
+      "name": "Aldebaran"
+    }
+  },
+  {
+    "id": "connect-Tau",
+    "number": 322,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Tau",
+    "title": "Která jasná hvězda se do Hyád jen promítá a tvoří oko Býka?",
+    "answers": [
+      "Aldebaran",
+      "α Tauri",
+      "alfa Tauri",
+      "alfa Tau",
+      "alpha Tauri",
+      "alpha Tau",
+      "α Tau"
+    ],
+    "explain": "Aldebaran leží před Hyádami. Spolu s jejich hvězdami vytváří na obloze nápadné V.",
+    "hint": "Je blíž k Zemi než samotná hvězdokupa.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Tau",
+      "pins": [21421],
+      "highlight": [0]
+    }
+  },
+  {
+    "id": "bright-Gem",
+    "number": 247,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Blíženci?",
+    "answers": ["Pollux", "Polux", "β Geminorum", "beta Geminorum", "beta Gem", "β Gem"],
+    "explain": "Pollux má 1,16 mag, Castor má 1,58 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Gem",
+      "pins": [37826]
+    }
+  },
+  {
+    "id": "between-Gem",
+    "number": 323,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "Kterým souhvězdím projdeš mezi A (Capella, Vozka) a B (Procyon, Malý pes) po kratším oblouku?",
+    "answers": ["Blíženci", "Gemini", "Gem"],
+    "explain": "Vozka → Blíženci → Malý pes. Kratší oblouk mezi hvězdami měří přibližně 51,1°. Jeho střed leží v souhvězdí Blíženci.",
+    "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Gem",
+      "pins": [24608, 37279],
+      "ends": ["Aur", "CMi"]
+    }
+  },
+  {
+    "id": "navigate-Gem",
+    "number": 324,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "A (Procyon) → B (Pollux). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["sever", "S", "na sever", "severně"],
+    "explain": "Procyon → Pollux je přibližně 23° po obloze. Počáteční poziční úhel je 3° od severu přes východ. Nejblíž je sever (0°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Gem",
+      "pins": [37279, 37826],
+      "bearing": 0
+    }
+  },
+  {
+    "id": "locate-Gem",
+    "number": 325,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "Najdi hvězdu Castor v souhvězdí Blíženci. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Castor patří do souhvězdí Blíženci. Její katalogová jasnost je 1,58 mag. Dvě jasné hvězdy značí hlavy obou postav.",
+    "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Gem",
+      "pins": [36850],
+      "name": "Castor"
+    }
+  },
+  {
+    "id": "connect-Gem",
+    "number": 326,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Gem",
+    "title": "Která z hlav Blíženců leží severněji, Castor, nebo Pollux?",
+    "answers": [
+      "Castor",
+      "Kastor",
+      "α Geminorum",
+      "alfa Geminorum",
+      "alfa Gem",
+      "alpha Geminorum",
+      "alpha Gem",
+      "α Gem"
+    ],
+    "explain": "Castor má deklinaci asi +32°, Pollux +28°. Severněji tedy svítí Castor.",
+    "hint": "Jasnější z dvojice leží jižněji.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Gem",
+      "pins": [36850, 37826],
+      "highlight": [0]
+    }
+  },
+  {
+    "id": "bright-Ori",
+    "number": 248,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Orion?",
+    "answers": ["Rigel", "β Orionis", "beta Orionis", "beta Ori", "β Ori"],
+    "explain": "Rigel má 0,18 mag, Betelgeuse má 0,45 mag. Betelgeuse je proměnná, takže pořadí není stálé.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Ori",
+      "pins": [24436]
+    }
+  },
+  {
+    "id": "between-Ori",
+    "number": 327,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Kterým souhvězdím projdeš mezi A (Elnath, Býk) a B (Arneb, Zajíc) po kratším oblouku?",
+    "answers": ["Orion", "Ori"],
+    "explain": "Býk → Orion → Zajíc. Kratší oblouk mezi hvězdami měří přibližně 46,5°. Jeho střed leží v souhvězdí Orion.",
+    "hint": "Tři téměř stejně jasné hvězdy tvoří pás.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Ori",
+      "pins": [25428, 25985],
+      "ends": ["Tau", "Lep"]
+    }
+  },
+  {
+    "id": "navigate-Ori",
+    "number": 328,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "A (Sirius) → B (Alnilam). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["severozápad", "SZ", "na severozápad", "severozápadně"],
+    "explain": "Sirius → Alnilam je přibližně 23° po obloze. Počáteční poziční úhel je 311° od severu přes východ. Nejblíž je severozápad (315°). Alnilam je prostřední hvězda Orionova pásu.",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Ori",
+      "pins": [32349, 26311],
+      "bearing": 7
+    }
+  },
+  {
+    "id": "locate-Ori",
+    "number": 329,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Najdi hvězdu Betelgeuse v souhvězdí Orion. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Betelgeuse patří do souhvězdí Orion. Její katalogová jasnost je 0,45 mag. Tři téměř stejně jasné hvězdy tvoří pás.",
+    "hint": "Tři téměř stejně jasné hvězdy tvoří pás.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Ori",
+      "pins": [27989],
+      "name": "Betelgeuse"
+    }
+  },
+  {
+    "id": "connect-Ori",
+    "number": 330,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Ori",
+    "title": "Která hvězda je prostřední v Orionově pásu?",
+    "answers": ["Alnilam", "ε Orionis", "epsilon Orionis", "epsilon Ori", "ε Ori"],
+    "explain": "Mezi Mintakou a Alnitakem leží Alnilam. Směr pásu pomáhá hledat Sirius i Aldebaran.",
+    "hint": "Hledej tři těsně za sebou ležící hvězdy.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Ori",
+      "pins": [25930, 26311, 26727],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-CMi",
+    "number": 242,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMi",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Malý pes?",
+    "answers": [
+      "Procyon",
+      "Prokyon",
+      "α Canis Minoris",
+      "alfa Canis Minoris",
+      "alfa CMi",
+      "alpha Canis Minoris",
+      "alpha CMi",
+      "α CMi"
+    ],
+    "explain": "Procyon má 0,4 mag, Gomeisa má 2,89 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "CMi",
+      "pins": [37279]
+    }
+  },
+  {
+    "id": "between-CMi",
+    "number": 331,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMi",
+    "title": "Kterým souhvězdím projdeš mezi A (Alhena, Blíženci) a B (Alphard, Hydra) po kratším oblouku?",
+    "answers": ["Malý pes", "Canis Minor", "CMi"],
+    "explain": "Blíženci → Malý pes → Hydra. Kratší oblouk mezi hvězdami měří přibližně 48,9°. Jeho střed leží v souhvězdí Malý pes.",
+    "hint": "Krátká spojnice mezi Procyonem a Gomeisou.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "CMi",
+      "pins": [31681, 46390],
+      "ends": ["Gem", "Hya"]
+    }
+  },
+  {
+    "id": "navigate-CMi",
+    "number": 332,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMi",
+    "title": "A (Alhena) → B (Procyon). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jihovýchod", "JV", "na jihovýchod", "jihovýchodně"],
+    "explain": "Alhena → Procyon je přibližně 19° po obloze. Počáteční poziční úhel je 125° od severu přes východ. Nejblíž je jihovýchod (135°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "CMi",
+      "pins": [31681, 37279],
+      "bearing": 3
+    }
+  },
+  {
+    "id": "locate-CMi",
+    "number": 333,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMi",
+    "title": "Najdi hvězdu Procyon v souhvězdí Malý pes. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Procyon patří do souhvězdí Malý pes. Její katalogová jasnost je 0,4 mag. Krátká spojnice mezi Procyonem a Gomeisou.",
+    "hint": "Krátká spojnice mezi Procyonem a Gomeisou.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "CMi",
+      "pins": [37279],
+      "name": "Procyon"
+    }
+  },
+  {
+    "id": "connect-CMi",
+    "number": 334,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMi",
+    "title": "Která hvězda doplní Sirius a Betelgeuse do zimního trojúhelníku?",
+    "answers": [
+      "Procyon",
+      "Prokyon",
+      "α Canis Minoris",
+      "alfa Canis Minoris",
+      "alfa CMi",
+      "alpha Canis Minoris",
+      "alpha CMi",
+      "α CMi"
+    ],
+    "explain": "Zimní trojúhelník tvoří Betelgeuse v Orionu, Sirius ve Velkém psu a Procyon v Malém psu.",
+    "hint": "Chybí vrchol v Malém psu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "CMi",
+      "pins": [27989, 32349, 37279, 27989],
+      "highlight": [2]
+    }
+  },
+  {
+    "id": "bright-CMa",
+    "number": 241,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMa",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Velký pes?",
+    "answers": [
+      "Sirius",
+      "α Canis Majoris",
+      "alfa Canis Majoris",
+      "alfa CMa",
+      "alpha Canis Majoris",
+      "alpha CMa",
+      "α CMa"
+    ],
+    "explain": "Sirius má -1,44 mag, Adhara má 1,5 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "CMa",
+      "pins": [32349]
+    }
+  },
+  {
+    "id": "between-CMa",
+    "number": 335,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMa",
+    "title": "Kterým souhvězdím projdeš mezi A (Arneb, Zajíc) a B (Naos, Lodní záď) po kratším oblouku?",
+    "answers": ["Velký pes", "Canis Major", "CMa"],
+    "explain": "Zajíc → Velký pes → Lodní záď. Kratší oblouk mezi hvězdami měří přibližně 39,3°. Jeho střed leží v souhvězdí Velký pes.",
+    "hint": "Prodloužení Orionova pásu směrem k jihovýchodu tě dovede k Siriu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "CMa",
+      "pins": [25985, 39429],
+      "ends": ["Lep", "Pup"]
+    }
+  },
+  {
+    "id": "navigate-CMa",
+    "number": 336,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMa",
+    "title": "A (Alnilam) → B (Sirius). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jihovýchod", "JV", "na jihovýchod", "jihovýchodně"],
+    "explain": "Alnilam → Sirius je přibližně 23° po obloze. Počáteční poziční úhel je 133° od severu přes východ. Nejblíž je jihovýchod (135°). Alnilam je prostřední hvězda Orionova pásu.",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "CMa",
+      "pins": [26311, 32349],
+      "bearing": 3
+    }
+  },
+  {
+    "id": "locate-CMa",
+    "number": 337,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMa",
+    "title": "Najdi hvězdu Sirius v souhvězdí Velký pes. Vyber ji přímo na mapě.",
+    "answers": ["B"],
+    "explain": "Hvězda Sirius patří do souhvězdí Velký pes. Její katalogová jasnost je -1,44 mag. Prodloužení Orionova pásu směrem k jihovýchodu tě dovede k Siriu.",
+    "hint": "Prodloužení Orionova pásu směrem k jihovýchodu tě dovede k Siriu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "CMa",
+      "pins": [32349],
+      "name": "Sirius"
+    }
+  },
+  {
+    "id": "connect-CMa",
+    "number": 338,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-CMa",
+    "title": "Která hvězda zimního trojúhelníku leží nejjižněji?",
+    "answers": [
+      "Sirius",
+      "Sírius",
+      "α Canis Majoris",
+      "alfa Canis Majoris",
+      "alfa CMa",
+      "alpha Canis Majoris",
+      "alpha CMa",
+      "α CMa"
+    ],
+    "explain": "Sirius leží jižně od nebeského rovníku. Betelgeuse i Procyon jsou severně od něj.",
+    "hint": "Jako jediná z této trojice má zápornou deklinaci.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "CMa",
+      "pins": [27989, 32349, 37279, 27989],
+      "highlight": [1]
+    }
+  },
+  {
+    "id": "bright-Lep",
+    "number": 339,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Lep",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Zajíc?",
+    "answers": [
+      "Arneb",
+      "α Leporis",
+      "alfa Leporis",
+      "alfa Lep",
+      "alpha Leporis",
+      "alpha Lep",
+      "α Lep"
+    ],
+    "explain": "Arneb má 2,58 mag, Nihal má 2,81 mag. Menší zdánlivá magnituda znamená jasnější hvězdu.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Lep",
+      "pins": [25985]
+    }
+  },
+  {
+    "id": "between-Lep",
+    "number": 340,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Lep",
+    "title": "Kterým souhvězdím projdeš mezi A (Zaurak, Eridanus) a B (Sirius, Velký pes) po kratším oblouku?",
+    "answers": ["Zajíc", "Lepus", "Lep"],
+    "explain": "Eridanus → Zajíc → Velký pes. Kratší oblouk mezi hvězdami měří přibližně 40,4°. Jeho střed leží v souhvězdí Zajíc.",
+    "hint": "Hledej pod nohama Oriona.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Lep",
+      "pins": [18543, 32349],
+      "ends": ["Eri", "CMa"]
+    }
+  },
+  {
+    "id": "navigate-Lep",
+    "number": 341,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Lep",
+    "title": "A (Sirius) → B (Arneb). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["západ", "Z", "na západ", "západně"],
+    "explain": "Sirius → Arneb je přibližně 17° po obloze. Počáteční poziční úhel je 264° od severu přes východ. Nejblíž je západ (270°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Lep",
+      "pins": [32349, 25985],
+      "bearing": 6
+    }
+  },
+  {
+    "id": "locate-Lep",
+    "number": 342,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Lep",
+    "title": "Najdi hvězdu Arneb v souhvězdí Zajíc. Vyber ji přímo na mapě.",
+    "answers": ["C"],
+    "explain": "Hvězda Arneb patří do souhvězdí Zajíc. Její katalogová jasnost je 2,58 mag. Hledej pod nohama Oriona.",
+    "hint": "Hledej pod nohama Oriona.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Lep",
+      "pins": [25985],
+      "name": "Arneb"
+    }
+  },
+  {
+    "id": "connect-Lep",
+    "number": 343,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Lep",
+    "title": "Která hvězda Zajíce je na obloze blíž Rigelu, Arneb, nebo Nihal?",
+    "answers": [
+      "Arneb",
+      "α Leporis",
+      "alfa Leporis",
+      "alfa Lep",
+      "alpha Leporis",
+      "alpha Lep",
+      "α Lep"
+    ],
+    "explain": "Rigel a Arneb dělí přibližně 11°. Nihal leží ještě jižněji a od Rigelu je dál.",
+    "hint": "Porovnej úhlové vzdálenosti od západní nohy Oriona.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Lep",
+      "pins": [25985, 24436, 25606],
+      "highlight": [0]
+    }
+  },
+  {
+    "id": "bright-Eri",
+    "number": 344,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Eri",
+    "title": "Která hvězda je podle HYG 4.1 nejjasnější v souhvězdí Eridanus?",
+    "answers": [
+      "Achernar",
+      "α Eridani",
+      "alfa Eridani",
+      "alfa Eri",
+      "alpha Eridani",
+      "alpha Eri",
+      "α Eri"
+    ],
+    "explain": "Achernar má 0,45 mag, Cursa má 2,78 mag. Achernar z Česka nevychází. Jde o celé souhvězdí.",
+    "hint": "Srovnej velikost bodů uvnitř obrazce. Záleží na zdánlivé jasnosti, ne na svítivosti.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "bright",
+      "code": "Eri",
+      "pins": [7588]
+    }
+  },
+  {
+    "id": "between-Eri",
+    "number": 345,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Eri",
+    "title": "Kterým souhvězdím projdeš mezi A (γ Ceti, Velryba) a B (Nihal, Zajíc) po kratším oblouku?",
+    "answers": ["Eridanus", "Eri"],
+    "explain": "Velryba → Eridanus → Zajíc. Kratší oblouk mezi hvězdami měří přibližně 47,0°. Jeho střed leží v souhvězdí Eridanus.",
+    "hint": "Dlouhá klikatá řeka začíná u Rigelu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "between",
+      "code": "Eri",
+      "pins": [12706, 25606],
+      "ends": ["Cet", "Lep"]
+    }
+  },
+  {
+    "id": "navigate-Eri",
+    "number": 346,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Eri",
+    "title": "A (γ Ceti) → B (Achernar). Kterým směrem vyrazíš z A? Zadej nejbližší z osmi směrů.",
+    "answers": ["jih", "J", "na jih", "jižně"],
+    "explain": "γ Ceti → Achernar je přibližně 62° po obloze. Počáteční poziční úhel je 190° od severu přes východ. Nejblíž je jih (180°).",
+    "hint": "U bodu A je sever nahoře a východ vlevo. Rozhoduje směr při vykročení z A.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "navigate",
+      "code": "Eri",
+      "pins": [12706, 7588],
+      "bearing": 4
+    }
+  },
+  {
+    "id": "locate-Eri",
+    "number": 347,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Eri",
+    "title": "Najdi hvězdu Cursa v souhvězdí Eridanus. Vyber ji přímo na mapě.",
+    "answers": ["D"],
+    "explain": "Hvězda Cursa patří do souhvězdí Eridanus. Její katalogová jasnost je 2,78 mag. Dlouhá klikatá řeka začíná u Rigelu.",
+    "hint": "Dlouhá klikatá řeka začíná u Rigelu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "locate",
+      "code": "Eri",
+      "pins": [23875],
+      "name": "Cursa"
+    }
+  },
+  {
+    "id": "connect-Eri",
+    "number": 348,
+    "lesson": 10,
+    "mode": 0,
+    "topic": "sky-Eri",
+    "title": "Která hvězda Eridanu je na obloze blíž Rigelu, Cursa, nebo Achernar?",
+    "answers": ["Cursa", "β Eridani", "beta Eridani", "beta Eri", "β Eri"],
+    "explain": "Cursa je na obloze několik stupňů od Rigelu. Achernar je na opačném konci řeky a z Česka nevychází.",
+    "hint": "Řeka začíná u Orionu a končí hluboko na jihu.",
+    "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
+    "sky": {
+      "kind": "connect",
+      "code": "Eri",
+      "pins": [24436, 23875, 7588],
+      "highlight": [1]
+    }
+  }
+]

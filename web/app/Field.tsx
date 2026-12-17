@@ -1,68 +1,14 @@
-import { useEffect, useState } from "react";
+import { Minus, Plus, Scan } from "lucide-react";
+import { type MotionStyle, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
+import { type ReactNode, useContext, useRef, useEffect, useState } from "react";
 
 import { type Q } from "../content/deck";
 import { ui } from "../i18n";
+import Cinema, { ReturnToTask } from "./Cinema";
 import { chart } from "./course";
-type Star = { geometry: { coordinates: number[] }; properties: { mag: number } };
-type Group = { id: string; geometry: { coordinates: number[][][] } };
-type Point = [number, number];
-type Geometry = {
-  stars: Point[];
-  magnitudes: number[];
-  groups: { center: Point; paths: Point[][] }[];
-};
+import { letterPoints, project, type Star, type Group, type Geometry } from "./skyGeometry";
+import { starlight } from "./starlight";
 let atlas: Promise<[{ features: Star[] }, { features: Group[] }]> | undefined;
-function project(stars: Star[], groups: Group[], angle: number): Geometry {
-  const r = Math.PI / 180;
-  const points = groups.flatMap((g) => g.geometry.coordinates.flat());
-  const mean = (fn: (p: number[]) => number) =>
-    points.reduce((s, p) => s + fn(p), 0) / points.length;
-  const ra = Math.atan2(
-    mean(([x]) => Math.sin(x * r)),
-    mean(([x]) => Math.cos(x * r)),
-  );
-  const dec = mean((p) => p[1]) * r;
-  function plane([a, b]: number[]): Point {
-    const d = b * r,
-      t = a * r - ra;
-    const k =
-      2 /
-      Math.max(0.001, 1 + Math.sin(d) * Math.sin(dec) + Math.cos(d) * Math.cos(dec) * Math.cos(t));
-    const x = -k * Math.cos(d) * Math.sin(t),
-      y = k * (Math.sin(dec) * Math.cos(d) * Math.cos(t) - Math.cos(dec) * Math.sin(d));
-    return [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle)];
-  }
-  const bounds = [0, 1].map((i) => {
-    const values = points.map((p) => plane(p)[i]);
-    return [Math.min(...values), Math.max(...values)];
-  });
-  const scale = 420 / Math.max(...bounds.map(([a, b]) => b - a));
-  function xy(p: number[]): Point {
-    const [x, y] = plane(p);
-    return [
-      250 + (x - (bounds[0][0] + bounds[0][1]) / 2) * scale,
-      250 + (y - (bounds[1][0] + bounds[1][1]) / 2) * scale,
-    ];
-  }
-  const field = stars
-    .filter((s) => s.properties.mag < 5.55)
-    .map((s) => ({ point: xy(s.geometry.coordinates), mag: s.properties.mag }))
-    .filter((s) => s.point.every((v) => v > 0 && v < 500));
-  return {
-    stars: field.map((s) => s.point),
-    magnitudes: field.map((s) => s.mag),
-    groups: groups.map((g) => {
-      const paths = g.geometry.coordinates.map((seg) => seg.map(xy));
-      const pts = paths.flat();
-      const center: Point = [0, 0];
-      for (const p of pts) {
-        center[0] += p[0] / pts.length;
-        center[1] += p[1] / pts.length;
-      }
-      return { paths, center };
-    }),
-  };
-}
 export default function Field({
   q,
   answer,
@@ -76,6 +22,7 @@ export default function Field({
   reveal: boolean;
   guide?: boolean;
 }) {
+  const quiet = useReducedMotion();
   const [field, set] = useState<Geometry>();
   const [failed, fail] = useState(false);
   useEffect(() => {
@@ -87,8 +34,12 @@ export default function Field({
     atlas
       .then(([stars, lines]) => {
         if (!alive) return;
-        const groups = chart(q).map((code) => lines.features.find((g) => g.id === code)!);
-        return set(project(stars.features, groups, (((q.seed ?? 0) % 5) - 2) * 0.18));
+        const groups = (q.sky ? [q.sky.code] : chart(q)).map((code) =>
+          lines.features.find((g) => g.id === code)!,
+        );
+        return set(
+          project(stars.features, groups, q.sky ? 0 : (((q.seed ?? 0) % 5) - 2) * 0.18, q.sky),
+        );
       })
       .catch(() => {
         atlas = undefined;
@@ -98,53 +49,222 @@ export default function Field({
       alive = false;
     };
   }, [q]);
-  return (
-    <div className="chart">
+  const kind = q.sky?.kind;
+  const route = kind === "between" || kind === "navigate";
+  const locate = kind === "locate";
+  const markers = field
+    ? locate
+      ? letterPoints(field, q)
+      : kind
+        ? []
+        : field.groups.map((g) => g.center)
+    : [];
+  const content = (
+    <>
       {failed ? (
         <p>{ui.sky.error}</p>
       ) : (
-        <svg viewBox="0 0 500 500" aria-label={ui.exam.chart}>
-          {field?.stars.map(([x, y], i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r={Math.max(0.63, 2.7 - field.magnitudes[i] * 0.39)}
-              fill="#fff"
-              opacity={Math.min(1, 1.35 - field.magnitudes[i] * 0.16)}
-            />
-          ))}
-          {field?.groups.map(
-            (g, i) =>
-              (guide || reveal) &&
-              g.paths.map((line, j) => (
-                <polyline
-                  key={i + "-" + j}
+        <>
+          {field && <StarLayer field={field} />}
+          <svg viewBox="0 0 500 500" aria-label={kind ? ui.sky.chart : ui.exam.chart}>
+            {field?.groups.map((g, i) => {
+              if (!guide && !reveal) return null;
+              const target = reveal && (kind || q.answers[0] === String(i + 1));
+              return g.paths.map((line, j) => (
+                <motion.polyline
+                  key={i + "-" + j + "-" + reveal}
                   points={line.join(" ")}
                   fill="none"
-                  stroke={reveal && q.answers[0] === String(i + 1) ? "#ffcd70" : "#abcce68c"}
-                  strokeWidth={1.6}
+                  stroke={target ? "#ffcd70c9" : "#abcce661"}
+                  strokeWidth={target ? 1.3 : 0.9}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  initial={quiet ? false : { pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{
+                    duration: target ? 0.88 : 0.58,
+                    delay: quiet ? 0 : (reveal && !target ? 0.48 : 0) + Math.min(j * 0.1, 0.35),
+                    ease: "easeInOut",
+                  }}
                 />
-              )),
-          )}
-        </svg>
+              ));
+            })}
+            {field && kind && (route || (reveal && !locate)) && (
+              <g stroke="#ffda91" fill="none" strokeWidth="1.5">
+                {(route || (kind === "connect" && field.pins.length > 1)) && (
+                  <polyline points={field.pins.join(" ")} strokeDasharray="5 6" opacity=".8" />
+                )}
+                {field.pins.map(([x, y], i) => (
+                  <g key={i}>
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={kind === "connect" ? 6 : 9}
+                      opacity={kind === "connect" ? 0.65 : 1}
+                    />
+                    {q.sky?.highlight?.includes(i) && (
+                      <circle cx={x} cy={y} r={12} stroke="#acf3db" strokeWidth={3} />
+                    )}
+                    {route && (
+                      <text x={x + 13} y={y + 19} className="pin-label">
+                        {"AB"[i]}
+                      </text>
+                    )}
+                  </g>
+                ))}
+                {route && (
+                  <g className="pin-label">
+                    <text x={34} y={24}>
+                      {ui.sky.north}
+                    </text>
+                    <text x={9} y={49}>
+                      {ui.sky.east}
+                    </text>
+                    <path d="M38 31v14H25" stroke="#ffda91" strokeWidth="2" fill="none" />
+                  </g>
+                )}
+              </g>
+            )}
+          </svg>
+        </>
       )}
-      {field?.groups.map(({ center: [x, y] }, i) => {
-        const value = String(i + 1);
+      {markers.map(([x, y], i) => {
+        const value = locate ? "ABCD"[i] : String(i + 1);
         return (
-          <button
+          <Marker
             key={i}
             type="button"
             disabled={reveal}
-            aria-pressed={answer === value}
-            className={reveal && q.answers[0] === value ? "target" : ""}
+            aria-pressed={answer.trim().toUpperCase() === value}
+            className={
+              "marker" +
+              (locate ? " star-pick" : "") +
+              (reveal && q.answers[0] === value ? " target" : "")
+            }
             onClick={() => choose(value)}
             style={{ left: x / 5 + "%", top: y / 5 + "%" }}
           >
-            {value}
-          </button>
+            {locate ? <span>{value}</span> : value}
+          </Marker>
         );
       })}
+    </>
+  );
+  return (
+    <div className={kind ? "field-viewport skill-field" : "field-viewport"}>
+      <div className="chart">{content}</div>
+      <Cinema title={q.title}>
+        <WideField>{content}</WideField>
+      </Cinema>
     </div>
   );
+}
+
+function Marker({ onClick, ...props }: React.ComponentProps<"button">) {
+  const returnToTask = useContext(ReturnToTask);
+  return (
+    <button
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        returnToTask?.();
+      }}
+    />
+  );
+}
+
+function WideField({ children }: { children: ReactNode }) {
+  const quiet = useReducedMotion();
+  const [zoom, setZoom] = useState(1);
+  const [size, setSize] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const observer = new ResizeObserver(([entry]) => setSize(entry.contentRect.width));
+    observer.observe(ref.current!);
+    return () => observer.disconnect();
+  }, []);
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const limit = ((zoom - 1) * size) / 2;
+  useEffect(() => {
+    for (const axis of [x, y]) {
+      const target = Math.min(limit, Math.max(-limit, axis.get()));
+      if (quiet) axis.jump(target);
+      else animate(axis, target, { duration: 0.32, ease: "easeOut" });
+    }
+  }, [limit, x, y, quiet]);
+  return (
+    <>
+      <motion.div
+        ref={ref}
+        className="chart"
+        drag={zoom > 1}
+        dragMomentum={false}
+        dragElastic={0.05}
+        dragConstraints={{
+          left: -limit,
+          right: limit,
+          top: -limit,
+          bottom: limit,
+        }}
+        style={{ x, y, "--map-zoom": zoom } as MotionStyle}
+        animate={{ scale: zoom }}
+        transition={{ duration: quiet ? 0 : 0.32, ease: "easeOut" }}
+      >
+        {children}
+      </motion.div>
+      <div className="tools">
+        {[Minus, Plus, Scan].map((Icon, i) => {
+          const label = i === 2 ? ui.sky.reset : ui.sky.controls[i];
+          return (
+            <button
+              key={i}
+              type="button"
+              aria-label={label}
+              title={label}
+              disabled={i === 1 ? zoom >= 2 : zoom <= 1}
+              onClick={() => setZoom(i === 2 ? 1 : zoom + (i === 1 ? 0.25 : -0.25))}
+            >
+              <Icon />
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
+
+function StarLayer({ field }: { field: Geometry }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    const container = canvas.parentElement!;
+    const frame = container.parentElement!;
+    // Vykreslíme i okolí čtvercového výřezu v širokém a zvětšeném zobrazení.
+    function paint() {
+      const size = container.clientWidth;
+      if (!size) return;
+      const wide = !!container.closest(".map-work,.cinema");
+      const w = wide ? Math.max(size, frame.clientWidth) : size;
+      const h = wide ? Math.max(size, frame.clientHeight) : size;
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+      canvas.width = w * 2;
+      canvas.height = h * 2;
+      const c = canvas.getContext("2d")!;
+      c.scale(2, 2);
+      field.stars.forEach(([a, b], i) => {
+        const x = ((a - 250) * size) / 500 + w / 2;
+        const y = ((b - 250) * size) / 500 + h / 2;
+        if (x >= -25 && x < w + 25 && y >= -25 && y < h + 25)
+          starlight(c, x, y, field.magnitudes[i], field.colors[i]);
+      });
+    }
+    const observer = new ResizeObserver(paint);
+    observer.observe(container);
+    observer.observe(frame);
+    paint();
+    return () => observer.disconnect();
+  }, [field]);
+  return <canvas aria-hidden="true" ref={ref} />;
 }

@@ -1,13 +1,54 @@
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  DraftingCompass,
+  Telescope,
+  Check,
+  SkipForward,
+} from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useState } from "react";
 
-import type { Q } from "../content/deck";
+import { explanation, type Q } from "../content/deck";
 import { ui } from "../i18n";
+import { Horizon } from "./Atlas";
 import { examSet, topicIndex, units } from "./course";
 import Field from "./Field";
 import { fits } from "./review.mjs";
 import type { Attempt } from "./session";
 import Sky from "./Sky";
+const icons = [Telescope, DraftingCompass, BookOpen];
+
+function NightSky() {
+  return (
+    <div className="exam-night" aria-hidden="true">
+      <svg viewBox="0 0 520 340" fill="none" className="star-trails">
+        <g transform="translate(321 123)" strokeLinecap="round">
+          {Array.from({ length: 104 }, (_, i) => {
+            const radius = 13 + ((i * 71) % 329);
+            const length = radius * (0.1 + ((i * 23) % 40) / 100);
+            return (
+              <circle
+                key={i}
+                r={radius}
+                transform={`rotate(${i * 137.508})`}
+                stroke={i % 5 === 0 ? "#ffe1a0" : "#d4e5ff"}
+                opacity={0.14 + (i % 7) * 0.07}
+                strokeWidth={i % 9 === 0 ? 1.4 : 0.7}
+                strokeDasharray={`${length} 2500`}
+              />
+            );
+          })}
+          <circle r="2" fill="#ffefcb" />
+          <path d="M-10 0H10M0 -10V10" stroke="#ffe0a6" strokeWidth=".8" />
+        </g>
+      </svg>
+      <Horizon />
+    </div>
+  );
+}
+
 export type Mark = { id: string; grade: string };
 export function Exam({
   attempt,
@@ -26,6 +67,7 @@ export function Exam({
 }) {
   const [value, type] = useState("");
   const e = ui.exam;
+  const quiet = useReducedMotion();
   function begin() {
     change({ items: examSet(), answers: [], done: false });
     window.scrollTo(0, 0);
@@ -33,23 +75,41 @@ export function Exam({
   }
   if (!attempt)
     return (
-      <section className="exam">
-        <h1>{e.title}</h1>
-        <p>{e.intro}</p>
-        <div className="exam-grid">
-          {ui.training.modes.map((label, i) => (
-            <div className="panel" key={label}>
-              <strong>{e.part(i + 1)}</strong>
-              <h3>{label}</h3>
-              <p>{e.details[i]}</p>
-            </div>
-          ))}
+      <section className="exam exam-intro">
+        <div className="exam-cover">
+          <NightSky />
+          <div className="exam-copy">
+            <div className="exam-kicker">{e.overview}</div>
+            <h1>{e.title}</h1>
+            <p>{e.intro}</p>
+            <button className="primary" onClick={begin} disabled={!ready}>
+              {e.start}
+              <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
-        <button className="primary" onClick={begin} disabled={!ready}>
-          {e.start}
-          <ArrowRight size={18} />
-        </button>
-        <p className="muted mt-4">{e.note}</p>
+        <ol className="exam-parts">
+          {ui.training.modes.map((label, i) => {
+            const Icon = icons[i];
+            return (
+              <li key={label}>
+                <div className="exam-kicker">
+                  <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
+                  {e.part(i + 1)}
+                </div>
+                <h2>{label}</h2>
+                <p>{e.details[i]}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <details className="exam-rules">
+          <summary>
+            {e.scoring}
+            <ChevronDown size={16} aria-hidden="true" />
+          </summary>
+          <p>{e.note}</p>
+        </details>
       </section>
     );
   const { items, answers, done } = attempt;
@@ -108,11 +168,13 @@ export function Exam({
                   item.map ? units[topicIndex(item)].title : item.title,
                 )}
               </summary>
-              {item.region && <Field q={item} answer={answer} choose={() => {}} reveal />}
+              {(item.region || item.sky) && (
+                <Field q={item} answer={answer} choose={() => {}} reveal />
+              )}
               {item.map && <Sky code={item.map} turn={(items.indexOf(item) + 1) * 0.39} />}
               <p>{e.yours(answer || ui.answer.unknown)}</p>
               <b>{ui.answer.feedback(ui.answer.miss, item.answers[0], item.unit)}</b>
-              <p>{item.explain}</p>
+              <p>{explanation(item)}</p>
               <div className="actions">
                 <button onClick={() => learn(topicIndex(item))}>{e.explain}</button>
                 <button onClick={() => practice(item)}>{e.retry}</button>
@@ -126,41 +188,112 @@ export function Exam({
       </section>
     );
   }
+  const map = !!(q.region || q.map || q.sky);
+  const title = q.blindTitle ?? q.title;
   return (
-    <section className="exam exam-task">
-      <div className="study-label">
-        {ui.format.pair(ui.training.modes[q.mode], ui.format.count(index + 1, items.length))}
+    <section className="exam-task">
+      <h1 className="sr-only">{e.title}</h1>
+      <div className="exam-steps">
+        {ui.training.modes.map((label, i) => {
+          const Icon = i < q.mode ? Check : icons[i];
+          return (
+            <div
+              key={label}
+              aria-current={i === q.mode ? "step" : undefined}
+              data-complete={i < q.mode}
+            >
+              <div>
+                <Icon size={16} aria-hidden="true" />
+                <span>{label}</span>
+              </div>
+              <div className="exam-ticks" aria-hidden="true">
+                {items.map(
+                  (item, k) =>
+                    item.mode === i && (
+                      <i
+                        key={item.id}
+                        className={k === index ? "current" : k < index ? "answered" : ""}
+                      />
+                    ),
+                )}
+              </div>
+            </div>
+          );
+        })}
       </div>
-      <progress max={items.length} value={index} aria-label={ui.training.progress} />
-      <h2>{q.blindTitle ?? q.title}</h2>
-      {q.region && <Field key={q.id} q={q} answer={value} choose={type} reveal={false} />}
-      {q.map && <Sky key={q.id} code={q.map} turn={(index + 1) * 0.39} showLines={false} />}
-      <form
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (value.trim()) advance(value);
-        }}
+      <motion.div
+        key={index}
+        initial={quiet ? false : { opacity: 0, y: 5 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.26 }}
+        className={map ? (q.map ? "work map-work star-field" : "work map-work") : "exam-paper"}
       >
-        <div className="field">
-          <input
+        {(q.region || q.sky) && (
+          <Field key={q.id} q={q} answer={value} choose={type} reveal={false} />
+        )}
+        {q.map && (
+          <Sky
             key={q.id}
-            aria-label={ui.answer.label}
-            placeholder={q.region ? e.marker : ui.answer.placeholder}
-            autoComplete="off"
-            inputMode={q.unit || q.region ? "decimal" : "text"}
-            value={value}
-            onChange={(event) => type(event.target.value)}
+            title={q.blindTitle ?? q.title}
+            code={q.map}
+            turn={(index + 1) * 0.39}
+            showLines={false}
           />
-          {q.unit && <span>{q.unit}</span>}
+        )}
+        <div className="task">
+          <div className="question-label" aria-live="polite">
+            {e.question}
+            <i />
+            {ui.format.count(index + 1, items.length)}
+          </div>
+          <h2 className={title.length > 75 ? "long" : ""}>{title}</h2>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (value.trim()) advance(value);
+            }}
+          >
+            <label className="answerlabel" htmlFor="exam-answer">
+              {q.unit ? ui.training.number : ui.answer.label}
+            </label>
+            <div className="field">
+              <input
+                key={q.id}
+                id="exam-answer"
+                placeholder={
+                  q.sky?.kind === "locate"
+                    ? ui.sky.letter
+                    : q.sky?.kind === "navigate"
+                      ? ui.sky.compass
+                      : q.region
+                        ? e.marker
+                        : q.unit
+                          ? ui.training.numberPlaceholder
+                          : ui.answer.placeholder
+                }
+                autoComplete="off"
+                inputMode={q.unit || q.region ? "decimal" : "text"}
+                value={value}
+                onChange={(event) => type(event.target.value)}
+              />
+              {q.unit && <span>{q.unit}</span>}
+            </div>
+            <button className="primary" disabled={!ready || !value.trim()}>
+              {index === items.length - 1 ? e.finish : e.next}
+              <ArrowRight size={18} />
+            </button>
+            <button
+              className="exam-skip"
+              type="button"
+              disabled={!ready}
+              onClick={() => advance("")}
+            >
+              <SkipForward size={15} aria-hidden="true" />
+              {e.skip}
+            </button>
+          </form>
         </div>
-        <button className="primary" disabled={!ready || !value.trim()}>
-          {index === items.length - 1 ? e.finish : e.next}
-          <ArrowRight size={18} />
-        </button>
-        <button className="mt-4" type="button" disabled={!ready} onClick={() => advance("")}>
-          {e.skip}
-        </button>
-      </form>
+      </motion.div>
     </section>
   );
 }

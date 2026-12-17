@@ -7,10 +7,10 @@ import { ui } from "../i18n/index.ts";
 const key = "ak1-theme";
 const scheme = "(prefers-color-scheme: dark)";
 const modes = {
-  system: { label: ui.theme.system, Icon: Monitor },
-  light: { label: ui.theme.light, Icon: Sun },
-  dark: { label: ui.theme.dark, Icon: Moon },
-};
+  system: { label: ui.theme.system, Icon: Monitor, next: "light" },
+  light: { label: ui.theme.light, Icon: Sun, next: "dark" },
+  dark: { label: ui.theme.dark, Icon: Moon, next: "system" },
+} as const;
 type Mode = keyof typeof modes;
 function modeOf(value: string | null): Mode {
   return value === "dark" || value === "light" ? value : "system";
@@ -44,31 +44,25 @@ export default function ThemeSwitch() {
     if (mode === "system") system.addEventListener("change", refresh);
     return () => system.removeEventListener("change", refresh);
   }, [mode]);
-  const { Icon, label } = modes[mode];
+  const { Icon, label, next } = modes[mode];
+  const title = ui.theme.title(label, modes[next].label);
   return (
-    <div className="theme-switch">
+    <button
+      type="button"
+      className="theme-switch"
+      aria-label={title}
+      title={title}
+      onClick={() => {
+        apply(next);
+        setMode(next);
+        try {
+          localStorage.setItem(key, next);
+        } catch {
+          /* Volba platí do obnovení stránky. */
+        }
+      }}
+    >
       <Icon key={mode} size={19} aria-hidden="true" />
-      <select
-        aria-label={ui.theme.label}
-        title={ui.theme.title(label)}
-        value={mode}
-        onChange={(e) => {
-          const next = modeOf(e.target.value);
-          apply(next);
-          setMode(next);
-          try {
-            localStorage.setItem(key, next);
-          } catch {
-            /* Volba platí do obnovení stránky. */
-          }
-        }}
-      >
-        {Object.entries(modes).map(([id, item]) => (
-          <option key={id} value={id}>
-            {item.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    </button>
   );
 }

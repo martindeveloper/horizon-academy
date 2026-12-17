@@ -1,6 +1,7 @@
 "use client";
 import {
   ArrowRight,
+  Telescope,
   Shuffle,
   Map as MapIcon,
   Dices,
@@ -18,11 +19,11 @@ import {
 import { motion, useReducedMotion, MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 
-import { atlas, deck, type Q } from "../content/deck";
+import { atlas, constellation, deck, skills, type Q } from "../content/deck";
 import topics from "../content/learn.json";
 import lessons from "../content/lessons.json";
 import { ui } from "../i18n/index.ts";
-import { Mark, Plate, Horizon } from "./Atlas";
+import { Mark, Plate } from "./Atlas";
 import Backup from "./Backup";
 import { units, draw, status, topicIndex } from "./course";
 import { Exam, type Mark as GradeMark } from "./Exam";
@@ -31,6 +32,7 @@ import Learn from "./Learn";
 import { navigate, readView } from "./navigation";
 import { storageKey, readProgress, type Grades } from "./progress";
 import { fits, update } from "./review.mjs";
+import { assignment } from "./schedule";
 import { remember, recover, type Attempt } from "./session";
 import Sky from "./Sky";
 import ThemeSwitch from "./ThemeSwitch";
@@ -72,28 +74,12 @@ function ModeGlyph({ index }: { index: number }) {
   return <Glyph size={18} strokeWidth={1.75} aria-hidden="true" />;
 }
 function subset(m: number, l: number) {
+  if (m >= 5) return deck.filter((x) => x.sky?.kind === skills[m - 5]);
   if (m === 3) return deck.filter((x) => x.region);
   if (m === 4) return deck.filter((x) => x.variant);
   return deck.filter((x) => (m < 0 || m === x.mode) && (!l || l === x.lesson));
 }
 
-function assignment(pool: Q[], grades: Grades, now: number, skip: string, round: number) {
-  const rank = (q: Q) => {
-    const g = grades[q.id];
-    if (!g) return 0;
-    if (g.due <= now) return g.due - now - 1;
-    return g.due - now;
-  };
-  const available = pool.filter((x) => x.id !== skip || pool.length === 1);
-  const pick = (ls: Q[]) => ls.toSorted((a, b) => rank(a) - rank(b))[0];
-  if (!available.length) return undefined;
-  const mixed = new Set(pool.map((q) => q.mode)).size === 3;
-  if (mixed) {
-    const next = pick(available.filter((q) => q.mode === round % 3));
-    if (next && rank(next) <= 0) return next;
-  }
-  return pick(available);
-}
 function Bar({ value, max }: { value: number; max: number }) {
   const quiet = useReducedMotion();
   return (
@@ -129,7 +115,8 @@ export default function Home() {
     [mode, setMode] = useState(-1),
     [lesson, setLesson] = useState(0);
   const [grades, save] = useState<Grades>({}),
-    [q, setQ] = useState<Q>(deck[0]);
+    [activeQuestion, setQ] = useState<Q | null>(null);
+  const q = activeQuestion ?? deck[0];
   const [answer, type] = useState(""),
     [hint, show] = useState(false),
     [result, setResult] = useState(""),
@@ -158,9 +145,7 @@ export default function Home() {
       const selectedMode = view.mode ?? -1,
         selectedLesson = view.lesson ?? 0;
       const question =
-        view.question ??
-        assignment(subset(selectedMode, selectedLesson), g, Date.now(), "", 0) ??
-        deck[0];
+        view.question ?? assignment(subset(selectedMode, selectedLesson), g, Date.now()) ?? deck[0];
       setMode(selectedMode);
       setLesson(selectedLesson);
       const currentTask = draw(question);
@@ -210,6 +195,10 @@ export default function Home() {
   function setTab(target: number) {
     if (target === tab) return;
     window.scrollTo(0, 0);
+    if (target === 0 && !activeQuestion) {
+      start(mode, lesson);
+      return;
+    }
     if (target === 4) {
       learn(suggestedTopic(grades));
       return;
@@ -217,8 +206,8 @@ export default function Home() {
     changeTab(target);
     navigate({ tab: target, mode, lesson, question: q });
   }
-  function start(m: number, l = 0, selected?: Q, r = 0, skip = "") {
-    const choice = selected ?? assignment(subset(m, l), grades, Date.now(), skip, r);
+  function start(m: number, l = 0, selected?: Q, r = 0, previous?: Q) {
+    const choice = selected ?? assignment(subset(m, l), grades, Date.now(), previous);
     if (!choice) return;
     window.scrollTo(0, 0);
     const next = draw(choice);
@@ -233,12 +222,13 @@ export default function Home() {
     count(r);
     tick(Date.now());
   }
-  function practice(index: number) {
+  function practice(index: number, selected?: Q) {
+    if (selected?.sky) return start(5 + skills.indexOf(selected.sky.kind), 0, selected);
     const unit = units[index];
     const pool = deck.filter((item) => item.topic === unit.question.id);
     const task =
       pool.find((item) => (item.variant || item.region) && !grades[item.id]) ??
-      assignment(pool, grades, Date.now(), unit.question.id, 0) ??
+      assignment(pool, grades, Date.now(), unit.question) ??
       unit.question;
     start(-1, task.lesson, task);
   }
@@ -279,20 +269,24 @@ export default function Home() {
   const current = lessons.find((l) => l.number === q.lesson);
 
   const blind = !!q.map && (grades[q.id]?.attempts ?? 0) - (result ? 1 : 0) > 0;
+  const figure = constellation(q);
+  const isMap = !!figure;
   const prompt = blind ? (q.blindTitle ?? q.title) : q.title;
   const highlight = q.emphasis ? prompt.indexOf(q.emphasis) : -1;
   const active = lesson
     ? lessons.find((l) => l.number === lesson)?.title
     : mode < 0
       ? ui.training.mixed
-      : filters[mode];
+      : mode >= 5
+        ? ui.sky.skills[skills[mode - 5]]
+        : filters[mode];
   return (
     <MotionConfig reducedMotion="user">
       <header>
         <div className="wrap bar">
           <button className="brand" onClick={() => start(-1)}>
             <Mark />
-            {ui.brand.name} <span>{ui.brand.code}</span>
+            {ui.brand.name}
           </button>
           <nav>
             {tabs.map(({ id: i, label, Icon }) => {
@@ -324,9 +318,9 @@ export default function Home() {
           </div>
         </div>
       </header>
-      <motion.main key={tab} {...rise} className="wrap">
+      <motion.main key={tab} {...(ready ? rise : {})} className="wrap">
         {notice && <output className="notice block">{notice}</output>}
-        {tab === 0 && (
+        {tab === 0 && activeQuestion && (
           <>
             <h1 className="sr-only">{ui.training.title}</h1>
             <div className="modebar">
@@ -336,12 +330,12 @@ export default function Home() {
                     key={t}
                     aria-label={t}
                     title={t === ui.exam.random ? ui.exam.randomHelp : undefined}
-                    aria-pressed={!lesson && mode === i - 1}
+                    aria-pressed={!lesson && (mode >= 5 ? 0 : mode) === i - 1}
                     onClick={() => start(i - 1)}
                   >
-                    {!lesson && mode === i - 1 && (
+                    {!lesson && (mode >= 5 ? 0 : mode) === i - 1 && (
                       <motion.span
-                        className="mode-lens"
+                        className="mode-marker"
                         layoutId={quiet ? undefined : "mode-selection"}
                         transition={{
                           type: "spring",
@@ -381,23 +375,37 @@ export default function Home() {
                 </button>
               </div>
             </div>
+            {!lesson && (mode === 0 || mode >= 5) && (
+              <fieldset className="sky-skills" aria-label={ui.sky.study}>
+                <button aria-pressed={mode === 0} onClick={() => start(0)}>
+                  {ui.sky.allSkills}
+                </button>
+                {skills.map((k, i) => (
+                  <button key={k} aria-pressed={mode === 5 + i} onClick={() => start(5 + i)}>
+                    {ui.sky.skills[k]}
+                  </button>
+                ))}
+              </fieldset>
+            )}
             {lesson > 0 && (
               <button className="selected" onClick={() => setTab(1)}>
                 {ui.lessons.selected(lesson, active ?? "")}
               </button>
             )}
             <motion.section
-              className={q.map ? "work star-field" : "work"}
+              className={
+                q.map ? "work map-work star-field" : q.region || q.sky ? "work map-work" : "work"
+              }
               key={q.id + ":" + round}
               {...rise}
             >
-              {q.map && <Horizon />}
-              {q.region ? (
+              {q.region || q.sky ? (
                 <Field q={q} answer={answer} choose={type} reveal={!!result} guide={hint} />
               ) : q.map ? (
                 <Sky
                   showLines={!blind || hint || !!result}
                   key={q.id + ":" + round}
+                  title={prompt}
                   code={q.map}
                   turn={((grades[q.id]?.attempts ?? 0) - (result ? 1 : 0)) * 0.46}
                 />
@@ -412,7 +420,7 @@ export default function Home() {
                 <div className="question-label">
                   <span>{String(round + 1).padStart(2, "0")}</span>
                   <i />
-                  {modes[q.mode]}
+                  {q.sky ? ui.sky.skills[q.sky.kind] : modes[q.mode]}
                 </div>
                 <h2 className={prompt.length > 75 ? "long" : ""}>
                   {q.emphasis && highlight >= 0 ? (
@@ -443,13 +451,17 @@ export default function Home() {
                         autoComplete="off"
                         inputMode={q.unit ? "decimal" : "text"}
                         placeholder={
-                          q.region
-                            ? ui.exam.marker
-                            : q.map
-                              ? ui.training.mapPlaceholder
-                              : q.unit
-                                ? ui.training.numberPlaceholder
-                                : ui.answer.placeholder
+                          q.sky?.kind === "locate"
+                            ? ui.sky.letter
+                            : q.sky?.kind === "navigate"
+                              ? ui.sky.compass
+                              : q.region
+                                ? ui.exam.marker
+                                : q.map
+                                  ? ui.training.mapPlaceholder
+                                  : q.unit
+                                    ? ui.training.numberPlaceholder
+                                    : ui.answer.placeholder
                         }
                         value={answer}
                         onChange={(e) => type(e.target.value)}
@@ -511,19 +523,61 @@ export default function Home() {
                             : result === "help"
                               ? ui.answer.help
                               : ui.answer.ok,
-                          q.answers[0],
+                          q.sky?.name ? ui.sky.answerStar(q.answers[0], q.sky.name) : q.answers[0],
                           q.unit,
                         )}
                       </b>
-                      <p>{q.explain}</p>
-                      <small>{ui.lessons.source(q.lesson, q.source)}</small>
+                      {isMap ? (
+                        q.region && <span className="map-answer">{figure.name}</span>
+                      ) : (
+                        <>
+                          <p>{q.explain}</p>
+                          <small>{ui.lessons.source(q.lesson, q.source)}</small>
+                        </>
+                      )}
                     </div>
                     <button
                       className="primary"
-                      onClick={() => start(mode, lesson, undefined, round + 1, q.id)}
+                      onClick={() => start(mode, lesson, undefined, round + 1, q)}
                     >
                       {ui.training.next} <ArrowRight size={18} />
                     </button>
+                    {figure && (
+                      <div className="observing-note">
+                        <div className="note-label">
+                          <Telescope size={16} aria-hidden="true" />
+                          {q.sky ? ui.sky.skills[q.sky.kind] : ui.sky.observe}
+                        </div>
+                        <p>{q.sky ? q.explain : q.hint}</p>
+                        <details
+                          onToggle={(event) => {
+                            const details = event.currentTarget;
+                            if (details.open)
+                              details.scrollIntoView({
+                                block: "nearest",
+                                behavior: quiet ? "instant" : "smooth",
+                              });
+                          }}
+                        >
+                          <summary>
+                            {ui.sky.more}
+                            <ChevronRight size={14} aria-hidden="true" />
+                          </summary>
+                          {!q.sky && <p>{q.explain}</p>}
+                          <dl>
+                            <div>
+                              <dt>{ui.sky.latin}</dt>
+                              <dd>{ui.format.pair(figure.latin, figure.question.map!)}</dd>
+                            </div>
+                            <div>
+                              <dt>{ui.sky.genitive}</dt>
+                              <dd>{figure.genitive}</dd>
+                            </div>
+                          </dl>
+                          <small>{ui.lessons.source(q.lesson, q.source)}</small>
+                        </details>
+                      </div>
+                    )}
                     <button className="mt-4" onClick={() => learn(topicIndex(q), 1)}>
                       {ui.exam.explain}
                       <ChevronRight size={15} />
@@ -584,49 +638,56 @@ export default function Home() {
         )}
         {tab === 1 && (
           <>
-            <h1>{ui.nav.lessons}</h1>
+            <h1 className="lessons-title">{ui.nav.lessons}</h1>
             <p>{ui.lessons.description}</p>
-            <div className="mt-7 grid gap-3 md:grid-cols-2">
+            <div className="lesson-list">
               {lessons.map((l) => {
                 const pool = subset(-1, l.number);
                 const first = units.findIndex((t) => t.question.lesson === l.number);
                 const next = units.findIndex(
                   (t) => t.question.lesson === l.number && status(grades, t.question) < 3,
                 );
+                const seen = stats(pool).seen;
+                const available = pool.length > 0;
                 return (
                   <div className="chapter-row" key={l.id}>
                     <button
-                      className="row"
-                      disabled={!pool.length}
+                      className="chapter-open"
+                      disabled={!available}
+                      title={available ? (first < 0 ? ui.nav.training : ui.exam.from) : undefined}
                       onClick={() =>
                         first < 0 ? start(-1, l.number) : learn(next < 0 ? first : next)
                       }
                     >
-                      <strong>{String(l.number).padStart(2, "0")}</strong>
+                      <span className="chapter-number">{String(l.number).padStart(2, "0")}</span>
                       <span>
                         {l.title}
                         <small>
-                          {pool.length
-                            ? ui.lessons.attempted(stats(pool).seen, pool.length)
-                            : ui.lessons.pending}
+                          {available && (
+                            <span className="chapter-meter" aria-hidden="true">
+                              <span style={{ width: (100 * seen) / pool.length + "%" }} />
+                            </span>
+                          )}
+                          {available ? ui.lessons.attempted(seen, pool.length) : ui.lessons.pending}
                         </small>
                       </span>
-                      <ChevronRight size={18} />
                     </button>
-                    {!!pool.length && (
-                      <div className="actions">
-                        <button onClick={() => learn(next < 0 ? first : next)} disabled={first < 0}>
-                          {ui.exam.from}
-                        </button>
-                        <button onClick={() => start(-1, l.number)}>{ui.nav.training}</button>
-                      </div>
+                    {available && first >= 0 && (
+                      <button
+                        className="chapter-practice"
+                        aria-label={ui.format.pair(ui.nav.training, l.title)}
+                        onClick={() => start(-1, l.number)}
+                      >
+                        <Target size={15} strokeWidth={1.6} aria-hidden="true" />
+                        {ui.nav.training}
+                      </button>
                     )}
                   </div>
                 );
               })}
             </div>
-            <h2 className="mt-10">{ui.lessons.atlas}</h2>
-            <div className="mt-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <h2 className="atlas-title">{ui.lessons.atlas}</h2>
+            <div className="atlas-list mt-5 grid sm:grid-cols-2 lg:grid-cols-3">
               {atlas.map(({ question, name, latin, stars }) => (
                 <button
                   key={question.id}
@@ -637,7 +698,7 @@ export default function Home() {
                 >
                   <strong>{question.map}</strong>
                   <span>
-                    {ui.format.pair(name, latin)}
+                    {name === latin ? name : ui.format.pair(name, latin)}
                     <small>{stars || ui.lessons.shape}</small>
                   </span>
                 </button>
@@ -710,11 +771,12 @@ export default function Home() {
             ready={ready}
             onChange={(g) => {
               changeAttempt(null);
+              count(0);
               restore(g);
               setResult("");
               type("");
               show(false);
-              setQ(draw(assignment(subset(mode, lesson), g, Date.now(), "", 0) ?? deck[0]));
+              setQ(draw(assignment(subset(mode, lesson), g, Date.now()) ?? deck[0]));
             }}
           />
         )}

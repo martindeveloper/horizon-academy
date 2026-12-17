@@ -1,12 +1,15 @@
 import { ArrowRight, Check, LockKeyhole } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
+import { deck, skills, type Q, type Skill, explanation } from "../content/deck";
 import lessons from "../content/lessons.json";
 import { ui } from "../i18n/index.ts";
 import { Plate } from "./Atlas";
-import { units as modules, status } from "./course";
+import { units as modules, status, draw } from "./course";
+import Field from "./Field";
 import Models from "./Models";
+import { movable, permutations, predictionOrder } from "./order";
 import type { Grades } from "./progress";
 import { fits } from "./review.mjs";
 import Sky from "./Sky";
@@ -18,7 +21,7 @@ type Props = {
   grades: Grades;
   ready: boolean;
   record: (id: string, grade: string) => boolean;
-  practice: (index: number) => void;
+  practice: (index: number, selected?: Q) => void;
   exam: () => void;
 };
 export default function Learn(props: Props) {
@@ -73,21 +76,30 @@ export default function Learn(props: Props) {
               ))}
             </select>
             <div className="syllabus">
-              {options.map(({ m: item, i }) => (
-                <button key={item.question.id} aria-pressed={i === index} onClick={() => select(i)}>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="unit-name">
-                    {item.title}
-                    <small>{ui.exam.levels[status(grades, item.question)]}</small>
-                  </span>
-                  <Check
-                    size={16}
-                    className={passed(item) ? undefined : "invisible"}
-                    aria-hidden={!passed(item)}
-                    aria-label={ui.results.independent}
-                  />
-                </button>
-              ))}
+              {options.map(({ m: item, i }) => {
+                const level = status(grades, item.question);
+                const label = ui.exam.levels[level];
+                return (
+                  <button
+                    key={item.question.id}
+                    aria-pressed={i === index}
+                    onClick={() => select(i)}
+                  >
+                    <span>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="unit-name">
+                      {item.title}
+                      {level !== 0 && <small>{label}</small>}
+                    </span>
+                    {level === 0 ? (
+                      <span className="unread-dot" title={label}>
+                        <span className="sr-only">{label}</span>
+                      </span>
+                    ) : passed(item) ? (
+                      <Check size={16} aria-hidden="true" />
+                    ) : null}
+                  </button>
+                );
+              })}
             </div>
           </div>
           <div className="topic-glass" aria-hidden={!concealed}>
@@ -174,21 +186,14 @@ function Lesson({
               )}
             </div>
             <h2>{item.prompt}</h2>
-            <div className="choices">
-              {item.choices.map((choice, i) => (
-                <button
-                  key={choice}
-                  onClick={() => {
-                    pick(i);
-                    if (ready && !grades[q.id]) record(q.id, "seen");
-                    select(index, 1);
-                  }}
-                >
-                  <span>{String.fromCharCode(65 + i)}</span>
-                  {choice}
-                </button>
-              ))}
-            </div>
+            <Prediction
+              item={item}
+              onPick={(i) => {
+                pick(i);
+                if (ready && !grades[q.id]) record(q.id, "seen");
+                select(index, 1);
+              }}
+            />
             <small>{ui.learn.ungraded}</small>
             <details className="goal">
               <summary>{ui.exam.goal}</summary>
@@ -245,6 +250,7 @@ function Lesson({
                 <button className="mt-3" onClick={() => toggle(!lines)}>
                   {lines ? ui.sky.hide : ui.sky.show}
                 </button>
+                <SkyLab key={q.id} topic={q.id} train={(task) => practice(index, task)} />
               </>
             )}
             <small>{item.source}</small>
@@ -257,7 +263,14 @@ function Lesson({
         {step === 2 && (
           <>
             <h2>{q.blindTitle ?? q.title}</h2>
-            {q.map && <Sky code={q.map} turn={0.85} showLines={hint || !!result} />}
+            {q.map && (
+              <Sky
+                title={q.blindTitle ?? q.title}
+                code={q.map}
+                turn={0.85}
+                showLines={hint || !!result}
+              />
+            )}
             {!result ? (
               <form
                 onSubmit={(e) => {
@@ -304,7 +317,7 @@ function Lesson({
                       q.unit,
                     )}
                   </b>
-                  <p>{q.explain}</p>
+                  <p>{explanation(q)}</p>
                 </div>
                 {grades[q.id] && (
                   <small>
@@ -345,5 +358,106 @@ function Lesson({
         )}
       </motion.div>
     </article>
+  );
+}
+
+function SkyLab({ topic, train }: { topic: string; train: (task: Q) => void }) {
+  const [kind, pick] = useState<Skill>("bright");
+  const [answer, choose] = useState("");
+  const [revealed, reveal] = useState(false);
+  const [tasks] = useState(() => deck.filter((q) => q.topic === topic && q.sky).map(draw));
+  const task = tasks.find((q) => q.sky?.kind === kind);
+  if (!task) return null;
+  return (
+    <section className="sky-lab">
+      <h3>{ui.sky.study}</h3>
+      <fieldset className="sky-skills" aria-label={ui.sky.study}>
+        {skills.map((k) => (
+          <button
+            type="button"
+            key={k}
+            aria-pressed={kind === k}
+            onClick={() => {
+              pick(k);
+              reveal(false);
+              choose("");
+            }}
+          >
+            {ui.sky.skills[k]}
+          </button>
+        ))}
+      </fieldset>
+      <p>{task.title}</p>
+      <Field
+        key={task.id}
+        q={task}
+        answer={answer}
+        choose={choose}
+        reveal={revealed}
+        guide={kind === "bright"}
+      />
+      {revealed ? (
+        <div aria-live="polite">
+          <strong>
+            {task.sky?.name ? ui.sky.answerStar(task.answers[0], task.sky.name) : task.answers[0]}
+          </strong>
+          <p>{task.explain}</p>
+          <small>{task.source}</small>
+        </div>
+      ) : (
+        <button onClick={() => reveal(true)}>{ui.sky.reveal}</button>
+      )}
+      <button className="study-practice" onClick={() => train(deck.find((q) => q.id === task.id)!)}>
+        {ui.sky.trySkill} <ArrowRight size={16} />
+      </button>
+    </section>
+  );
+}
+
+function Prediction({
+  item,
+  onPick,
+}: {
+  item: (typeof modules)[number];
+  onPick: (index: number) => void;
+}) {
+  const key = "ak1-prediction-" + item.question.id;
+  const [seed] = useState(() => {
+    const count = permutations(movable(item));
+    try {
+      const saved = sessionStorage.getItem(key);
+      const n = Number(saved);
+      if (saved !== null && Number.isSafeInteger(n) && n >= 0 && n < count) return n;
+    } catch {
+      /* Bez úložiště zůstane pořadí stabilní do opuštění stránky. */
+    }
+    return Math.floor(Math.random() * count);
+  });
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(key, String(seed));
+    } catch {
+      /* Úložiště není dostupné. */
+    }
+  }, [key, seed]);
+  return (
+    <div className="choices">
+      {predictionOrder(item, seed).map((original, position) => (
+        <button
+          key={original}
+          onClick={() => {
+            try {
+              sessionStorage.removeItem(key);
+            } catch {
+              /* Úložiště není dostupné. */
+            }
+            onPick(original);
+          }}
+        >
+          <span>{String.fromCharCode(65 + position)}</span>
+          {item.choices[original]}
+        </button>
+      ))}
+    </div>
   );
 }

@@ -1,9 +1,11 @@
 import { Minus, Plus, RotateCw } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { ui } from "../i18n/index.ts";
-import { Horizon } from "./Atlas";
+import Cinema from "./Cinema";
+import { anchors, projection } from "./skyGeometry";
+import { starlight } from "./starlight";
 type Line = { id: string; geometry: { coordinates: number[][][] } };
 type Star = {
   properties: { mag: number; bv: string };
@@ -13,19 +15,71 @@ let catalog: Promise<[{ features: Line[] }, { features: Star[] }]> | undefined;
 export default function Sky({
   code,
   turn = 0,
+  title = ui.sky.title,
   showLines = true,
 }: {
   code: string;
   turn?: number;
+  title?: string;
   showLines?: boolean;
+}) {
+  const [angle, rotate] = useState(turn);
+  const [zoom, scale] = useState(1);
+  const controls = (
+    <>
+      {[Minus, Plus, RotateCw].map((Icon, i) => (
+        <button
+          key={i}
+          type="button"
+          disabled={(i === 0 && zoom <= 0.35) || (i === 1 && zoom >= 2)}
+          title={ui.sky.controls[i]}
+          onClick={() =>
+            i === 2
+              ? rotate((a) => a + 0.55)
+              : scale((z) =>
+                  Math.min(2, Math.max(0.35, Math.round((z + (i ? 0.2 : -0.2)) * 100) / 100)),
+                )
+          }
+        >
+          <Icon />
+        </button>
+      ))}
+    </>
+  );
+  const view = { code, angle, zoom, showLines };
+  return (
+    <SkyScene
+      {...view}
+      controls={
+        <>
+          {controls}
+          <Cinema title={title}>
+            <SkyScene {...view} controls={controls} />
+          </Cinema>
+        </>
+      }
+    />
+  );
+}
+
+function SkyScene({
+  code,
+  angle,
+  zoom,
+  showLines,
+  controls,
+}: {
+  code: string;
+  angle: number;
+  zoom: number;
+  showLines: boolean;
+  controls: ReactNode;
 }) {
   const quiet = useReducedMotion();
   const camera = useMotionValue(1);
   const [lines, setLines] = useState<number[][][]>([]);
   const ref = useRef<HTMLCanvasElement>(null);
-  const [angle, rotate] = useState(turn),
-    [zoom, scale] = useState(1),
-    [error, fail] = useState(false);
+  const [error, fail] = useState(false);
   useEffect(() => {
     if (quiet) camera.jump(zoom);
     else animate(camera, zoom, { duration: 0.34, ease: [0.22, 1, 0.36, 1] });
@@ -45,39 +99,12 @@ export default function Sky({
         if (!alive) return;
         const group = constellations.features.find((l) => l.id === code)!;
         const points = group.geometry.coordinates.flat();
-        const rad = Math.PI / 180;
-        const mean = (fn: (p: number[]) => number) =>
-          points.reduce((s, p) => s + fn(p), 0) / points.length;
-        const ra = Math.atan2(
-          mean(([x]) => Math.sin(x * rad)),
-          mean(([x]) => Math.cos(x * rad)),
-        );
-        const de = mean((p) => p[1]) * rad;
-        // Stereografická projekce při pohledu zevnitř nebeské sféry
-        function project([x, y]: number[]) {
-          const r = x * rad - ra,
-            d = y * rad;
-          const k =
-            2 /
-            Math.max(
-              0.001,
-              1 + Math.sin(d) * Math.sin(de) + Math.cos(d) * Math.cos(de) * Math.cos(r),
-            );
-          const a = -k * Math.cos(d) * Math.sin(r),
-            b = k * (Math.sin(de) * Math.cos(d) * Math.cos(r) - Math.cos(de) * Math.sin(d));
-          return [
-            a * Math.cos(angle) - b * Math.sin(angle),
-            a * Math.sin(angle) + b * Math.cos(angle),
-          ];
-        }
-        // Projektujeme jen při změně výřezu nebo natočení. Při zoomu se mění jen měřítko.
-        const pts = points.map(project);
+        const centered = projection(anchors[code].focus, angle);
+        const pts = points.map(centered);
         const bounds = [0, 1].map((i) => {
-          const values = pts.map((p) => p[i]);
-          return [Math.min(...values), Math.max(...values)];
+          const extent = Math.max(...pts.map((point) => Math.abs(point[i])));
+          return [-extent, extent];
         });
-        const centered = (p: number[]) =>
-          project(p).map((v, i) => v - (bounds[i][0] + bounds[i][1]) / 2);
         const field = stars.features.map((s) => ({
           point: centered(s.geometry.coordinates),
           properties: s.properties,
@@ -130,29 +157,14 @@ export default function Sky({
           c.translate(cx, cy);
           c.scale(sc, sc);
           c.lineWidth = 0.6 / sc;
-          c.strokeStyle = "#adc3cc32";
+          c.strokeStyle = "#adc3cc16";
           c.stroke(grid);
           c.restore();
-          function dot(x: number, y: number, r: number, color: string) {
-            c.beginPath();
-            c.arc(x, y, r, 0, Math.PI * 2);
-            c.fillStyle = color;
-            c.fill();
-          }
           for (const s of field) {
             const x = cx + s.point[0] * sc,
               y = cy + s.point[1] * sc;
             if (x < 0 || y < 0 || x > width || y > h) continue;
-            const m = s.properties.mag,
-              r = Math.max(0.46, 2.4 - m * 0.38);
-            const color = +s.properties.bv > 1.1 ? "#ffdab1" : "#ecf5ff";
-            c.globalAlpha = Math.min(1, 1.35 - m * 0.16);
-            if (m < 3) {
-              c.shadowBlur = 14;
-              c.shadowColor = color;
-            }
-            dot(x, y, r, color);
-            c.shadowBlur = 0;
+            starlight(c, x, y, s.properties.mag, parseFloat(s.properties.bv));
           }
           c.globalAlpha = 1;
         }
@@ -174,8 +186,6 @@ export default function Sky({
   }, [code, angle, camera]);
   return (
     <div className="sky">
-      <Horizon />
-
       <canvas ref={ref} aria-label={showLines ? ui.sky.highlighted : ui.sky.plain} />
       {showLines && lines.length > 0 && (
         <motion.svg
@@ -193,9 +203,9 @@ export default function Sky({
               key={i}
               points={seg.map((p) => p.join(",")).join(" ")}
               fill="none"
-              stroke="#e2c07a"
+              stroke="#e8ca90ad"
               vectorEffect="non-scaling-stroke"
-              strokeWidth={1.4}
+              strokeWidth={1}
               strokeLinejoin="round"
               strokeLinecap="round"
               initial={quiet ? false : { pathLength: 0 }}
@@ -207,42 +217,11 @@ export default function Sky({
               }}
             />
           ))}
-          {lines.flat().map(([x, y], i) => (
-            <motion.circle
-              key={"point" + i}
-              cx={x}
-              cy={y}
-              fill="white"
-              stroke="#ffd88a52"
-              strokeWidth={3}
-              initial={quiet ? false : { r: 0 }}
-              animate={{ r: 3.3 }}
-              transition={{ duration: 0.28, delay: Math.min(i * 0.026, 0.4) }}
-            />
-          ))}
         </motion.svg>
       )}
       <span className="maplabel">{ui.sky.title}</span>
       {error && <p className="absolute top-1/2 left-5">{ui.sky.error}</p>}
-      <div className="tools">
-        {[Minus, Plus, RotateCw].map((Icon, i) => (
-          <button
-            key={i}
-            type="button"
-            disabled={(i === 0 && zoom <= 0.35) || (i === 1 && zoom >= 2)}
-            title={ui.sky.controls[i]}
-            onClick={() =>
-              i === 2
-                ? rotate((a) => a + 0.55)
-                : scale((z) =>
-                    Math.min(2, Math.max(0.35, Math.round((z + (i ? 0.2 : -0.2)) * 100) / 100)),
-                  )
-            }
-          >
-            <Icon />
-          </button>
-        ))}
-      </div>
+      <div className="tools">{controls}</div>
       <div
         className="direction"
         style={{ transform: "rotate(" + angle + "rad)" }}
@@ -251,7 +230,7 @@ export default function Sky({
         <span>{ui.sky.north}</span>
         <svg width="26" height="34" viewBox="0 0 26 34">
           <path d="M13 1L19 28L13 22L7 28Z" fill="#e2c07a" />
-          <path d="M13 5V31" stroke="#e2c07a" />
+          <path d="M13 5V31" stroke="#e8ca90ad" />
         </svg>
       </div>
     </div>

@@ -64,7 +64,8 @@ test("Zkouška má tři části, neopakuje téma a přežije obnovení", () => {
       [0, 1, 2].map((m) => items.filter((q) => q.mode === m).length),
       [4, 4, 4],
     );
-    assert.ok(items[0].region && items[1].region && items[2].map);
+    assert.ok(items[0].region && items[1].sky && items[2].map);
+    assert.notEqual(items[0].lesson, items[1].lesson);
     const current = { items, answers: ["1", "2"], done: false };
     remember(current);
     assert.deepEqual(recover(), current);
@@ -106,4 +107,11 @@ test("Při vybavování se převodní hodnoty ani názvy témat neukazují před
     const link = viewUrl(home, { tab: 4, topic, step: 2 });
     assert.match(link.pathname, /^\/learn\/recall\/\d+$/);
   }
+});
+
+test("Horizon Academy otevře i původní zálohy Astro AK1", () => {
+  const data = JSON.parse(encode({ ly: update(undefined, "ok", 123) }));
+  assert.equal(data.format, "horizon-academy");
+  const old = JSON.stringify({ ...data, format: "astro-ak1" });
+  assert.deepEqual(decode(old), decode(JSON.stringify(data)));
 });

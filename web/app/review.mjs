@@ -16,6 +16,9 @@ export function fits(value, answers, tolerance) {
 export function update(old, grade, now) {
   if (grade === "seen")
     return old ?? { grade, attempts: 0, correct: 0, streak: 0, due: now, retained: false };
+  // Další správná odpověď před termínem se započítá jen do statistik.
+  if (grade === "ok" && old?.grade === "ok" && now < old.due)
+    return { ...old, attempts: old.attempts + 1, correct: old.correct + 1 };
   const streak = grade === "ok" ? (old?.streak ?? 0) + 1 : 0;
   const retained =
     grade === "ok" && old?.grade === "ok" && (old.retained === true || old.due <= now);

@@ -1,11 +1,23 @@
 import { ui } from "../i18n/index.ts";
 import records from "./questions.json" with { type: "json" };
-
+import skyQuestions from "./sky-skills.json" with { type: "json" };
+export const skills = ["bright", "between", "navigate", "locate", "connect"] as const;
+export type Skill = (typeof skills)[number];
+export type SkyTask = {
+  kind: Skill;
+  code: string;
+  pins: number[];
+  ends?: string[];
+  bearing?: number;
+  highlight?: number[];
+  name?: string;
+};
 export type Q = {
   id: string;
   topic: string;
   number: number;
   region?: string;
+  sky?: SkyTask;
   variant?: { kind: string; values: number[] };
   seed?: number;
   lesson: number;
@@ -18,7 +30,7 @@ export type Q = {
   map?: string;
   blindTitle?: string;
   emphasis?: string;
-  atlas?: { name: string; latin: string; stars: string };
+  atlas?: { name: string; latin: string; genitive: string; stars: string };
   unit?: string;
   tolerance?: number;
 };
@@ -63,7 +75,26 @@ export function checkDeck(items: Q[]) {
   }
   return items;
 }
-export const deck = checkDeck(records);
+export const deck = checkDeck([
+  ...records,
+  ...skyQuestions.map((q) => {
+    const kind = skills.find((k) => k === q.sky.kind);
+    if (!kind || !q.sky.pins.length || q.topic !== "sky-" + q.sky.code)
+      throw new Error(ui.errors.data(q.id));
+    return { ...q, sky: { ...q.sky, kind } };
+  }),
+]);
 export const atlas = deck.flatMap((question) =>
   question.atlas ? [{ question, ...question.atlas }] : [],
 );
+
+export function constellation(q: Q) {
+  const code = q.map ?? q.region ?? q.sky?.code;
+  return code ? atlas.find((entry) => entry.question.map === code) : undefined;
+}
+export function explanation(q: Q) {
+  const entry = constellation(q);
+  return entry
+    ? ui.sky.fullExplanation(q.explain, entry.latin, entry.genitive, entry.question.map!)
+    : q.explain;
+}

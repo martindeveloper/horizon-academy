@@ -9,8 +9,8 @@ test("Čeština a desetinná čárka", () => {
 });
 test("Samostatný úspěch prodlouží interval, nápověda se nepočítá", () => {
   const a = update(null, "ok", 0),
-    b = update(a, "ok", 0);
-  assert.equal(b.due, 3 * 86400000);
-  assert.equal(update(b, "help", 0).correct, 2);
-  assert.equal(update(b, "miss", 0).due, 600000);
+    b = update(a, "ok", a.due);
+  assert.equal(b.due, a.due + 3 * 86400000);
+  assert.equal(update(b, "help", b.due).correct, 2);
+  assert.equal(update(b, "miss", b.due).due, b.due + 600000);
 });

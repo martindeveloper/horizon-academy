@@ -15,7 +15,8 @@
     ],
     "id": "scale",
     "goal": "Vybavit si délku jedné astronomické jednotky a převést AU na kilometry.",
-    "model": "au2"
+    "model": "au2",
+    "choiceOrder": "fixed"
   },
   {
     "question": "ly",
@@ -28,7 +29,8 @@
     "source": "AK1 · 1 · str. 4–7 · video 00:38:33",
     "solution": "Ještě ji vidíme. Informace o zhasnutí dorazí až za 15 let.",
     "id": "light-years",
-    "goal": "Rozlišit délku a čas a určit, jak dlouho k nám světlo letí."
+    "goal": "Rozlišit délku a čas a určit, jak dlouho k nám světlo letí.",
+    "choiceOrder": "fixed"
   },
   {
     "question": "parsec",
@@ -41,7 +43,8 @@
     "source": "AK1 · 1 · str. 4 · skripta Úvod str. 5–6 · video 00:40:38",
     "solution": "1 / 0,25 = 4 pc. Jeden parsek odpovídá asi 3,26 ly.",
     "id": "parsec",
-    "goal": "Z roční paralaxy určit vzdálenost hvězdy a převést ji na světelné roky."
+    "goal": "Z roční paralaxy určit vzdálenost hvězdy a převést ji na světelné roky.",
+    "choiceOrder": "fixed"
   },
   {
     "question": "clusters",
@@ -97,7 +100,8 @@
       ["4 × r", "6,25 %", 6.25, "1/4² = 1/16. Pozor na rozdíl mezi čtvrtinou a šestnáctinou."]
     ],
     "id": "gravity",
-    "goal": "Určit, jak se změní gravitační síla při změně vzdálenosti."
+    "goal": "Určit, jak se změní gravitační síla při změně vzdálenosti.",
+    "choiceOrder": "fixed"
   },
   {
     "question": "disk",
@@ -136,7 +140,8 @@
     "source": "AK1 · 2 · str. 6 a 12–13 · video 00:50:56 · Plaud 50:39",
     "solution": "Pokud plyn z disku zmizí dřív, než jádro dostatečně naroste, mohutný plynný obal už nezíská.",
     "id": "snow",
-    "goal": "Vysvětlit, jak led pomohl při vzniku plynných obrů."
+    "goal": "Vysvětlit, jak led pomohl při vzniku plynných obrů.",
+    "choiceOrder": "fixed"
   },
   {
     "question": "migration",
@@ -431,7 +436,8 @@
     "why": "Čím nižší je zdánlivá magnituda, tím jasnější se nám hvězda jeví. Sirius má zápornou magnitudu. Slabé hvězdy na hranici viditelnosti okem za dobrých podmínek mají kolem +6 mag.",
     "task": "Z města vidíš hvězdy do +3 mag. Uvidíš hvězdu s +4,5 mag?",
     "solution": "Ne. Je slabší než mez viditelnosti. Pod tmavou oblohou s mezí +6 mag by viditelná byla.",
-    "goal": "Hvězda A má +1 mag a B má −0,5 mag. Která je zdánlivě jasnější? Napiš A nebo B."
+    "goal": "Hvězda A má +1 mag a B má −0,5 mag. Která je zdánlivě jasnější? Napiš A nebo B.",
+    "choiceOrder": "fixed"
   },
   {
     "question": "inner",
@@ -467,7 +473,8 @@
     "source": "AK1 · 5 · str. 2–3, 14 · skripta Merkur 1–2 · video 00:15:59 · Plaud 15:46",
     "solution": "Záleží i na sklonu ekliptiky k obzoru. Při malém sklonu zůstává planeta nízko.",
     "id": "elongation",
-    "goal": "Jak nazýváme úhlovou vzdálenost planety od Slunce na obloze?"
+    "goal": "Jak nazýváme úhlovou vzdálenost planety od Slunce na obloze?",
+    "choiceOrder": "fixed"
   },
   {
     "question": "resonance",
@@ -536,7 +543,8 @@
       ["Ostatní", "≈ 1 %", 1, "100 − 21 − 78 = 1. V tomto zbytku dominuje argon."]
     ],
     "id": "air",
-    "goal": "Který plyn tvoří největší objemový podíl suchého vzduchu u zemského povrchu?"
+    "goal": "Který plyn tvoří největší objemový podíl suchého vzduchu u zemského povrchu?",
+    "choiceOrder": "fixed"
   },
   {
     "question": "year",
@@ -631,7 +639,8 @@
     ],
     "id": "gravity",
     "goal": "Rozlišit hmotnost a gravitační sílu a vybavit si gravitační zrychlení na Měsíci.",
-    "model": "gravity80"
+    "model": "gravity80",
+    "choiceOrder": "keepLast"
   },
   {
     "question": "perigee",
@@ -644,7 +653,8 @@
     "source": "AK1 · 7 · str. 2–3 · video 00:05:10 · Plaud 04:24",
     "solution": "406 / 363 ≈ 1,12. Úhlový průměr je přibližně o 12 % větší.",
     "id": "orbit",
-    "goal": "Jak se nazývá nejvzdálenější bod dráhy Měsíce kolem Země?"
+    "goal": "Jak se nazývá nejvzdálenější bod dráhy Měsíce kolem Země?",
+    "choiceOrder": "fixed"
   },
   {
     "question": "phase",
@@ -657,7 +667,8 @@
     "source": "AK1 · 7 · str. 2–4 · video 00:12:06 · Plaud 11:32",
     "solution": "Přibližně při západu Slunce, protože Měsíc leží na opačné straně oblohy.",
     "id": "phases",
-    "goal": "Jak se nazývá fáze, kdy je Měsíc na obloze přibližně proti Slunci?"
+    "goal": "Jak se nazývá fáze, kdy je Měsíc na obloze přibližně proti Slunci?",
+    "choiceOrder": "fixed"
   },
   {
     "question": "sidereal",

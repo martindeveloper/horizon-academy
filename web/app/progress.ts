@@ -45,7 +45,7 @@ export function readProgress(): Grades {
 export function encode(grades: Grades) {
   return JSON.stringify(
     {
-      format: "astro-ak1",
+      format: "horizon-academy",
       version: 1,
       exportedAt: new Date().toISOString(),
       grades: validate(grades),
@@ -58,7 +58,7 @@ export function decode(text: string) {
   const data = JSON.parse(text);
   if (
     !isObject(data) ||
-    data.format !== "astro-ak1" ||
+    (data.format !== "horizon-academy" && data.format !== "astro-ak1") ||
     data.version !== 1 ||
     typeof data.exportedAt !== "string" ||
     !Number.isFinite(Date.parse(data.exportedAt))

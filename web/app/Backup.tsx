@@ -1,15 +1,26 @@
-import { Download, Upload, HardDrive, Undo2 } from "lucide-react";
+import { Download, Upload, HardDrive, Undo2, Trash2, CircleCheck, CircleAlert } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useRef, useState } from "react";
 
 import { ui } from "../i18n/index.ts";
 import { decode, encode, readProgress, storageKey, type Grades } from "./progress";
-function summary(g: Grades) {
-  const list = Object.values(g).filter((r) => r.attempts);
-  return ui.backup.summary(
-    list.length,
-    list.reduce((s, r) => s + r.attempts, 0),
+function Counts({ grades }: { grades: Grades }) {
+  const list = Object.values(grades).filter((r) => r.attempts);
+  return (
+    <dl className="backup-counts">
+      <div>
+        <dt>{ui.backup.tasks}</dt>
+        <dd>{list.length}</dd>
+      </div>
+      <div>
+        <dt>{ui.backup.attempts}</dt>
+        <dd>{list.reduce((sum, r) => sum + r.attempts, 0)}</dd>
+      </div>
+    </dl>
   );
+}
+function focusCancel(node: HTMLButtonElement | null) {
+  node?.focus();
 }
 export default function Backup({
   grades,
@@ -26,6 +37,19 @@ export default function Backup({
   const [message, setMessage] = useState("");
   const [previous, setPrevious] = useState<Grades | null>(null);
   const [busy, wait] = useState(false);
+  const [clearing, setClearing] = useState(false);
+  const clearButton = useRef<HTMLButtonElement>(null);
+  const status = useRef<HTMLDivElement>(null);
+  const success = [
+    ui.backup.restored,
+    ui.backup.saved,
+    ui.backup.cleared,
+    ui.backup.exported,
+  ].includes(message);
+  function cancelClear() {
+    setClearing(false);
+    requestAnimationFrame(() => clearButton.current?.focus());
+  }
   function download() {
     try {
       const url = URL.createObjectURL(
@@ -34,7 +58,7 @@ export default function Backup({
       const a = document.createElement("a");
       a.href = url;
       a.download =
-        "astro-ak1-" + new Date().toISOString().slice(0, 19).replaceAll(":", "-") + ".json";
+        "horizon-academy-" + new Date().toISOString().slice(0, 19).replaceAll(":", "-") + ".json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
       setMessage(ui.backup.exported);
@@ -43,6 +67,7 @@ export default function Backup({
     }
   }
   async function load(file: File) {
+    setClearing(false);
     wait(true);
     setPreview(null);
     setMessage("");
@@ -59,84 +84,145 @@ export default function Backup({
       wait(false);
     }
   }
-  function apply(g: Grades, undo = false) {
+  function apply(g: Grades, action: "import" | "clear" | "undo" = "import") {
     try {
       const old = ready ? readProgress() : null;
       localStorage.setItem(storageKey, JSON.stringify(g));
-      setPrevious(undo ? null : old);
+      setPrevious(action === "undo" ? null : old);
       onChange(g);
       setPreview(null);
-      setMessage(undo ? ui.backup.restored : ui.backup.saved);
+      setClearing(false);
+      setMessage(
+        action === "undo"
+          ? ui.backup.restored
+          : action === "clear"
+            ? ui.backup.cleared
+            : ui.backup.saved,
+      );
+      requestAnimationFrame(() => status.current?.focus());
     } catch {
       setMessage(ui.backup.writeError);
     }
   }
   return (
-    <section className="panel mx-auto max-w-2xl">
-      <HardDrive />
+    <section className="backup">
       <h1>{ui.backup.title}</h1>
       <p>{ui.backup.description}</p>
-      <h3>{ui.backup.local}</h3>
-      <p>{ready ? summary(grades) : ui.backup.readError}</p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
-        <button className="primary !mt-0" disabled={!ready} onClick={download}>
-          <Download size={18} />
-          {ui.backup.download}
-        </button>
-        <input
-          hidden
-          ref={input}
-          type="file"
-          accept=".json,application/json"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            e.target.value = "";
-            if (f) void load(f);
-          }}
-        />
-        <button
-          className="account justify-center"
-          disabled={busy}
-          onClick={() => input.current?.click()}
-        >
-          <Upload size={18} />
-          {ui.backup.upload}
-        </button>
+      <div className="backup-card">
+        <div className="backup-overview">
+          <h2>
+            <HardDrive size={19} aria-hidden="true" />
+            {ui.backup.local}
+          </h2>
+          {ready ? <Counts grades={grades} /> : <p>{ui.backup.readError}</p>}
+        </div>
+        <div className="backup-actions">
+          <button className="primary" disabled={!ready} onClick={download}>
+            <Download size={18} />
+            {ui.backup.download}
+          </button>
+          <input
+            hidden
+            ref={input}
+            type="file"
+            accept=".json,application/json"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = "";
+              if (f) void load(f);
+            }}
+          />
+          <button
+            className="backup-secondary"
+            disabled={busy}
+            onClick={() => input.current?.click()}
+          >
+            <Upload size={18} />
+            {ui.backup.upload}
+          </button>
+        </div>
       </div>
-      {message && <output className="notice block">{message}</output>}
+      {(message || (previous && !preview && !clearing)) && (
+        <motion.div
+          className="backup-status"
+          ref={status}
+          tabIndex={-1}
+          initial={quiet ? false : { opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <output>
+            {message &&
+              (success ? (
+                <CircleCheck size={17} aria-hidden="true" />
+              ) : (
+                <CircleAlert size={17} aria-hidden="true" />
+              ))}
+            {message}
+          </output>
+          {previous && !preview && !clearing && (
+            <button onClick={() => apply(previous, "undo")}>
+              <Undo2 size={16} aria-hidden="true" />
+              {ui.backup.undo}
+            </button>
+          )}
+        </motion.div>
+      )}
       {preview && (
         <motion.div
           initial={quiet ? false : { opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="notice"
+          className="backup-card backup-preview"
         >
-          <b>{ui.backup.date(preview.date)}</b>
-          <p>{summary(preview.grades)}</p>
+          <div className="backup-overview">
+            <h2>{ui.backup.date(preview.date)}</h2>
+            <Counts grades={preview.grades} />
+          </div>
           <p className="mt-3">{ui.backup.warning}</p>
-          <button className="primary" onClick={() => apply(preview.grades)}>
-            {ui.backup.replace}
-          </button>
-          <button className="mt-4" onClick={() => setPreview(null)}>
-            {ui.backup.cancel}
-          </button>
+          <div className="backup-actions">
+            <button className="primary" onClick={() => apply(preview.grades)}>
+              {ui.backup.replace}
+            </button>
+            <button className="backup-secondary" onClick={() => setPreview(null)}>
+              {ui.backup.cancel}
+            </button>
+          </div>
         </motion.div>
       )}
-      {previous && !preview && (
-        <button className="mt-4" onClick={() => apply(previous, true)}>
-          <Undo2 size={16} />
-          {ui.backup.undo}
-        </button>
-      )}
-      {ready && !preview && Object.keys(grades).length > 0 && (
-        <button
-          className="mt-8 text-sm text-rose-300"
-          onClick={() => {
-            if (confirm(ui.backup.confirm)) apply({});
-          }}
-        >
-          {ui.backup.clear}
-        </button>
-      )}
+      {ready &&
+        !preview &&
+        !busy &&
+        Object.keys(grades).length > 0 &&
+        (clearing ? (
+          <motion.div
+            className="backup-confirm"
+            aria-labelledby="clear-title"
+            aria-describedby="clear-detail"
+            onKeyDown={(e) => {
+              if (e.key === "Escape") cancelClear();
+            }}
+            initial={quiet ? false : { opacity: 0, y: -5 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <h2 id="clear-title">
+              <Trash2 size={17} aria-hidden="true" />
+              {ui.backup.confirm}
+            </h2>
+            <p id="clear-detail">{ui.backup.clearDetail}</p>
+            <div>
+              <button ref={focusCancel} onClick={cancelClear}>
+                {ui.backup.cancel}
+              </button>
+              <button className="backup-danger" onClick={() => apply({}, "clear")}>
+                {ui.backup.delete}
+              </button>
+            </div>
+          </motion.div>
+        ) : (
+          <button ref={clearButton} className="backup-clear" onClick={() => setClearing(true)}>
+            <Trash2 size={15} aria-hidden="true" />
+            {ui.backup.clear}
+          </button>
+        ))}
     </section>
   );
 }

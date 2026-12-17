@@ -5,7 +5,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:26:10 · Plaud 14:42",
-    "explain": "Orionův pás tvoří tři podobně jasné hvězdy v téměř přímé řadě s pravidelnými rozestupy. Po opačných stranách pásu najdeš načervenalou Betelgeuse a modrobílý Rigel. Rigel bývá jasnější, ale jas Betelgeuse se mění. V meči pod pásem leží emisní mlhovina M42. Orion · Orion · Ori. Latinský 2. pád v označení hvězd je Orionis.",
+    "explain": "Orionův pás tvoří tři podobně jasné hvězdy v téměř přímé řadě s pravidelnými rozestupy. Po opačných stranách pásu najdeš načervenalou Betelgeuse a modrobílý Rigel. Rigel bývá jasnější, ale jas Betelgeuse se mění. V meči pod pásem leží emisní mlhovina M42.",
     "answers": ["Orion"],
     "map": "Ori",
     "hint": "Tři téměř stejně jasné hvězdy tvoří pás.",
@@ -14,7 +14,8 @@
     "atlas": {
       "name": "Orion",
       "latin": "Orion",
-      "stars": "Betelgeuse, Rigel"
+      "stars": "Betelgeuse, Rigel",
+      "genitive": "Orionis"
     },
     "topic": "sky-Ori",
     "number": 1
@@ -49,17 +50,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:37:15 · Plaud 15:35",
-    "explain": "Od Orionova pásu postupuj opačným směrem než k Siriu. V hlavě Býka tvoří otevřená hvězdokupa Hyády písmeno V. Aldebaran se do ní jen promítá, je k nám blíž. Plejády (M45) jsou další, mnohem sevřenější otevřená hvězdokupa. Býk · Taurus · Tau. Latinský 2. pád v označení hvězd je Tauri.",
+    "explain": "Od Orionova pásu postupuj opačným směrem než k Siriu. V hlavě Býka tvoří otevřená hvězdokupa Hyády písmeno V. Aldebaran se do ní jen promítá, je k nám blíž. Plejády (M45) jsou další, mnohem sevřenější otevřená hvězdokupa.",
     "answers": ["Býk", "Taurus"],
     "map": "Tau",
     "hint": "Hledej rozevřené V Hyád a dlouhé rohy.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Býk",
-      "latin": "Taurus",
-      "stars": "Aldebaran"
-    },
+    "atlas": { "name": "Býk", "latin": "Taurus", "stars": "Aldebaran", "genitive": "Tauri" },
     "topic": "sky-Tau",
     "number": 4
   },
@@ -93,7 +90,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:27:06 · Plaud 17:58",
-    "explain": "Prodloužení Orionova pásu k jihovýchodu tě dovede k Siriu ve Velkém psu. Je to nejjasnější hvězda noční oblohy při pohledu ze Země. Je společným vrcholem zimního trojúhelníku a zimního mnohoúhelníku. Velký pes · Canis Major · CMa. Latinský 2. pád v označení hvězd je Canis Majoris.",
+    "explain": "Prodloužení Orionova pásu k jihovýchodu tě dovede k Siriu ve Velkém psu. Je to nejjasnější hvězda noční oblohy při pohledu ze Země. Je společným vrcholem zimního trojúhelníku a zimního mnohoúhelníku.",
     "answers": ["Velký pes", "Canis Major"],
     "map": "CMa",
     "hint": "Prodloužení Orionova pásu směrem k jihovýchodu tě dovede k Siriu.",
@@ -102,7 +99,8 @@
     "atlas": {
       "name": "Velký pes",
       "latin": "Canis Major",
-      "stars": "Sirius"
+      "stars": "Sirius",
+      "genitive": "Canis Majoris"
     },
     "topic": "sky-CMa",
     "number": 7
@@ -137,7 +135,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:30:41",
-    "explain": "Od Siria postupuj k severu a mírně na východ. Jižně od Blíženců tvoří Procyon a slabší Gomeisa krátkou úsečku. Procyon je spolu se Siriem a Betelgeuse vrcholem zimního trojúhelníku. Malý pes · Canis Minor · CMi. Latinský 2. pád v označení hvězd je Canis Minoris.",
+    "explain": "Od Siria postupuj k severu a mírně na východ. Jižně od Blíženců tvoří Procyon a slabší Gomeisa krátkou úsečku. Procyon je spolu se Siriem a Betelgeuse vrcholem zimního trojúhelníku.",
     "answers": ["Malý pes", "Canis Minor"],
     "map": "CMi",
     "hint": "Krátká spojnice mezi Procyonem a Gomeisou.",
@@ -146,7 +144,8 @@
     "atlas": {
       "name": "Malý pes",
       "latin": "Canis Minor",
-      "stars": "Procyon"
+      "stars": "Procyon",
+      "genitive": "Canis Minoris"
     },
     "topic": "sky-CMi",
     "number": 10
@@ -181,7 +180,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:32:05 · Plaud 20:40",
-    "explain": "Castor a Pollux značí hlavy Blíženců. Pollux je o něco jasnější a má teplejší odstín. Od hlav se táhnou dva řetězce hvězd směrem k Orionu. Blíženci leží na ekliptice. Blíženci · Gemini · Gem. Latinský 2. pád v označení hvězd je Geminorum.",
+    "explain": "Castor a Pollux značí hlavy Blíženců. Pollux je o něco jasnější a má teplejší odstín. Od hlav se táhnou dva řetězce hvězd směrem k Orionu. Blíženci leží na ekliptice.",
     "answers": ["Blíženci", "Gemini"],
     "map": "Gem",
     "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
@@ -190,7 +189,8 @@
     "atlas": {
       "name": "Blíženci",
       "latin": "Gemini",
-      "stars": "Castor, Pollux"
+      "stars": "Castor, Pollux",
+      "genitive": "Geminorum"
     },
     "topic": "sky-Gem",
     "number": 13
@@ -225,17 +225,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:33:49 · Plaud 16:57",
-    "explain": "Nad rohy Býka hledej nápadný pětiúhelník s jasnou Capellou. Capella z Česka nezapadá. Jižní vrchol pětiúhelníku tvoří Elnath, který patří Býkovi. Vozka · Auriga · Aur. Latinský 2. pád v označení hvězd je Aurigae.",
+    "explain": "Nad rohy Býka hledej nápadný pětiúhelník s jasnou Capellou. Capella z Česka nezapadá. Jižní vrchol pětiúhelníku tvoří Elnath, který patří Býkovi.",
     "answers": ["Vozka", "Auriga"],
     "map": "Aur",
     "hint": "Nápadný mnohoúhelník nad rohy Býka.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Vozka",
-      "latin": "Auriga",
-      "stars": "Capella"
-    },
+    "atlas": { "name": "Vozka", "latin": "Auriga", "stars": "Capella", "genitive": "Aurigae" },
     "topic": "sky-Aur",
     "number": 16
   },
@@ -269,17 +265,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:42:59 · Plaud 22:44",
-    "explain": "Zajíc leží přímo pod nohama Oriona, jižně od Rigelu a Saiphu a západně od Velkého psa. Zajíc · Lepus · Lep. Latinský 2. pád v označení hvězd je Leporis.",
+    "explain": "Zajíc leží přímo pod nohama Oriona, jižně od Rigelu a Saiphu a západně od Velkého psa.",
     "answers": ["Zajíc", "Lepus"],
     "map": "Lep",
     "hint": "Hledej pod nohama Oriona.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Zajíc",
-      "latin": "Lepus",
-      "stars": ""
-    },
+    "atlas": { "name": "Zajíc", "latin": "Lepus", "stars": "", "genitive": "Leporis" },
     "topic": "sky-Lep",
     "number": 19
   },
@@ -313,17 +305,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Zimní obloha · str. 1 · video 00:43:53 · Plaud 22:58",
-    "explain": "Od okolí Rigelu se řeka vine k západu a hluboko na jih. Její konec s hvězdou Achernar z Česka nad obzor nevystoupí. Eridanus · Eridanus · Eri. Latinský 2. pád v označení hvězd je Eridani.",
+    "explain": "Od okolí Rigelu se řeka vine k západu a hluboko na jih. Její konec s hvězdou Achernar z Česka nad obzor nevystoupí.",
     "answers": ["Eridanus"],
     "map": "Eri",
     "hint": "Dlouhá klikatá řeka začíná u Rigelu.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Eridanus",
-      "latin": "Eridanus",
-      "stars": ""
-    },
+    "atlas": { "name": "Eridanus", "latin": "Eridanus", "stars": "", "genitive": "Eridani" },
     "topic": "sky-Eri",
     "number": 22
   },
@@ -357,17 +345,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:13:44 · Plaud 21:43",
-    "explain": "Tři rohy velkého čtverce patří Pegasovi, včetně hvězdy Scheat. Severovýchodní roh tvoří Alpheratz (Sirrah) v Andromedě. U hvězdy Enif v hlavě Pegasa hledej kulovou hvězdokupu M15. Pegas · Pegasus · Peg. Latinský 2. pád v označení hvězd je Pegasi.",
+    "explain": "Tři rohy velkého čtverce patří Pegasovi, včetně hvězdy Scheat. Severovýchodní roh tvoří Alpheratz (Sirrah) v Andromedě. U hvězdy Enif v hlavě Pegasa hledej kulovou hvězdokupu M15.",
     "answers": ["Pegas", "Pegasus"],
     "map": "Peg",
     "hint": "Velký čtverec má jeden vrchol v Andromedě.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Pegas",
-      "latin": "Pegasus",
-      "stars": "Scheat, Enif"
-    },
+    "atlas": { "name": "Pegas", "latin": "Pegasus", "stars": "Scheat, Enif", "genitive": "Pegasi" },
     "topic": "sky-Peg",
     "number": 25
   },
@@ -401,7 +385,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:16:44 · Plaud 23:26",
-    "explain": "Severovýchodní roh Pegasova čtverce tvoří Alpheratz (Alferatz, též Sirrah). Patří Andromedě. Odtud vede řetězec přes Mirach k Almachu. V seznamu ke zkoušce najdeš i tvary Mirrah a Alamak. Od Mirachu směrem ke Kasiopeji hledej galaxii M31. Andromeda · Andromeda · And. Latinský 2. pád v označení hvězd je Andromedae.",
+    "explain": "Severovýchodní roh Pegasova čtverce tvoří Alpheratz (Alferatz, též Sirrah). Patří Andromedě. Odtud vede řetězec přes Mirach k Almachu. V seznamu ke zkoušce najdeš i tvary Mirrah a Alamak. Od Mirachu směrem ke Kasiopeji hledej galaxii M31.",
     "answers": ["Andromeda"],
     "map": "And",
     "hint": "Řetěz hvězd spojuje okolí Pegasova čtverce s Perseem.",
@@ -410,7 +394,8 @@
     "atlas": {
       "name": "Andromeda",
       "latin": "Andromeda",
-      "stars": "Alpheratz (Sirrah), Mirach (Mirrah), Almach (Alamak)"
+      "stars": "Alpheratz (Sirrah), Mirach (Mirrah), Almach (Alamak)",
+      "genitive": "Andromedae"
     },
     "topic": "sky-And",
     "number": 28
@@ -445,7 +430,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:28:51 · Plaud 24:32",
-    "explain": "Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei. Perseus · Perseus · Per. Latinský 2. pád v označení hvězd je Persei.",
+    "explain": "Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei.",
     "answers": ["Perseus"],
     "map": "Per",
     "hint": "Hledej mezi Kasiopejou a Vozkou.",
@@ -454,7 +439,8 @@
     "atlas": {
       "name": "Perseus",
       "latin": "Perseus",
-      "stars": "Mirfak, Algol"
+      "stars": "Mirfak, Algol",
+      "genitive": "Persei"
     },
     "topic": "sky-Per",
     "number": 31
@@ -489,17 +475,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:22:54 · Plaud 26:52",
-    "explain": "Pět hvězd tvoří výrazné W, které při otočení připomíná M. Z Česka tento obrazec nezapadá. Obíhá kolem severního nebeského pólu zhruba naproti Velkému vozu. Kasiopeja · Cassiopeia · Cas. Latinský 2. pád v označení hvězd je Cassiopeiae.",
+    "explain": "Pět hvězd tvoří výrazné W, které při otočení připomíná M. Z Česka tento obrazec nezapadá. Obíhá kolem severního nebeského pólu zhruba naproti Velkému vozu.",
     "answers": ["Kasiopeja", "Cassiopeia", "Kassiopeia", "Kasiopea"],
     "map": "Cas",
     "hint": "Výrazné W, při otočení připomíná M.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Kasiopeja",
-      "latin": "Cassiopeia",
-      "stars": ""
-    },
+    "atlas": { "name": "Kasiopeja", "latin": "Cassiopeia", "stars": "", "genitive": "Cassiopeiae" },
     "topic": "sky-Cas",
     "number": 34
   },
@@ -533,17 +515,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:23:40 · Plaud 27:33",
-    "explain": "Od W Kasiopeji se podívej směrem k severnímu nebeskému pólu. Pět méně nápadných hvězd tvoří domeček. Z Česka tento obrazec nezapadá, je tedy cirkumpolární. Kefeus · Cepheus · Cep. Latinský 2. pád v označení hvězd je Cephei.",
+    "explain": "Od W Kasiopeji se podívej směrem k severnímu nebeskému pólu. Pět méně nápadných hvězd tvoří domeček. Z Česka tento obrazec nezapadá, je tedy cirkumpolární.",
     "answers": ["Kefeus", "Cepheus", "Cefeus"],
     "map": "Cep",
     "hint": "Pětice hvězd připomíná domeček u Kasiopeji.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Kefeus",
-      "latin": "Cepheus",
-      "stars": ""
-    },
+    "atlas": { "name": "Kefeus", "latin": "Cepheus", "stars": "", "genitive": "Cephei" },
     "topic": "sky-Cep",
     "number": 37
   },
@@ -577,17 +555,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:34:58 · Plaud 31:49",
-    "explain": "Jižně od Trojúhelníku najdeš krátký oblouk hvězd. Nejjasnější z nich je Hamal. Beran leží na ekliptice mezi Rybami a Býkem. Beran · Aries · Ari. Latinský 2. pád v označení hvězd je Arietis.",
+    "explain": "Jižně od Trojúhelníku najdeš krátký oblouk hvězd. Nejjasnější z nich je Hamal. Beran leží na ekliptice mezi Rybami a Býkem.",
     "answers": ["Beran", "Aries"],
     "map": "Ari",
     "hint": "Krátký oblouk jižně od Trojúhelníku.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Beran",
-      "latin": "Aries",
-      "stars": "Hamal"
-    },
+    "atlas": { "name": "Beran", "latin": "Aries", "stars": "Hamal", "genitive": "Arietis" },
     "topic": "sky-Ari",
     "number": 40
   },
@@ -621,17 +595,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:33:17 · Plaud 30:12",
-    "explain": "Pod Pegasovým čtvercem hledej malý kroužek. Od něj vede jedno ze dvou dlouhých ramen Ryb. V Rybách dnes leží jarní bod, kde Slunce na jaře přechází přes nebeský rovník k severu. Poloha tohoto bodu se vlivem precese mění. Ryby · Pisces · Psc. Latinský 2. pád v označení hvězd je Piscium.",
+    "explain": "Pod Pegasovým čtvercem hledej malý kroužek. Od něj vede jedno ze dvou dlouhých ramen Ryb. V Rybách dnes leží jarní bod, kde Slunce na jaře přechází přes nebeský rovník k severu. Poloha tohoto bodu se vlivem precese mění.",
     "answers": ["Ryby", "Pisces"],
     "map": "Psc",
     "hint": "Dlouhé rameno pod Pegasovým čtvercem.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Ryby",
-      "latin": "Pisces",
-      "stars": ""
-    },
+    "atlas": { "name": "Ryby", "latin": "Pisces", "stars": "", "genitive": "Piscium" },
     "topic": "sky-Psc",
     "number": 43
   },
@@ -665,17 +635,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · video 00:36:20 · Plaud 32:52",
-    "explain": "Malé Y ve Vodnáři připomíná znak Mercedesu. V kurzu se mu říká škopíček. Ve Vodnáři leží i kulová hvězdokupa M2. Jižně od Vodnáře září Fomalhaut v Jižní rybě. Vodnář · Aquarius · Aqr. Latinský 2. pád v označení hvězd je Aquarii.",
+    "explain": "Malé Y ve Vodnáři připomíná znak Mercedesu. V kurzu se mu říká škopíček. Ve Vodnáři leží i kulová hvězdokupa M2. Jižně od Vodnáře září Fomalhaut v Jižní rybě.",
     "answers": ["Vodnář", "Aquarius"],
     "map": "Aqr",
     "hint": "Nad Jižní rybou hledej malou skupinu ve tvaru písmene Y.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Vodnář",
-      "latin": "Aquarius",
-      "stars": ""
-    },
+    "atlas": { "name": "Vodnář", "latin": "Aquarius", "stars": "", "genitive": "Aquarii" },
     "topic": "sky-Aqr",
     "number": 46
   },
@@ -709,17 +675,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · Plaud 81:46",
-    "explain": "Západně od Vodnáře tvoří méně jasné hvězdy široký klín s jižním vrcholem. Kozoroh leží na ekliptice mezi Střelcem a Vodnářem. Kozoroh · Capricornus · Cap. Latinský 2. pád v označení hvězd je Capricorni.",
+    "explain": "Západně od Vodnáře tvoří méně jasné hvězdy široký klín s jižním vrcholem. Kozoroh leží na ekliptice mezi Střelcem a Vodnářem.",
     "answers": ["Kozoroh", "Capricornus"],
     "map": "Cap",
     "hint": "Široký trojúhelník západně od Vodnáře.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Kozoroh",
-      "latin": "Capricornus",
-      "stars": ""
-    },
+    "atlas": { "name": "Kozoroh", "latin": "Capricornus", "stars": "", "genitive": "Capricorni" },
     "topic": "sky-Cap",
     "number": 49
   },
@@ -753,17 +715,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · Plaud 78:42",
-    "explain": "Mezi Andromedou a Beranem hledej úzký trojúhelník. V tomto souhvězdí najdeš i M33, samostatnou spirální galaxii Místní skupiny mimo naši Galaxii. Trojúhelník · Triangulum · Tri. Latinský 2. pád v označení hvězd je Trianguli.",
+    "explain": "Mezi Andromedou a Beranem hledej úzký trojúhelník. V tomto souhvězdí najdeš i M33, samostatnou spirální galaxii Místní skupiny mimo naši Galaxii.",
     "answers": ["Trojúhelník", "Triangulum"],
     "map": "Tri",
     "hint": "Malý protáhlý trojúhelník mezi Andromedou a Beranem.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Trojúhelník",
-      "latin": "Triangulum",
-      "stars": ""
-    },
+    "atlas": { "name": "Trojúhelník", "latin": "Triangulum", "stars": "", "genitive": "Trianguli" },
     "topic": "sky-Tri",
     "number": 52
   },
@@ -797,17 +755,13 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · Plaud 34:03",
-    "explain": "Pod Rybami sleduj dlouhé tělo Velryby mezi hvězdami Menkar a Diphda. Mira (ο Ceti) je dlouhoperiodická proměnná hvězda. Pulzuje a na část cyklu zeslábne natolik, že ji pouhým okem neuvidíš. Velryba · Cetus · Cet. Latinský 2. pád v označení hvězd je Ceti.",
+    "explain": "Pod Rybami sleduj dlouhé tělo Velryby mezi hvězdami Menkar a Diphda. Mira (ο Ceti) je dlouhoperiodická proměnná hvězda. Pulzuje a na část cyklu zeslábne natolik, že ji pouhým okem neuvidíš.",
     "answers": ["Velryba", "Cetus"],
     "map": "Cet",
     "hint": "Rozlehlá skupina pod Rybami.",
     "blindTitle": "Které souhvězdí je uprostřed mapy?",
     "emphasis": "souhvězdí",
-    "atlas": {
-      "name": "Velryba",
-      "latin": "Cetus",
-      "stars": "Menkar, Diphda"
-    },
+    "atlas": { "name": "Velryba", "latin": "Cetus", "stars": "Menkar, Diphda", "genitive": "Ceti" },
     "topic": "sky-Cet",
     "number": 55
   },
@@ -841,7 +795,7 @@
     "mode": 0,
     "title": "Které souhvězdí je zvýrazněné?",
     "source": "Podzimní obloha · str. 1 · Plaud 35:42",
-    "explain": "Jižně od Vodnáře září Fomalhaut. V Česku se drží nízko nad jižním obzorem. Jižní ryba je jiné souhvězdí než Ryby u Pegasa. Jižní ryba · Piscis Austrinus · PsA. Latinský 2. pád v označení hvězd je Piscis Austrini.",
+    "explain": "Jižně od Vodnáře září Fomalhaut. V Česku se drží nízko nad jižním obzorem. Jižní ryba je jiné souhvězdí než Ryby u Pegasa.",
     "answers": ["Jižní ryba", "Piscis Austrinus"],
     "map": "PsA",
     "hint": "Výrazná osamocená hvězda nízko pod Vodnářem.",
@@ -850,7 +804,8 @@
     "atlas": {
       "name": "Jižní ryba",
       "latin": "Piscis Austrinus",
-      "stars": "Fomalhaut"
+      "stars": "Fomalhaut",
+      "genitive": "Piscis Austrini"
     },
     "topic": "sky-PsA",
     "number": 58
@@ -2238,7 +2193,7 @@
     "title": "Najdi na mapě souhvězdí Orion. Vyber značku u jeho obrazce.",
     "answers": ["4"],
     "mode": 0,
-    "explain": "Orionův pás tvoří tři podobně jasné hvězdy v téměř přímé řadě s pravidelnými rozestupy. Po opačných stranách pásu najdeš načervenalou Betelgeuse a modrobílý Rigel. Rigel bývá jasnější, ale jas Betelgeuse se mění. V meči pod pásem leží emisní mlhovina M42. Orion · Orion · Ori. Latinský 2. pád v označení hvězd je Orionis.",
+    "explain": "Orionův pás tvoří tři podobně jasné hvězdy v téměř přímé řadě s pravidelnými rozestupy. Po opačných stranách pásu najdeš načervenalou Betelgeuse a modrobílý Rigel. Rigel bývá jasnější, ale jas Betelgeuse se mění. V meči pod pásem leží emisní mlhovina M42.",
     "hint": "Tři téměř stejně jasné hvězdy tvoří pás.",
     "source": "Zimní obloha · str. 1 · video 00:26:10 · Plaud 14:42",
     "region": "Ori",
@@ -2251,7 +2206,7 @@
     "title": "Najdi na mapě souhvězdí Býk. Vyber značku u jeho obrazce.",
     "answers": ["2"],
     "mode": 0,
-    "explain": "Od Orionova pásu postupuj opačným směrem než k Siriu. V hlavě Býka tvoří otevřená hvězdokupa Hyády písmeno V. Aldebaran se do ní jen promítá, je k nám blíž. Plejády (M45) jsou další, mnohem sevřenější otevřená hvězdokupa. Býk · Taurus · Tau. Latinský 2. pád v označení hvězd je Tauri.",
+    "explain": "Od Orionova pásu postupuj opačným směrem než k Siriu. V hlavě Býka tvoří otevřená hvězdokupa Hyády písmeno V. Aldebaran se do ní jen promítá, je k nám blíž. Plejády (M45) jsou další, mnohem sevřenější otevřená hvězdokupa.",
     "hint": "Hledej rozevřené V Hyád a dlouhé rohy.",
     "source": "Zimní obloha · str. 1 · video 00:37:15 · Plaud 15:35",
     "region": "Tau",
@@ -2264,7 +2219,7 @@
     "title": "Najdi na mapě souhvězdí Velký pes. Vyber značku u jeho obrazce.",
     "answers": ["1"],
     "mode": 0,
-    "explain": "Prodloužení Orionova pásu k jihovýchodu tě dovede k Siriu ve Velkém psu. Je to nejjasnější hvězda noční oblohy při pohledu ze Země. Je společným vrcholem zimního trojúhelníku a zimního mnohoúhelníku. Velký pes · Canis Major · CMa. Latinský 2. pád v označení hvězd je Canis Majoris.",
+    "explain": "Prodloužení Orionova pásu k jihovýchodu tě dovede k Siriu ve Velkém psu. Je to nejjasnější hvězda noční oblohy při pohledu ze Země. Je společným vrcholem zimního trojúhelníku a zimního mnohoúhelníku.",
     "hint": "Prodloužení Orionova pásu směrem k jihovýchodu tě dovede k Siriu.",
     "source": "Zimní obloha · str. 1 · video 00:27:06 · Plaud 17:58",
     "region": "CMa",
@@ -2277,7 +2232,7 @@
     "title": "Najdi na mapě souhvězdí Malý pes. Vyber značku u jeho obrazce.",
     "answers": ["5"],
     "mode": 0,
-    "explain": "Od Siria postupuj k severu a mírně na východ. Jižně od Blíženců tvoří Procyon a slabší Gomeisa krátkou úsečku. Procyon je spolu se Siriem a Betelgeuse vrcholem zimního trojúhelníku. Malý pes · Canis Minor · CMi. Latinský 2. pád v označení hvězd je Canis Minoris.",
+    "explain": "Od Siria postupuj k severu a mírně na východ. Jižně od Blíženců tvoří Procyon a slabší Gomeisa krátkou úsečku. Procyon je spolu se Siriem a Betelgeuse vrcholem zimního trojúhelníku.",
     "hint": "Krátká spojnice mezi Procyonem a Gomeisou.",
     "source": "Zimní obloha · str. 1 · video 00:30:41",
     "region": "CMi",
@@ -2290,7 +2245,7 @@
     "title": "Najdi na mapě souhvězdí Blíženci. Vyber značku u jeho obrazce.",
     "answers": ["3"],
     "mode": 0,
-    "explain": "Castor a Pollux značí hlavy Blíženců. Pollux je o něco jasnější a má teplejší odstín. Od hlav se táhnou dva řetězce hvězd směrem k Orionu. Blíženci leží na ekliptice. Blíženci · Gemini · Gem. Latinský 2. pád v označení hvězd je Geminorum.",
+    "explain": "Castor a Pollux značí hlavy Blíženců. Pollux je o něco jasnější a má teplejší odstín. Od hlav se táhnou dva řetězce hvězd směrem k Orionu. Blíženci leží na ekliptice.",
     "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
     "source": "Zimní obloha · str. 1 · video 00:32:05 · Plaud 20:40",
     "region": "Gem",
@@ -2303,7 +2258,7 @@
     "title": "Najdi na mapě souhvězdí Vozka. Vyber značku u jeho obrazce.",
     "answers": ["1"],
     "mode": 0,
-    "explain": "Nad rohy Býka hledej nápadný pětiúhelník s jasnou Capellou. Capella z Česka nezapadá. Jižní vrchol pětiúhelníku tvoří Elnath, který patří Býkovi. Vozka · Auriga · Aur. Latinský 2. pád v označení hvězd je Aurigae.",
+    "explain": "Nad rohy Býka hledej nápadný pětiúhelník s jasnou Capellou. Capella z Česka nezapadá. Jižní vrchol pětiúhelníku tvoří Elnath, který patří Býkovi.",
     "hint": "Nápadný mnohoúhelník nad rohy Býka.",
     "source": "Zimní obloha · str. 1 · video 00:33:49 · Plaud 16:57",
     "region": "Aur",
@@ -2316,7 +2271,7 @@
     "title": "Najdi na mapě souhvězdí Zajíc. Vyber značku u jeho obrazce.",
     "answers": ["2"],
     "mode": 0,
-    "explain": "Zajíc leží přímo pod nohama Oriona, jižně od Rigelu a Saiphu a západně od Velkého psa. Zajíc · Lepus · Lep. Latinský 2. pád v označení hvězd je Leporis.",
+    "explain": "Zajíc leží přímo pod nohama Oriona, jižně od Rigelu a Saiphu a západně od Velkého psa.",
     "hint": "Hledej pod nohama Oriona.",
     "source": "Zimní obloha · str. 1 · video 00:42:59 · Plaud 22:44",
     "region": "Lep",
@@ -2329,7 +2284,7 @@
     "title": "Najdi na mapě souhvězdí Eridanus. Vyber značku u jeho obrazce.",
     "answers": ["3"],
     "mode": 0,
-    "explain": "Od okolí Rigelu se řeka vine k západu a hluboko na jih. Její konec s hvězdou Achernar z Česka nad obzor nevystoupí. Eridanus · Eridanus · Eri. Latinský 2. pád v označení hvězd je Eridani.",
+    "explain": "Od okolí Rigelu se řeka vine k západu a hluboko na jih. Její konec s hvězdou Achernar z Česka nad obzor nevystoupí.",
     "hint": "Dlouhá klikatá řeka začíná u Rigelu.",
     "source": "Zimní obloha · str. 1 · video 00:43:53 · Plaud 22:58",
     "region": "Eri",
@@ -2342,7 +2297,7 @@
     "title": "Najdi na mapě souhvězdí Pegas. Vyber značku u jeho obrazce.",
     "answers": ["5"],
     "mode": 0,
-    "explain": "Tři rohy velkého čtverce patří Pegasovi, včetně hvězdy Scheat. Severovýchodní roh tvoří Alpheratz (Sirrah) v Andromedě. U hvězdy Enif v hlavě Pegasa hledej kulovou hvězdokupu M15. Pegas · Pegasus · Peg. Latinský 2. pád v označení hvězd je Pegasi.",
+    "explain": "Tři rohy velkého čtverce patří Pegasovi, včetně hvězdy Scheat. Severovýchodní roh tvoří Alpheratz (Sirrah) v Andromedě. U hvězdy Enif v hlavě Pegasa hledej kulovou hvězdokupu M15.",
     "hint": "Velký čtverec má jeden vrchol v Andromedě.",
     "source": "Podzimní obloha · str. 1 · video 00:13:44 · Plaud 21:43",
     "region": "Peg",
@@ -2355,7 +2310,7 @@
     "title": "Najdi na mapě souhvězdí Andromeda. Vyber značku u jeho obrazce.",
     "answers": ["4"],
     "mode": 0,
-    "explain": "Severovýchodní roh Pegasova čtverce tvoří Alpheratz (Alferatz, též Sirrah). Patří Andromedě. Odtud vede řetězec přes Mirach k Almachu. V seznamu ke zkoušce najdeš i tvary Mirrah a Alamak. Od Mirachu směrem ke Kasiopeji hledej galaxii M31. Andromeda · Andromeda · And. Latinský 2. pád v označení hvězd je Andromedae.",
+    "explain": "Severovýchodní roh Pegasova čtverce tvoří Alpheratz (Alferatz, též Sirrah). Patří Andromedě. Odtud vede řetězec přes Mirach k Almachu. V seznamu ke zkoušce najdeš i tvary Mirrah a Alamak. Od Mirachu směrem ke Kasiopeji hledej galaxii M31.",
     "hint": "Řetěz hvězd spojuje okolí Pegasova čtverce s Perseem.",
     "source": "Podzimní obloha · str. 1 · video 00:16:44 · Plaud 23:26",
     "region": "And",
@@ -2368,7 +2323,7 @@
     "title": "Najdi na mapě souhvězdí Perseus. Vyber značku u jeho obrazce.",
     "answers": ["3"],
     "mode": 0,
-    "explain": "Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei. Perseus · Perseus · Per. Latinský 2. pád v označení hvězd je Persei.",
+    "explain": "Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei.",
     "hint": "Hledej mezi Kasiopejou a Vozkou.",
     "source": "Podzimní obloha · str. 1 · video 00:28:51 · Plaud 24:32",
     "region": "Per",
@@ -2381,7 +2336,7 @@
     "title": "Najdi na mapě souhvězdí Kasiopeja. Vyber značku u jeho obrazce.",
     "answers": ["2"],
     "mode": 0,
-    "explain": "Pět hvězd tvoří výrazné W, které při otočení připomíná M. Z Česka tento obrazec nezapadá. Obíhá kolem severního nebeského pólu zhruba naproti Velkému vozu. Kasiopeja · Cassiopeia · Cas. Latinský 2. pád v označení hvězd je Cassiopeiae.",
+    "explain": "Pět hvězd tvoří výrazné W, které při otočení připomíná M. Z Česka tento obrazec nezapadá. Obíhá kolem severního nebeského pólu zhruba naproti Velkému vozu.",
     "hint": "Výrazné W, při otočení připomíná M.",
     "source": "Podzimní obloha · str. 1 · video 00:22:54 · Plaud 26:52",
     "region": "Cas",
@@ -2394,7 +2349,7 @@
     "title": "Najdi na mapě souhvězdí Kefeus. Vyber značku u jeho obrazce.",
     "answers": ["1"],
     "mode": 0,
-    "explain": "Od W Kasiopeji se podívej směrem k severnímu nebeskému pólu. Pět méně nápadných hvězd tvoří domeček. Z Česka tento obrazec nezapadá, je tedy cirkumpolární. Kefeus · Cepheus · Cep. Latinský 2. pád v označení hvězd je Cephei.",
+    "explain": "Od W Kasiopeji se podívej směrem k severnímu nebeskému pólu. Pět méně nápadných hvězd tvoří domeček. Z Česka tento obrazec nezapadá, je tedy cirkumpolární.",
     "hint": "Pětice hvězd připomíná domeček u Kasiopeji.",
     "source": "Podzimní obloha · str. 1 · video 00:23:40 · Plaud 27:33",
     "region": "Cep",
@@ -2407,7 +2362,7 @@
     "title": "Najdi na mapě souhvězdí Beran. Vyber značku u jeho obrazce.",
     "answers": ["2"],
     "mode": 0,
-    "explain": "Jižně od Trojúhelníku najdeš krátký oblouk hvězd. Nejjasnější z nich je Hamal. Beran leží na ekliptice mezi Rybami a Býkem. Beran · Aries · Ari. Latinský 2. pád v označení hvězd je Arietis.",
+    "explain": "Jižně od Trojúhelníku najdeš krátký oblouk hvězd. Nejjasnější z nich je Hamal. Beran leží na ekliptice mezi Rybami a Býkem.",
     "hint": "Krátký oblouk jižně od Trojúhelníku.",
     "source": "Podzimní obloha · str. 1 · video 00:34:58 · Plaud 31:49",
     "region": "Ari",
@@ -2420,7 +2375,7 @@
     "title": "Najdi na mapě souhvězdí Ryby. Vyber značku u jeho obrazce.",
     "answers": ["3"],
     "mode": 0,
-    "explain": "Pod Pegasovým čtvercem hledej malý kroužek. Od něj vede jedno ze dvou dlouhých ramen Ryb. V Rybách dnes leží jarní bod, kde Slunce na jaře přechází přes nebeský rovník k severu. Poloha tohoto bodu se vlivem precese mění. Ryby · Pisces · Psc. Latinský 2. pád v označení hvězd je Piscium.",
+    "explain": "Pod Pegasovým čtvercem hledej malý kroužek. Od něj vede jedno ze dvou dlouhých ramen Ryb. V Rybách dnes leží jarní bod, kde Slunce na jaře přechází přes nebeský rovník k severu. Poloha tohoto bodu se vlivem precese mění.",
     "hint": "Dlouhé rameno pod Pegasovým čtvercem.",
     "source": "Podzimní obloha · str. 1 · video 00:33:17 · Plaud 30:12",
     "region": "Psc",
@@ -2433,7 +2388,7 @@
     "title": "Najdi na mapě souhvězdí Vodnář. Vyber značku u jeho obrazce.",
     "answers": ["2"],
     "mode": 0,
-    "explain": "Malé Y ve Vodnáři připomíná znak Mercedesu. V kurzu se mu říká škopíček. Ve Vodnáři leží i kulová hvězdokupa M2. Jižně od Vodnáře září Fomalhaut v Jižní rybě. Vodnář · Aquarius · Aqr. Latinský 2. pád v označení hvězd je Aquarii.",
+    "explain": "Malé Y ve Vodnáři připomíná znak Mercedesu. V kurzu se mu říká škopíček. Ve Vodnáři leží i kulová hvězdokupa M2. Jižně od Vodnáře září Fomalhaut v Jižní rybě.",
     "hint": "Nad Jižní rybou hledej malou skupinu ve tvaru písmene Y.",
     "source": "Podzimní obloha · str. 1 · video 00:36:20 · Plaud 32:52",
     "region": "Aqr",
@@ -2446,7 +2401,7 @@
     "title": "Najdi na mapě souhvězdí Kozoroh. Vyber značku u jeho obrazce.",
     "answers": ["1"],
     "mode": 0,
-    "explain": "Západně od Vodnáře tvoří méně jasné hvězdy široký klín s jižním vrcholem. Kozoroh leží na ekliptice mezi Střelcem a Vodnářem. Kozoroh · Capricornus · Cap. Latinský 2. pád v označení hvězd je Capricorni.",
+    "explain": "Západně od Vodnáře tvoří méně jasné hvězdy široký klín s jižním vrcholem. Kozoroh leží na ekliptice mezi Střelcem a Vodnářem.",
     "hint": "Široký trojúhelník západně od Vodnáře.",
     "source": "Podzimní obloha · str. 1 · Plaud 81:46",
     "region": "Cap",
@@ -2459,7 +2414,7 @@
     "title": "Najdi na mapě souhvězdí Trojúhelník. Vyber značku u jeho obrazce.",
     "answers": ["1"],
     "mode": 0,
-    "explain": "Mezi Andromedou a Beranem hledej úzký trojúhelník. V tomto souhvězdí najdeš i M33, samostatnou spirální galaxii Místní skupiny mimo naši Galaxii. Trojúhelník · Triangulum · Tri. Latinský 2. pád v označení hvězd je Trianguli.",
+    "explain": "Mezi Andromedou a Beranem hledej úzký trojúhelník. V tomto souhvězdí najdeš i M33, samostatnou spirální galaxii Místní skupiny mimo naši Galaxii.",
     "hint": "Malý protáhlý trojúhelník mezi Andromedou a Beranem.",
     "source": "Podzimní obloha · str. 1 · Plaud 78:42",
     "region": "Tri",
@@ -2472,7 +2427,7 @@
     "title": "Najdi na mapě souhvězdí Velryba. Vyber značku u jeho obrazce.",
     "answers": ["4"],
     "mode": 0,
-    "explain": "Pod Rybami sleduj dlouhé tělo Velryby mezi hvězdami Menkar a Diphda. Mira (ο Ceti) je dlouhoperiodická proměnná hvězda. Pulzuje a na část cyklu zeslábne natolik, že ji pouhým okem neuvidíš. Velryba · Cetus · Cet. Latinský 2. pád v označení hvězd je Ceti.",
+    "explain": "Pod Rybami sleduj dlouhé tělo Velryby mezi hvězdami Menkar a Diphda. Mira (ο Ceti) je dlouhoperiodická proměnná hvězda. Pulzuje a na část cyklu zeslábne natolik, že ji pouhým okem neuvidíš.",
     "hint": "Rozlehlá skupina pod Rybami.",
     "source": "Podzimní obloha · str. 1 · Plaud 34:03",
     "region": "Cet",
@@ -2485,7 +2440,7 @@
     "title": "Najdi na mapě souhvězdí Jižní ryba. Vyber značku u jeho obrazce.",
     "answers": ["3"],
     "mode": 0,
-    "explain": "Jižně od Vodnáře září Fomalhaut. V Česku se drží nízko nad jižním obzorem. Jižní ryba je jiné souhvězdí než Ryby u Pegasa. Jižní ryba · Piscis Austrinus · PsA. Latinský 2. pád v označení hvězd je Piscis Austrini.",
+    "explain": "Jižně od Vodnáře září Fomalhaut. V Česku se drží nízko nad jižním obzorem. Jižní ryba je jiné souhvězdí než Ryby u Pegasa.",
     "hint": "Výrazná osamocená hvězda nízko pod Vodnářem.",
     "source": "Podzimní obloha · str. 1 · Plaud 35:42",
     "region": "PsA",
@@ -2505,10 +2460,7 @@
     "tolerance": 0.01,
     "topic": "parsec",
     "number": 184,
-    "variant": {
-      "kind": "parallax",
-      "values": [0.02, 0.04, 0.05, 0.1, 0.125, 0.2, 0.25]
-    }
+    "variant": { "kind": "parallax", "values": [0.02, 0.04, 0.05, 0.1, 0.125, 0.2, 0.25] }
   },
   {
     "id": "calc-light",
@@ -2523,10 +2475,7 @@
     "tolerance": 0.01,
     "topic": "ly",
     "number": 185,
-    "variant": {
-      "kind": "light",
-      "values": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20]
-    }
+    "variant": { "kind": "light", "values": [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 20] }
   },
   {
     "id": "calc-pull",
@@ -2541,10 +2490,7 @@
     "tolerance": 0.01,
     "topic": "force",
     "number": 186,
-    "variant": {
-      "kind": "pull",
-      "values": [2, 3, 4, 5, 6, 10, 12, 15, 20]
-    }
+    "variant": { "kind": "pull", "values": [2, 3, 4, 5, 6, 10, 12, 15, 20] }
   },
   {
     "id": "calc-weight",
@@ -2607,12 +2553,12 @@
     "variant": {
       "kind": "convert",
       "values": [
-        0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8,
-        1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6,
-        3.7, 3.8, 3.9, 4.0, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.0, 5.1, 5.2, 5.3, 5.4,
-        5.5, 5.6, 5.7, 5.8, 5.9, 6.0, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.0, 7.1, 7.2,
-        7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 9.0,
-        9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9
+        0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9,
+        2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8,
+        3.9, 4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7,
+        5.8, 5.9, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6,
+        7.7, 7.8, 7.9, 8, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 9, 9.1, 9.2, 9.3, 9.4, 9.5,
+        9.6, 9.7, 9.8, 9.9
       ]
     }
   },
@@ -3302,114 +3248,6 @@
     "hint": "Porovnej velké poloosy drah Země a Marsu.",
     "explain": "Merkur i Venuše se mohou ocitnout mezi Zemí a Sluncem. Mars naproti tomu obíhá vně dráhy Země.",
     "source": "str. 3–4 · video 00:13:44 · Plaud 13:33"
-  },
-  {
-    "id": "bright-Tau",
-    "topic": "sky-Tau",
-    "number": 240,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Býka?",
-    "answers": ["Aldebaran"],
-    "hint": "Načervenalá hvězda před Hyádami.",
-    "explain": "Aldebaran. Od Orionova pásu postupuj opačným směrem než k Siriu. V hlavě Býka tvoří otevřená hvězdokupa Hyády písmeno V. Aldebaran se do ní jen promítá, je k nám blíž. Plejády (M45) jsou další, mnohem sevřenější otevřená hvězdokupa.",
-    "source": "Zimní obloha · str. 1 · video 00:37:15 · Plaud 15:35"
-  },
-  {
-    "id": "bright-CMa",
-    "topic": "sky-CMa",
-    "number": 241,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Velkého psa?",
-    "answers": ["Sirius"],
-    "hint": "Nejjasnější hvězda noční oblohy.",
-    "explain": "Sirius. Prodloužení Orionova pásu k jihovýchodu tě dovede k Siriu ve Velkém psu. Je to nejjasnější hvězda noční oblohy při pohledu ze Země. Je společným vrcholem zimního trojúhelníku a zimního mnohoúhelníku.",
-    "source": "Zimní obloha · str. 1 · video 00:27:06 · Plaud 17:58"
-  },
-  {
-    "id": "bright-CMi",
-    "topic": "sky-CMi",
-    "number": 242,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Malého psa?",
-    "answers": ["Procyon", "Prokyon"],
-    "hint": "Spolu s Gomeisou tvoří krátkou úsečku.",
-    "explain": "Procyon. Od Siria postupuj k severu a mírně na východ. Jižně od Blíženců tvoří Procyon a slabší Gomeisa krátkou úsečku. Procyon je spolu se Siriem a Betelgeuse vrcholem zimního trojúhelníku.",
-    "source": "Zimní obloha · str. 1 · video 00:30:41"
-  },
-  {
-    "id": "bright-Aur",
-    "topic": "sky-Aur",
-    "number": 243,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Vozky?",
-    "answers": ["Capella", "Kapela"],
-    "hint": "Jasný vrchol pětiúhelníku.",
-    "explain": "Capella. Nad rohy Býka hledej nápadný pětiúhelník s jasnou Capellou. Capella z Česka nezapadá. Jižní vrchol pětiúhelníku tvoří Elnath, který patří Býkovi.",
-    "source": "Zimní obloha · str. 1 · video 00:33:49 · Plaud 16:57"
-  },
-  {
-    "id": "bright-Per",
-    "topic": "sky-Per",
-    "number": 244,
-    "lesson": 4,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Persea?",
-    "answers": ["Mirfak"],
-    "hint": "Leží uprostřed otevřené hvězdokupy.",
-    "explain": "Mirfak. Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei.",
-    "source": "Podzimní obloha · str. 1 · video 00:28:51 · Plaud 24:32"
-  },
-  {
-    "id": "bright-Ari",
-    "topic": "sky-Ari",
-    "number": 245,
-    "lesson": 4,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Berana?",
-    "answers": ["Hamal"],
-    "hint": "Hlavní hvězda krátkého oblouku.",
-    "explain": "Hamal. Jižně od Trojúhelníku najdeš krátký oblouk hvězd. Nejjasnější z nich je Hamal. Beran leží na ekliptice mezi Rybami a Býkem.",
-    "source": "Podzimní obloha · str. 1 · video 00:34:58 · Plaud 31:49"
-  },
-  {
-    "id": "bright-PsA",
-    "topic": "sky-PsA",
-    "number": 246,
-    "lesson": 4,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Jižní ryby?",
-    "answers": ["Fomalhaut"],
-    "hint": "Je nízko na jihu pod Vodnářem.",
-    "explain": "Fomalhaut. Jižně od Vodnáře září Fomalhaut. V Česku se drží nízko nad jižním obzorem. Jižní ryba je jiné souhvězdí než Ryby u Pegasa.",
-    "source": "Podzimní obloha · str. 1 · Plaud 35:42"
-  },
-  {
-    "id": "bright-Gem",
-    "topic": "sky-Gem",
-    "number": 247,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Blíženců?",
-    "answers": ["Pollux", "Polux"],
-    "hint": "O něco jasnější než Castor.",
-    "explain": "Pollux. Castor a Pollux značí hlavy Blíženců. Pollux je o něco jasnější a má teplejší odstín. Od hlav se táhnou dva řetězce hvězd směrem k Orionu. Blíženci leží na ekliptice.",
-    "source": "Zimní obloha · str. 1 · video 00:32:05 · Plaud 20:40"
-  },
-  {
-    "id": "bright-Ori",
-    "topic": "sky-Ori",
-    "number": 248,
-    "lesson": 10,
-    "mode": 0,
-    "title": "Která hvězda bývá při pohledu ze Země nejjasnější v souhvězdí Oriona?",
-    "answers": ["Rigel", "β Orionis"],
-    "hint": "Modrobílá hvězda na opačné straně pásu než Betelgeuse.",
-    "explain": "Rigel. Orionův pás tvoří tři podobně jasné hvězdy v téměř přímé řadě s pravidelnými rozestupy. Po opačných stranách pásu najdeš načervenalou Betelgeuse a modrobílý Rigel. Rigel bývá jasnější, ale jas Betelgeuse se mění. V meči pod pásem leží emisní mlhovina M42.",
-    "source": "Zimní obloha · str. 1 · video 00:26:10 · Plaud 14:42"
   },
   {
     "id": "zenith",

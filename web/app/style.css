@@ -3951,3 +3951,18 @@ body {
 .toast button {
   flex: none;
 }
+
+.chart .neighbor-label {
+  font:
+    600 15px "IBM Plex Sans Variable",
+    sans-serif;
+  stroke: #08101b;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.field-actions button[aria-pressed="true"] {
+  color: #ffda91;
+  border-color: #e2c07a99;
+}

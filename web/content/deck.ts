@@ -8,6 +8,7 @@ export type SkyTask = {
   // Středy čtyř oblastí v ICRS (rektascenze a deklinace ve stupních). První je cíl.
   areas?: [number, number][];
   ends?: string[];
+  origin?: string;
   bearing?: number;
   highlight?: number[];
   name?: string;

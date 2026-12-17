@@ -432,7 +432,7 @@
     "prompt": "Která hvězda mění jas při vzájemných zákrytech složek?",
     "choices": ["Mirfak", "Algol"],
     "correct": 1,
-    "why": "Mezi souhvězdími Kasiopeja a Vozka hledej Mirfak v otevřené hvězdokupě. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei. Dvojici χ a h hledej přibližně v půli cesty mezi γ Cassiopeiae uprostřed W a Mirfakem (α Persei). Zkratka OH v seznamu znamená otevřenou hvězdokupu. Perseus · Dvojici χ a h hledej přibližně v půli cesty mezi γ Cassiopeiae uprostřed W a Mirfakem (α Persei). Zkratka OH v seznamu znamená otevřenou hvězdokupu. Perseus · Per. Latinský 2. pád v označení hvězd je Persei.",
+    "why": "Mezi W Kasiopeji a jasnou Capellou ve Vozkovi hledej Mirfak. Leží v otevřené hvězdokupě v místě, kde se obrazec Persea větví. Druhá nápadná hvězda Algol mění jas při vzájemných zákrytech složek soustavy. Směrem ke Kasiopeji leží dvojice otevřených hvězdokup χ a h Persei. Dvojici χ a h hledej přibližně v půli cesty mezi γ Cassiopeiae uprostřed W a Mirfakem (α Persei). Zkratka OH v seznamu znamená otevřenou hvězdokupu. Perseus · Dvojici χ a h hledej přibližně v půli cesty mezi γ Cassiopeiae uprostřed W a Mirfakem (α Persei). Zkratka OH v seznamu znamená otevřenou hvězdokupu. Perseus · Per. Latinský 2. pád v označení hvězd je Persei.",
     "task": "Najdi Persea podle sousedů. Kterým směrem od něj leží dvojitá hvězdokupa?",
     "source": "Podzimní obloha · str. 1 · video 00:28:51 · Plaud 24:32 · video 00:39:24",
     "id": "perseus",

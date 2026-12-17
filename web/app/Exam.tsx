@@ -175,7 +175,9 @@ export function Exam({
               {(item.region || item.sky) && (
                 <Field q={item} answer={answer} choose={() => {}} reveal />
               )}
-              {item.map && <Sky code={item.map} turn={(items.indexOf(item) + 1) * 0.39} />}
+              {item.map && (
+                <Sky answered={item} code={item.map} turn={(items.indexOf(item) + 1) * 0.39} />
+              )}
               <p>{e.yours(answer || ui.answer.unknown)}</p>
               <b>{ui.answer.feedback(ui.answer.miss, item.answers[0], item.unit)}</b>
               <p>{explanation(item)}</p>

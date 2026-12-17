@@ -273,6 +273,7 @@ function Lesson({
                 title={q.blindTitle ?? q.title}
                 code={q.map}
                 turn={0.85}
+                answered={result ? q : undefined}
                 showLines={hint || !!result}
               />
             )}

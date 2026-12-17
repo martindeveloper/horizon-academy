@@ -1,10 +1,12 @@
-import { Minus, Plus, RotateCw } from "lucide-react";
+import { Orbit, Minus, Plus, RotateCw } from "lucide-react";
 import { animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
+import type { Q } from "../content/deck";
 import { ui } from "../i18n/index.ts";
 import Cinema from "./Cinema";
 import { useCourse } from "./CourseContext";
+import Field from "./Field";
 import { projection } from "./skyGeometry";
 import { starlight } from "./starlight";
 type Line = { id: string; geometry: { coordinates: number[][][] } };
@@ -18,16 +20,40 @@ export default function Sky({
   turn = 0,
   title = ui.sky.title,
   showLines = true,
+  answered,
 }: {
   code: string;
   turn?: number;
   title?: string;
   showLines?: boolean;
+  answered?: Q;
 }) {
   const [angle, rotate] = useState(turn);
   const [zoom, scale] = useState(1);
+  const [detail, setDetail] = useState(false);
+  if (answered && !detail)
+    return (
+      <Field
+        q={answered}
+        reveal
+        answer=""
+        choose={() => {}}
+        turn={angle}
+        onDetail={() => setDetail(true)}
+      />
+    );
   const controls = (
     <>
+      {answered && (
+        <button
+          type="button"
+          title={ui.sky.context}
+          aria-label={ui.sky.context}
+          onClick={() => setDetail(false)}
+        >
+          <Orbit />
+        </button>
+      )}
       {[Minus, Plus, RotateCw].map((Icon, i) => (
         <button
           key={i}

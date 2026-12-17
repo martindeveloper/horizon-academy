@@ -25,7 +25,7 @@ export type CourseData = {
   topics: Topic[];
   questions: Q[];
   fields: string[][];
-  anchors: Record<string, { marker: number[]; focus: number[] }>;
+  anchors: Record<string, { marker: number[]; focus: number[]; neighbors?: string[] }>;
   exam: {
     seasons?: [number, number];
     note: string;

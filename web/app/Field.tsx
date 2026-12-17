@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Minus, Plus, Scan } from "lucide-react";
+import { Orbit, Eye, EyeOff, Minus, Plus, Scan } from "lucide-react";
 import { type MotionStyle, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { type ReactNode, useContext, useRef, useEffect, useState } from "react";
 
@@ -6,7 +6,15 @@ import { type Q } from "../content/deck";
 import { ui } from "../i18n";
 import Cinema, { ReturnToTask } from "./Cinema";
 import { useCourse } from "./CourseContext";
-import { letterPoints, project, type Star, type Group, type Geometry } from "./skyGeometry";
+import {
+  neighbors,
+  skyLabels,
+  letterPoints,
+  project,
+  type Star,
+  type Group,
+  type Geometry,
+} from "./skyGeometry";
 import { starlight } from "./starlight";
 let atlas: Promise<[{ features: Star[] }, { features: Group[] }]> | undefined;
 export default function Field({
@@ -15,15 +23,23 @@ export default function Field({
   choose,
   reveal,
   guide = false,
+  turn = 0,
+  onDetail,
 }: {
   q: Q;
   answer: string;
   choose: (value: string) => void;
   reveal: boolean;
   guide?: boolean;
+  turn?: number;
+  onDetail?: () => void;
 }) {
   const quiet = useReducedMotion();
-  const { anchors, chart } = useCourse();
+  const { anchors, chart, atlas: entries } = useCourse();
+  const [detail, setDetail] = useState(false);
+  const expanded = reveal && !detail;
+  const code = q.map ?? q.region ?? q.sky!.code;
+  const [labels, setLabels] = useState<ReturnType<typeof skyLabels>>([]);
   const [field, set] = useState<Geometry>();
   const [markersHidden, setMarkersHidden] = useState(false);
   const [failed, fail] = useState(false);
@@ -36,18 +52,33 @@ export default function Field({
     atlas
       .then(([stars, lines]) => {
         if (!alive) return;
-        const groups = (q.sky ? [q.sky.code] : chart(q)).map((code) =>
-          lines.features.find((g) => g.id === code)!,
+        const group = (id: string) => lines.features.find((g) => g.id === id)!;
+        const groups = (q.region ? chart(q) : [code]).map(group);
+        const nearby = expanded ? neighbors(anchors, q) : [];
+        const geometry = project(
+          anchors,
+          stars.features,
+          groups,
+          q.region ? (((q.seed ?? 0) % 5) - 2) * 0.18 : turn,
+          q.sky,
+          expanded ? nearby.map(group) : undefined,
         );
-        return set(
-          project(
-            anchors,
-            stars.features,
-            groups,
-            q.sky ? 0 : (((q.seed ?? 0) % 5) - 2) * 0.18,
-            q.sky,
-          ),
-        );
+
+        if (expanded) {
+          const names = new Map(
+            [code, ...nearby].map((id) => [
+              id,
+              entries.find((entry) => entry.question.map === id)?.name ??
+                ui.sky.nearbyNames[id] ??
+                id,
+            ]),
+          );
+          const obstacles = q.region
+            ? geometry.groups.slice(0, groups.length).map((g) => g.center)
+            : geometry.candidates;
+          setLabels(skyLabels(geometry, names, obstacles));
+        } else setLabels([]);
+        return set(geometry);
       })
       .catch(() => {
         atlas = undefined;
@@ -56,32 +87,48 @@ export default function Field({
     return () => {
       alive = false;
     };
-  }, [q, anchors, chart]);
+  }, [q, anchors, chart, entries, code, expanded, turn]);
   const kind = q.sky?.kind;
   const route = kind === "between" || kind === "navigate";
   const locate = kind === "locate";
   const markers = field
     ? locate
       ? letterPoints(field, q)
-      : kind
+      : !q.region
         ? []
-        : field.groups.map((g) => g.center)
+        : field.groups.slice(0, chart(q).length).map((g) => g.center)
     : [];
   const toggleLabel = markersHidden ? ui.sky.showMarkers : ui.sky.hideMarkers;
-  const markerToggle = markers.length > 0 && (
-    <button
-      type="button"
-      className="marker-toggle"
-      title={toggleLabel}
-      aria-label={toggleLabel}
-      onClick={() => setMarkersHidden((hidden) => !hidden)}
-    >
-      {markersHidden ? (
-        <EyeOff size={17} aria-hidden="true" />
-      ) : (
-        <Eye size={17} aria-hidden="true" />
+  const contextTitle = expanded ? ui.sky.detail : ui.sky.context;
+  const markerToggle = (
+    <>
+      {reveal && (
+        <button
+          type="button"
+          aria-label={contextTitle}
+          title={contextTitle}
+          aria-pressed={expanded}
+          onClick={onDetail ?? (() => setDetail((v) => !v))}
+        >
+          <Orbit size={18} aria-hidden="true" />
+        </button>
       )}
-    </button>
+      {markers.length > 0 && (
+        <button
+          type="button"
+          className="marker-toggle"
+          title={toggleLabel}
+          aria-label={toggleLabel}
+          onClick={() => setMarkersHidden((hidden) => !hidden)}
+        >
+          {markersHidden ? (
+            <EyeOff size={17} aria-hidden="true" />
+          ) : (
+            <Eye size={17} aria-hidden="true" />
+          )}
+        </button>
+      )}
+    </>
   );
   const content = (
     <>
@@ -94,15 +141,21 @@ export default function Field({
             viewBox="0 0 500 500"
             aria-label={kind || markersHidden ? ui.sky.chart : ui.exam.chart}
           >
-            {field?.groups.map((g, i) => {
+            {field?.groups.map((g) => {
               if (!guide && !reveal) return null;
-              const target = reveal && (kind || q.answers[0] === String(i + 1));
+              const target = reveal && g.id === code;
               return g.paths.map((line, j) => (
                 <motion.polyline
-                  key={i + "-" + j + "-" + reveal}
+                  key={g.id + "-" + j + "-" + reveal}
                   points={line.join(" ")}
                   fill="none"
-                  stroke={target ? "#ffcd70c9" : "#abcce661"}
+                  stroke={
+                    target
+                      ? "#ffcd70c9"
+                      : expanded && labels.some((l) => l.id === g.id)
+                        ? "#b9dfffaf"
+                        : "#abcce661"
+                  }
                   strokeWidth={target ? 1.3 : 0.9}
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -152,6 +205,23 @@ export default function Field({
                 )}
               </g>
             )}
+            {expanded &&
+              labels.map(({ id, name, x, y }) => (
+                <motion.text
+                  key={id}
+                  x={x}
+                  y={y}
+                  textAnchor="middle"
+                  dominantBaseline="middle"
+                  className="neighbor-label"
+                  fill={id === code ? "#ffda91" : "#c9e6ff"}
+                  initial={quiet ? false : { opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.35, duration: 0.28 }}
+                >
+                  {name}
+                </motion.text>
+              ))}
           </svg>
         </>
       )}
@@ -163,6 +233,7 @@ export default function Field({
       >
         {markers.map(([x, y], i) => {
           const value = locate ? "ABCD"[i] : String(i + 1);
+          if (expanded && locate && q.answers[0] !== value) return null;
           return (
             <Marker
               key={i}

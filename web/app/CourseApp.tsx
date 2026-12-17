@@ -495,6 +495,7 @@ export default function CourseApp() {
                 <Field q={q} answer={answer} choose={type} reveal={!!result} guide={hint} />
               ) : q.map ? (
                 <Sky
+                  answered={result ? q : undefined}
                   showLines={!blind || hint || !!result}
                   key={q.id + ":" + round}
                   title={prompt}

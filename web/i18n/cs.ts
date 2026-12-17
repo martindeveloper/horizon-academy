@@ -239,6 +239,15 @@ export const cs = {
     fullExplanation: (text: string, latin: string, genitive: string, code: string) =>
       `${text} ${latin} · ${code}. Latinský 2. pád v označení hvězd je ${genitive}.`,
     expand: "Zvětšit mapu",
+    context: "Ukázat okolní souhvězdí",
+    detail: "Vrátit původní výřez",
+    nearbyNames: {
+      Cyg: "Labuť",
+      Sgr: "Střelec",
+      Gru: "Jeřáb",
+      Hya: "Hydra",
+      Pup: "Lodní záď",
+    } as Record<string, string>,
     hideMarkers: "Skrýt značky na mapě",
     showMarkers: "Zobrazit značky na mapě",
     close: "Zavřít zvětšenou mapu",

@@ -940,7 +940,7 @@
     "title": "Kterým souhvězdím projdeš mezi A (Nunki, Střelec) a B (Sadalsuud, Vodnář) po kratším oblouku?",
     "answers": ["Kozoroh", "Capricornus", "Cap"],
     "explain": "Střelec → Kozoroh → Vodnář. Kratší oblouk mezi hvězdami měří přibližně 42,6°. Jeho střed leží v souhvězdí Kozoroh.",
-    "hint": "Široký trojúhelník západně od Vodnáře.",
+    "hint": "Řada hvězd s malým trojúhelníkem západně od Vodnáře.",
     "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
     "sky": {
       "kind": "between",
@@ -975,8 +975,8 @@
     "topic": "sky-Cap",
     "title": "Najdi hvězdu Deneb Algedi v souhvězdí Kozoroh. Vyber ji přímo na mapě.",
     "answers": ["A"],
-    "explain": "Hvězda Deneb Algedi patří do souhvězdí Kozoroh. Její katalogová jasnost je 2,85 mag. Široký trojúhelník západně od Vodnáře.",
-    "hint": "Široký trojúhelník západně od Vodnáře.",
+    "explain": "Hvězda Deneb Algedi patří do souhvězdí Kozoroh. Její katalogová jasnost je 2,85 mag. Řada hvězd s malým trojúhelníkem západně od Vodnáře.",
+    "hint": "Řada hvězd s malým trojúhelníkem západně od Vodnáře.",
     "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
     "sky": {
       "kind": "locate",
@@ -1426,7 +1426,7 @@
     "title": "Kterým souhvězdím projdeš mezi A (Capella, Vozka) a B (Procyon, Malý pes) po kratším oblouku?",
     "answers": ["Blíženci", "Gemini", "Gem"],
     "explain": "Vozka → Blíženci → Malý pes. Kratší oblouk mezi hvězdami měří přibližně 51,1°. Jeho střed leží v souhvězdí Blíženci.",
-    "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
+    "hint": "Najdi dvě jasné hlavy a pod nimi dvojici postav, které se drží za ruce.",
     "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
     "sky": {
       "kind": "between",
@@ -1461,8 +1461,8 @@
     "topic": "sky-Gem",
     "title": "Najdi hvězdu Castor v souhvězdí Blíženci. Vyber ji přímo na mapě.",
     "answers": ["B"],
-    "explain": "Hvězda Castor patří do souhvězdí Blíženci. Její katalogová jasnost je 1,58 mag. Dvě jasné hvězdy značí hlavy obou postav.",
-    "hint": "Dvě jasné hvězdy značí hlavy obou postav.",
+    "explain": "Hvězda Castor patří do souhvězdí Blíženci. Její katalogová jasnost je 1,58 mag. Najdi dvě jasné hlavy a pod nimi dvojici postav, které se drží za ruce.",
+    "hint": "Najdi dvě jasné hlavy a pod nimi dvojici postav, které se drží za ruce.",
     "source": "HYG 4.1 · ICRS/J2000 · hranice IAU",
     "sky": {
       "kind": "locate",

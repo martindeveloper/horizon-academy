@@ -4,6 +4,7 @@ import { test } from "node:test";
 import fields from "../content/courses/ak1/fields.json" with { type: "json" };
 import lines from "../public/constellations.lines.json" with { type: "json" };
 import stars from "../public/stars.6.json" with { type: "json" };
+import lectureFigures from "./ak1-figures.json" with { type: "json" };
 import { chart, variant, anchors, project, projection, deck } from "./ak1.mjs";
 
 const figures = new Map(lines.features.map((g) => [g.id, g]));
@@ -88,5 +89,27 @@ test("V každém natočení leží značky uvnitř mapy a spojnice končí na hv
             assert.ok(Math.hypot(center[0] - other.center[0], center[1] - other.center[1]) > 48);
       }
     }
+  }
+});
+
+// Na směru kreslení ani rozdělení čáry na více cest nezáleží.
+function edges(paths) {
+  return paths
+    .flatMap((path) => path.slice(1).map((b, i) => [Math.min(path[i], b), Math.max(path[i], b)]))
+    .toSorted(([a, b], [c, d]) => a - c || b - d);
+}
+
+test("Spojnice všech souhvězdí AK1 odpovídají záběrům z přednášek", () => {
+  const hip = new Map(stars.features.map((s) => [String(s.geometry.coordinates), s.id]));
+  assert.deepEqual(
+    Object.keys(lectureFigures).toSorted((a, b) => a.localeCompare(b)),
+    codes,
+  );
+  for (const code of codes) {
+    const { paths, time } = lectureFigures[code];
+    const actual = figures
+      .get(code)
+      .geometry.coordinates.map((line) => line.map((point) => hip.get(String(point))));
+    assert.deepEqual(edges(actual), edges(paths), code + " · " + time);
   }
 });

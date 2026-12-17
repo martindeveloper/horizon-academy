@@ -1,0 +1,171 @@
+{
+  "Peg": {
+    "paths": [
+      [109410, 112158, 113881, 677, 1067, 113963, 112447, 112029, 109427, 107315],
+      [113963, 113881, 112748, 112440, 109176, 107354]
+    ],
+    "time": "04 · 00:24:19",
+    "note": "Čtverec i všechny tři větve souhlasí. Hvězda HIP 677 patří Andromedě, ale tvoří společný vrchol. Kontrola celého obrazce také ve 04 · 00:15:30."
+  },
+  "And": {
+    "paths": [
+      [9640, 5447, 3092, 677],
+      [5447, 4436, 3881]
+    ],
+    "time": "04 · 00:24:19",
+    "note": "Od Mirachu vedou směrem k M31 právě dvě úsečky k HIP 4436 a 3881. Delší odbočky na původní mapě v projekci nejsou. Potvrzeno v 10 · 00:16:25."
+  },
+  "Per": {
+    "paths": [
+      [17448, 18246, 18614, 18532, 17358, 15863, 14328, 13268],
+      [15863, 14576, 14354, 13254]
+    ],
+    "time": "04 · 00:24:19",
+    "note": "Háček má dvě větve od Mirfaku. Kratší vede přímo k Algolu a dále přes HIP 14354 k HIP 13254, bez smyčky. Ve 04 · 00:15:30 je také vidět přímá spojnice HIP 18532 a 17358."
+  },
+  "Cas": {
+    "paths": [[8886, 6686, 4427, 3179, 746]],
+    "time": "04 · 00:24:19",
+    "note": "Pět hvězd ve tvaru W odpovídá původním spojnicím."
+  },
+  "Cep": {
+    "paths": [
+      [109492, 112724, 106032, 105199, 109492],
+      [112724, 116727, 106032]
+    ],
+    "time": "04 · 00:24:19",
+    "note": "Pouze obdélník a trojúhelníková střecha včetně její základny. Ve 04 · 00:24:30 je pravý dolní roh HIP 109492 vidět i bez kurzoru."
+  },
+  "Tri": {
+    "paths": [[8796, 10064, 10670, 8796]],
+    "time": "04 · 00:24:19",
+    "note": "Uzavřený trojúhelník se shoduje s původní mapou i se snímkem z 10 · 00:16:25."
+  },
+  "Ari": {
+    "paths": [[13209, 9884, 8903, 8832]],
+    "time": "04 · 00:39:02",
+    "note": "Roh tvoří čtyři body od HIP 13209 přes Hamal a Sheratan k HIP 8832. Původní spojnice aplikace souhlasí i s lekcí 10 v 00:11:57."
+  },
+  "Psc": {
+    "paths": [
+      [4889, 5742],
+      [
+        4889, 6193, 5742, 7097, 8198, 9487, 8833, 7884, 7007, 4906, 3760, 1645, 118268, 116771,
+        116928, 115738, 114971, 115830, 116771
+      ]
+    ],
+    "time": "04 · 00:39:02",
+    "note": "Východní ryba má vrchol HIP 4889. Západní ryba má ve videu pětiúhelník, bez HIP 117245 a 115227 z dnešního Stellaria. Stejné obrysy jsou v lekci 10 v 00:11:57. Téměř kolineární mezilehlé body potvrzuje dobová verze 0.20.4."
+  },
+  "Aqr": {
+    "paths": [
+      [106278, 109074, 110395, 110960, 111497, 112961, 114855, 115438],
+      [109074, 110003, 109139],
+      [110003, 111123, 112716, 113136, 114341],
+      [102618, 106278]
+    ],
+    "time": "04 · 00:39:02",
+    "note": "Od HIP 109074 vede spojnice k rozvětvení u HIP 110003, odkud pokračuje jednak k HIP 109139, jednak až k HIP 114341. Druhé rameno končí přes HIP 114855 u HIP 115438. Na rozdíl od původní mapy není u HIP 110960 odbočka k HIP 110672."
+  },
+  "Cap": {
+    "paths": [
+      [100064, 100345, 104139, 105515, 106985, 107556],
+      [105515, 105881, 104139],
+      [100345, 102485],
+      [104139, 102978]
+    ],
+    "time": "04 · 00:42:32",
+    "note": "Je vidět horní řada a malý trojúhelník HIP 105515–105881–104139. Dvě samostatné spojnice směřují pod obzor. Jejich koncové body HIP 102485 a 102978 vycházejí ze shodného směru a ze Stellaria 0.20.4, na snímku přímo vidět nejsou."
+  },
+  "Cet": {
+    "paths": [
+      [10324, 11484],
+      [8102, 3419, 1562],
+      [3419, 5364, 6537, 8645, 11345, 12390, 12770, 11783, 8102],
+      [10826, 12390],
+      [10826, 12387, 12706, 14135, 13954, 12828, 11484, 12093, 12706]
+    ],
+    "time": "10 · 00:11:57",
+    "note": "Od Miry (HIP 10826) vede krk k HIP 12390. Obrys těla pokračuje přes HIP 12770 a 11783 a uzavírá se u Diphdy. Od hlavy vybíhá krátká spojnice k HIP 10324. Tvar potvrzuje i lekce 04 v 00:39:02."
+  },
+  "PsA": {
+    "paths": [[113368, 111954, 108661, 107608, 109422, 111188, 113246]],
+    "time": "04 · 00:42:32",
+    "note": "Od Fomalhautu vede otevřená čára přes HIP 111954 k HIP 108661. Pod ní je vidět úsek u HIP 113246 bez spojnice k Fomalhautu. Oblouk kolem HIP 107608 a 109422 zakrývá obzor, průběh této části vychází ze Stellaria 0.20.4 a shoduje se s dnešní verzí."
+  },
+  "Ori": {
+    "paths": [
+      [26727, 26311, 25930],
+      [28691, 29426, 29038, 27913],
+      [29038, 28614, 29426],
+      [28614, 27989, 26727, 27366, 24436, 25930, 25336, 26207, 27989],
+      [25336, 22449, 22549, 22730, 22797, 23123],
+      [22449, 22509, 22845]
+    ],
+    "time": "10 · 00:44:15",
+    "note": "Na záznamu má Orion spojené nohy a mezi rameny vede čára přes hlavu. U zvednuté ruky jsou dva volné konce. Levý končí na HIP 28691 (745, 29 px), nikoli na HIP 28716 (744, 22 px). Stejné rozvětvení je patrné v 00:37:26. Zde se záznam liší od novějšího Stellaria."
+  },
+  "Tau": {
+    "paths": [
+      [25428, 21881, 20889, 20648, 20455, 17847],
+      [26451, 21421, 20894, 20205, 20455],
+      [21421, 20889],
+      [20205, 18724, 15900]
+    ],
+    "time": "10 · 00:37:26",
+    "note": "Je patrná příčka od Aldebaranu k HIP 20889, odbočka k Plejádám a jednoduchý konec u HIP 15900. Detail hlavy potvrzuje 00:44:15. Blízké složky u HIP 20894 a u konce v Plejádách (HIP 17847) rozlišuje až porovnání s daty Stellaria."
+  },
+  "Aur": {
+    "paths": [[28380, 28360, 24608, 23453, 23015, 25428, 28380]],
+    "time": "10 · 00:34:15",
+    "note": "Obrys připomíná pětiúhelník, ale má ještě mírný zlom mezi Capellou a HIP 23015. V 00:37:26 leží zlom na HIP 23453 (1023, 155 px), nikoli na vedlejší HIP 23767 (1014, 153 px). Nad Capellou není druhý trojúhelník ani odbočka."
+  },
+  "Eri": {
+    "paths": [
+      [
+        21594, 23972, 23875, 22701, 22109, 21444, 17378, 16537, 15197, 13701, 12843, 14146, 15474,
+        16611, 17651, 21393, 20535, 20042, 17874, 17797, 15510, 13847, 12486, 12413, 11407, 10602,
+        9007, 7588
+      ]
+    ],
+    "time": "10 · 00:44:15",
+    "note": "U Rigelu je vidět prodloužený začátek přes HIP 23972 ke Curse, dále zlom u HIP 22701, přímá spojnice HIP 21444–17378 a zlom u HIP 15197. Poslední rozpoznatelný vrchol před obzorem je HIP 20042. Jižní pokračování až k Achernaru je převzaté z novějšího Stellaria, nelze je ověřit ze záznamu."
+  },
+  "CMa": {
+    "paths": [
+      [33160, 34045, 33347, 33160],
+      [33347, 32349, 33977, 34444, 35037, 35904],
+      [34444, 33856, 33579, 32759],
+      [33579, 30122],
+      [33856, 33165, 31592, 32349],
+      [30324, 31592, 31416]
+    ],
+    "time": "10 · 00:43:59",
+    "note": "Od trojúhelníku hlavy vede spojnice k Siriu. Na cestě od HIP 33856 k HIP 31592 je zlom u slabé hvězdy EZ CMa (HIP 33165)."
+  },
+  "Lep": {
+    "paths": [
+      [28910, 28103, 27288, 25985, 24305, 23685, 25606, 27072, 27654, 25985],
+      [25985, 25606],
+      [24873, 24845, 24305, 24327, 24244]
+    ],
+    "time": "10 · 00:43:59",
+    "note": "Od HIP 24305 vedou dvě uši, každé se dvěma úsečkami. Čára od Arnebu k Nihalu dělí tělo na dvě části."
+  },
+  "CMi": {
+    "paths": [[37279, 36188]],
+    "time": "10 · 00:43:59",
+    "note": "Jediná spojnice mezi Prokyonem a Gomeisou."
+  },
+  "Gem": {
+    "paths": [
+      [36850, 34693, 36046, 36962, 37826],
+      [33018, 34693, 32246, 30883],
+      [32246, 30343, 29655, 28734],
+      [37740, 36962, 35550, 35350, 32362],
+      [35550, 34088, 31681]
+    ],
+    "time": "10 · 00:34:15",
+    "note": "Castor a Pollux jsou samostatné hlavy. Postavy se drží za ruce u HIP 36046 a každá má dvě nohy."
+  }
+}

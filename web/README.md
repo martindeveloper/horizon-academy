@@ -90,6 +90,12 @@ V Učení si student vybere kapitolu a téma. Odhad otevře výklad a označí n
 
 Slepé mapy používají místní hvězdný katalog. Podle souboru `content/courses/ak1/fields.json` se promítnou sousední souhvězdí. Značka leží u středu hlavního obrazce, nejde o hranici souhvězdí. Jde o výukové výřezy oblohy bez místního horizontu. Vzor zkoušky je cvičný a nemá oficiální bodovou hranici. Vyhodnocení zapíše 12 výsledků jednou při odevzdání. Potvrzené odpovědi aktuální zkoušky se obnovují v rámci záložky přes sessionStorage. Záloha přenáší hodnocení, nikoli rozepsanou zkoušku.
 
+### Spojnice podle přednášek AK1
+
+Soubor [ak1-figures.json](tests/ak1-figures.json) uvádí u každého obrazce číslo lekce, čas záběru a posloupnosti hvězd podle katalogu Hipparcos (HIP). Každá dvojice sousedních čísel tvoří jednu spojnici. Při změně mapy nejprve ověřte tvar ve videu. Test porovnává tyto dvojice s kresbou v `public/constellations.lines.json` podle souřadnic v `public/stars.6.json`.
+
+Obzor zakrývá konce dvou čar Kozoroha, část oblouku Jižní ryby a jižní část Eridanu. Tyto úseky vycházejí z [mapy Stellaria 0.20.4](https://raw.githubusercontent.com/Stellarium/stellarium/v0.20.4/skycultures/western/constellationship.fab) a shodují se i s [novější mapou](https://raw.githubusercontent.com/Stellarium/stellarium/master/skycultures/modern/index.json). U Velkého psa jsme do katalogu doplnili polohu [EZ CMa (HIP 33165)](https://simbad.u-strasbg.fr/simbad/sim-id?Ident=EZ+CMa) a [orientační jasnost a barvu](https://en.wikipedia.org/wiki/EZ_Canis_Majoris).
+
 ## Nová témata a odkazy
 
 - Do `content/courses/ak1/chapters.json` přidejte pro číslo kapitoly krátký anglický název do adresy. V `content/courses/ak1/learn.json` má téma v rámci kapitoly jedinečné anglické `id`, cíl `goal`, zdroj `source`, odhad `prompt` s možnostmi `choices` a indexem `correct` od nuly, vysvětlení `why` a úkol `task`. Doplnit lze řešení `solution`, porovnání `frames` nebo interaktivní mapu přes otázku. Časy označují orientační místa v přepisech. Příklady a procvičování mohou téma rozvíjet nad rámec snímku.
